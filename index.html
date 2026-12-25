@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check &amp; Check-in demo</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--day:light-dark(#ffd24d,#5c4300);--mid:light-dark(#ffb8a0,#6b2c1a);--late:light-dark(#cdbdf7,#3d2c6e);--ink:light-dark(#2b1238,#f8ecff);--bg:light-dark(#fff,#1a0b22);--soft:light-dark(#5f4a6b,#cdb7da);--line:light-dark(#d9cce0,#4a3357);--tint:light-dark(#f6f0fa,#2b1737);--pick:light-dark(#2b1238,#f8ecff);--onpick:light-dark(#fff,#2b1238);--alarm:#ad1c1c;
+--yes:light-dark(#d7f0dc,#143a22);--no:light-dark(#fde0d4,#4a1f13);--maybe:light-dark(#fbecb4,#40350d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.word{font-family:"Baloo 2",Mukta,"Noto Sans Devanagari",sans-serif;line-height:1.15;margin:0;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(30px,8vw,46px)}h2{font-size:24px}h3{font-size:20px}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{cursor:pointer;min-height:48px;border-radius:12px;border:2px solid var(--ink);background:none;padding:8px 16px;font-weight:700;text-align:start}
+.btn{display:inline-flex;align-items:center;text-decoration:none}
+input,select,textarea{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:9px 12px}
+textarea{min-height:84px;resize:vertical}
+label,legend{display:block;font-weight:700;padding:0;margin:0 0 6px}
+fieldset{border:0;margin:0;padding:0}
+:focus-visible{outline:3px solid var(--alarm);outline-offset:2px}
+[tabindex="-1"]:focus{outline:0}
+.go,[aria-pressed=true]{background:var(--pick);color:var(--onpick);border-color:var(--pick)}
+.wide{max-width:760px;margin:auto;padding-inline:max(16px,3vw)}
+.stack{display:grid;gap:14px}
+#banner{background:var(--pick);color:var(--onpick);font-weight:500;font-size:15px;line-height:1.35;padding:8px 16px;text-align:center}
+#bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:8px}
+#bar>a{font-weight:700;text-decoration:none;font-size:18px;padding-block:10px}
+#langs{display:flex;gap:4px}#langs button{border-color:transparent;min-height:44px;padding:4px 12px}
+#langs [aria-pressed=true]{border-color:var(--pick)}
+#nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#nav a{text-decoration:none;text-align:center;font-weight:700;font-size:15px;line-height:1.2;padding:13px 6px;min-height:48px;display:grid;place-items:center;border-bottom:5px solid transparent}
+#nav a:nth-child(1){background:var(--day)}#nav a:nth-child(2){background:var(--mid)}#nav a:nth-child(3){background:var(--late)}
+#nav [aria-current]{border-color:var(--ink)}
+.band{padding-block:24px 28px}.day{background:var(--day)}.mid{background:var(--mid)}.late{background:var(--late)}
+section>.wide{display:grid;gap:14px}
+#doors{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto auto}
+#doors a{text-decoration:none;padding:16px 14px 18px;display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:10px;justify-items:center;text-align:center}
+#doors a:hover .btn{background:var(--pick);color:var(--onpick)}
+#doors b{font-size:18px}
+#doors .bubble{background:var(--bg);border-radius:16px 16px 16px 3px;padding:10px 12px;font-size:16px;line-height:1.3;align-self:end;max-width:260px}
+#doors .late .bubble{border-radius:16px 16px 3px 16px}
+#doors svg{width:min(100%,190px);height:auto;margin-top:2px}
+#doors .btn{justify-content:center;width:100%;max-width:280px;line-height:1.2;text-align:center}
+#q{font-size:18px;border-color:var(--ink)}
+.small{font-size:15px;line-height:1.4}.soft{color:var(--soft)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.claim{width:100%;background:var(--tint);border-color:transparent;border-radius:16px 16px 16px 4px;font-weight:400;padding:11px 14px;line-height:1.4}
+.claim:hover{border-color:var(--ink)}
+details{border-top:1px solid var(--line)}details ul{padding-bottom:16px}
+summary{cursor:pointer;padding:12px 0;font-weight:700;min-height:48px}
+summary span{float:inline-end;font-weight:400;color:var(--soft)}
+.card{background:var(--tint);border-radius:16px;padding:18px;display:grid;gap:8px;justify-items:start}
+.card>*{max-width:100%}.card p{white-space:pre-line;overflow-wrap:anywhere;font-size:18px}.card .small{font-size:15px}
+.card .word{font-size:clamp(27px,7.5vw,36px)}
+.supported{background:var(--yes)}.not{background:var(--no)}.unsure{background:var(--maybe)}
+.alarm{background:var(--alarm);color:#fff}
+.call{display:block;width:100%;justify-self:stretch;background:#fff;color:#ad1c1c;text-align:center;font-weight:700;font-size:21px;border-radius:12px;padding:11px;text-decoration:none}
+.message{background:var(--bg);border-radius:10px;padding:12px;width:100%}
+.part{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px}
+.find a{display:block;padding:9px 0}
+.points li{list-style:disc;margin-inline-start:20px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.go{justify-content:center;text-align:center}
+#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));row-gap:14px}
+#shelf button{border:0;border-radius:0;border-bottom:9px solid var(--ink);background:none;color:var(--ink);padding:0 4px;display:grid;justify-items:center;align-content:end}
+#shelf svg{height:88px;width:66px;display:block;transform-origin:50% 100%;transition:transform .2s}
+#shelf [aria-pressed=true] svg{transform:rotate(-12deg)}
+#shelf span{order:-1;font-size:15px;line-height:1.2;text-align:center;padding:4px 7px;margin-bottom:9px;border-radius:7px;overflow-wrap:anywhere}
+#shelf [aria-pressed=true] span{background:var(--pick);color:var(--onpick)}
+.step{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0;border-top:1px solid var(--ink)}
+.step input,.step button{grid-column:1/-1}
+#fitSteps label{display:flex;gap:12px;align-items:center;min-height:44px;margin:0;font-weight:400}
+#fitSteps input{width:22px;height:22px;min-height:22px;flex:none;accent-color:var(--pick)}
+.bar{margin-block:10px}.track{display:flex;gap:8px;align-items:center;line-height:1.2}
+.track div{height:18px;background:var(--late);border-radius:0 4px 4px 0;flex:none}.mine .track div{background:var(--pick)}.mine{font-weight:700}
+.learn{display:grid;gap:8px;padding-inline-start:0}.learn li{padding:12px 14px;border-radius:12px;font-weight:700}
+.learn li:nth-child(1){background:var(--day)}.learn li:nth-child(2){background:var(--mid)}.learn li:nth-child(3){background:var(--late)}
+input[type=file]{padding:9px}button:disabled{opacity:.55;cursor:default}q{font-weight:700}
+footer{border-top:1px solid var(--line);padding-block:18px 40px;color:var(--soft);font-size:16px;margin-top:10px}
+footer .wide{display:grid;gap:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<p id="banner" role="note" data-t="banner"></p>
+<div class="wide" id="bar"><a href="#start" data-t="name"></a><div id="langs"><button id="en" lang="en" type="button">English</button><button id="hi" lang="hi" type="button">हिन्दी</button></div></div>
+<nav id="nav"><a href="#check" data-t="s1"></a><a href="#buy" data-t="s2"></a><a href="#later" data-t="s3"></a></nav>
+<main>
+<section id="v-start" tabindex="-1">
+<div id="welcome" class="wide band" hidden></div>
+<div class="wide band"><h1 data-t="homeTitle"></h1><p data-t="homeText"></p></div>
+<div id="doors">
+<a class="day" href="#check"><b data-t="d1"></b><span class="bubble" data-t="d1c"></span>
+<svg viewBox="0 0 190 150" aria-hidden="true"><circle cx="148" cy="34" r="22" fill="#ff8a3d"/><path d="M0 138h190v12H0z" fill="#2b1238"/><rect x="66" y="22" width="34" height="24" rx="5" fill="#fff"/><rect x="66" y="38" width="34" height="8" fill="#e6dcec"/><rect x="50" y="46" width="66" height="92" rx="13" fill="#e8472e"/><path d="M98 46h5a13 13 0 0 1 13 13v66a13 13 0 0 1-13 13h-5z" fill="#b93420"/><rect x="58" y="74" width="40" height="38" rx="5" fill="#fff"/><path d="M66 86h24M66 96h16" stroke="#2b1238" stroke-width="4" stroke-linecap="round"/></svg>
+<span class="btn" data-t="d1b"></span></a>
+<a class="late" href="#later"><b data-t="d2"></b><span class="bubble" data-t="d2c"></span>
+<svg viewBox="0 0 190 150" aria-hidden="true"><path d="M150 12a24 24 0 1 0 22 34 20 20 0 0 1-22-34z" fill="#fff6d6"/><path d="M0 138h190v12H0z" fill="#2b1238"/><rect x="66" y="22" width="34" height="24" rx="5" fill="#fff"/><rect x="66" y="38" width="34" height="8" fill="#e6dcec"/><rect x="50" y="46" width="66" height="92" rx="13" fill="#fff" opacity=".6"/><path d="M50 104h66v21a13 13 0 0 1-13 13H63a13 13 0 0 1-13-13z" fill="#e8472e"/><path d="M98 104h18v21a13 13 0 0 1-13 13h-5z" fill="#b93420"/><rect x="50" y="46" width="66" height="92" rx="13" fill="none" stroke="#2b1238" stroke-width="3"/></svg>
+<span class="btn" data-t="d2b"></span></a>
+</div>
+<div class="wide band"><p data-t="either"></p><div><a class="btn" href="#brand" data-t="brandGo"></a></div></div>
+</section>
+
+<section id="v-check" tabindex="-1" hidden>
+<div class="day band" id="ask"><div class="wide stack"><h1 data-t="checkTitle"></h1>
+<div><label for="q" data-t="ask"></label><input id="q" type="text" maxlength="600" autocomplete="off" enterkeyhint="search"></div>
+<p class="small"><span data-t="private"></span> <span data-t="emergency"></span> <a href="tel:112"><b>112</b></a></p></div></div>
+<div class="wide band stack"><div id="found" class="stack" aria-live="polite"></div><div id="answer" class="stack"></div>
+<div id="browse"><h2 data-t="browse"></h2><div id="groups" style="margin-top:12px"></div></div></div>
+</section>
+
+<section id="v-buy" tabindex="-1" hidden>
+<div class="mid band"><div class="wide stack"><h1 data-t="buyTitle"></h1><p data-t="buyText"></p></div></div>
+<div class="wide band stack"><p id="buyClaim" class="soft"></p>
+<div><label for="buyType" data-t="buyWhat"></label><select id="buyType"></select></div>
+<div id="buyWhen"></div>
+<div id="buyOpts" class="opts" role="group"></div><div id="buyOut" class="stack" aria-live="polite"></div></div>
+</section>
+
+<section id="v-later" tabindex="-1" hidden>
+<div class="late band"><div class="wide stack"><h1 data-t="fuTitle"></h1><p id="fuFrom"></p><p data-t="fuText"></p>
+<div id="shelf" role="group"></div><div><button id="whole" type="button" data-t="whole"></button></div>
+<details id="edit"><summary data-t="edit"></summary><p class="small" data-t="editText"></p><div id="steps"></div><button id="add" type="button" data-t="add"></button></details></div></div>
+<div class="wide band stack">
+<fieldset><legend data-t="still"></legend><div id="still" class="two"></div></fieldset>
+<p><a href="tel:112" data-t="danger"></a></p>
+<fieldset><legend data-t="alsoTitle"></legend><div id="first" class="opts"></div></fieldset>
+<fieldset id="whyBox"><legend data-t="why"></legend><div id="reasons" class="opts"></div></fieldset>
+<div id="timeAsk" class="opts"></div>
+<div id="timeBox" class="stack"></div>
+<div id="backBox"><label for="back" data-t="backQ"></label><select id="back"><option value="yes"></option><option value="no"></option></select></div>
+<fieldset id="fit"><legend data-t="fit"></legend><div id="fitSteps"></div></fieldset>
+<div><label for="said" data-t="said"></label><textarea id="said" maxlength="600" aria-describedby="saidNote"></textarea><p id="saidNote" class="small soft" data-t="saidNote"></p></div>
+<div id="early" class="stack" role="alert"></div>
+<button id="show" class="go" type="button" data-t="show"></button><p id="status" role="status"></p>
+<div id="result" class="stack" hidden><h2 id="resTitle" tabindex="-1" data-t="resTitle"></h2><div id="answers" class="stack"></div><p id="copied" class="small" role="status"></p>
+<div class="row"><a class="btn go" href="#brand" data-t="brandGo"></a><button id="again" type="button" data-t="again"></button></div></div>
+</div>
+</section>
+
+<section id="v-brand" tabindex="-1" hidden>
+<div class="wide band stack"><h1 data-t="brandTitle"></h1><p data-t="brandText"></p>
+<ul class="learn"><li data-t="b1"></li><li data-t="b2"></li><li data-t="b3"></li></ul>
+<p><b data-t="made"></b></p><div><label for="type" data-t="chartType"></label><select id="type"></select></div>
+<div id="chart"></div><p id="chartNote" class="small soft"></p></div>
+</section>
+</main>
+<footer><div class="wide"><h3 data-t="about"></h3><p data-t="aboutText"></p><p data-t="urgentNote"></p></div></footer>
+<script>
+// Spots likely emergencies by their wording, without the AI or the internet.
+// All three demos (claim-to-evidence, routine-passport, barrier-aware-routine) use this same list: keep the copies
+// the same except for the last line. It runs before any text is sent. It cannot catch every case, and a false alarm
+// is possible. The wordings are a draft. A fluent Hindi speaker on the team checked sample phrases on 25 December 2026,
+// not the whole list. No health professional has checked it.
+const {urgentPatterns,eyePatterns} = (() => {
+  const start = '(?<![\\p{L}\\p{M}\\p{N}])'
+  const end = '(?![\\p{L}\\p{M}\\p{N}])'
+  const near = '[^.!?।\\n]{0,40}?'
+  const word = (text,flags = 'u') => new RegExp(start+'(?:'+text+')'+end,flags)
+  const either = (a,b) => word(`(?:${a})${near}${start}(?:${b})|(?:${b})${near}${start}(?:${a})`)
+  // "My skin can't breathe" is about pores, not breathing.
+  const notSkin = '(?<!(?:skin|pores?|face|twacha|chehr[ae]|त्वचा|स्किन|चेहर[ाे])[^.!?।,\\n]{0,15})'
+  const no = '(?:nahi+n?|nahee|nhi|nai|नहीं|नही)'
+  const hard = 'dikk?at|takl?[ei]+f|problem|pareshani|mushkil|दिक्कत|तकलीफ|परेशानी|मुश्किल|समस्या'
+  // Not "sans fragrance". Not suji (semolina) or soojh (an idea).
+  const breath = 'saa+n+s|sans(?= (?:l[ei]|la|na|nhi|me|ph|ful|ruk|atak|bhi|hi) ?)|saas(?= (?:na|nhi|lene|phool|ruk|ghut))|सांस'
+  const swollen = '(?<!no |reduces (?:face |facial )?)swell\\p{L}*|swollen|(?:soo?j|suj)(?!h|i(?! h[ua]i))\\p{L}*|सूज[\\p{L}\\p{M}]*'
+  const product = 'sunscreen|cream|lotion|serum|face ?wash|cleanser|shampoo|perfume|nail polish|remover|bleach|acid|chemical|toner|peel'
+  // A product in the eye. The claim checker also shows the advice to rinse it.
+  const eyeProduct = product+'|sun ?block|conditioner|soap|body ?wash|mask|moisturi[sz]er|gel|oil|hair (?:dye|colou?r)|dye|cleaner|glue|alcohol|sanitizer|toothpaste|lemon(?: juice)?|nimbu|haldi|turmeric|pyaa?z|onion(?: juice)?|tel|sabun|te[jz]aa?b|क्रीम|लोशन|सीरम|सनस्क्रीन|शैंपू|शैम्पू|साबुन|जेल|तेल|केमिकल|एसिड|तेजाब|ब्लीच|हेयर डाई|फेस ?वॉश|फेस ?पैक|मास्क|नींबू|हल्दी|प्याज'
+  const whose = '(?:my|his|her|their|the|your|one|both)(?: (?:left|right))?'
+  const notCare = '(?! (?:cream|gel|serum|area|care|routine|mask|patch|patches|contour|corner))'
+  const wentIn = '(?:got|gotten|went|gone|splashed|spilled|spilt|squirted|dripped|dropped|fell|flew|rubbed|sprayed|poured|put|touched)'
+  const eyeHindi = '(?:aa?nkh\\p{L}*|आंख[\\p{L}\\p{M}]*) (?:mein|me|mai|में|मे)'
+  const wentHindi = '(?:chal[aie]|gir|ghus|pad|lag|चल[ाीे]|गिर|घुस|पड़?|लग) (?:ga[iy]\\p{L}*|ग[\\p{L}\\p{M}]*)'
+  const eyePatterns = [
+    word(`(?:${eyeProduct})(?: (?!never |not )\\p{L}+){0,2}? ${wentIn}${near} in(?:to)? (?:${whose} )?eyes?${notCare}`),
+    word(`(?<!(?:never|not|n't) (?:\\p{L}+ )?)${wentIn}${near}${start}(?:${eyeProduct})(?: \\p{L}+){0,2}? in(?:to)? (?:${whose} )?eyes?${notCare}`),
+    word(`(?:${eyeProduct})(?: \\p{L}+){0,2}? touched ${whose} eyes?${notCare}`),
+    word(`(?:${eyeProduct}) in(?:to)? eyes?${notCare}`),
+    word('(?:chemical|acid|bleach|cleaner|face ?wash|hair dye|peel)[^.!?।\\n]{0,40}? in(?:to)? (?:my|his|her|their|the|your|one|both)(?: \\p{L}+)? eyes?'+notCare),
+    word(`(?:${eyeProduct})${near}${start}${eyeHindi} (?:[\\p{L}\\p{M}]+ ){0,4}${wentHindi}`),
+    word(`${eyeHindi} (?:[\\p{L}\\p{M}]+ ){0,3}(?:${eyeProduct}) (?:[\\p{L}\\p{M}]+ ){0,3}${wentHindi}`)
+  ]
+  // "Koi farak nahi dikh raha" means the product shows no result, not lost sight.
+  const notResult = '(?<!(?:fa?ra?k|asar|change|result|difference|फर्क|असर|बदलाव) (?:[\\p{L}\\p{M}]+ )?)'
+  const urgentPatterns = [
+    ...eyePatterns,
+    // Breathing
+    word(`${notSkin}(?:can'?t|can ?not|could ?n'?t|could not|unable to|not able to|struggling to|hard to|difficult to|barely) (?:\\p{L}+ )?breathe?`),
+    word("(?:trouble|difficulty|problems?|hard time|struggling)(?: with| in| for)? (?:breathing|breath)|(?:short|shortness) of breath|breathless\\p{L}*|gasping|wheez\\p{L}*|anaphyla\\p{L}*"),
+    word(`${notSkin}(?:breathing (?:trouble|problems?|difficulty|difficulties|${no})|(?:not|stopped) breathing)`),
+    word("(?:i am|i'm|he is|he's|she is|she's|started) choking(?! (?:my|the|your))|chok(?:ed|ing) on"),
+    word(`${notSkin}(?:${breath})${near}${start}(?:${no}|${hard}|ruk\\p{L}*|ghut\\p{L}*|phool\\p{L}*|atak\\p{L}*|रुक[\\p{L}\\p{M}]*|घुट[\\p{L}\\p{M}]*|फूल[\\p{L}\\p{M}]*|अटक[\\p{L}\\p{M}]*)`),
+    word('d[au]m ghut\\p{L}*|दम घुट[\\p{L}\\p{M}]*'),
+    // Swallowing. "Hard to swallow" is also said of prices and pills.
+    word("(?:can'?t|can ?not|trouble|difficulty|unable to|struggling to|(?<!(?:price|cost|pills?|tablets?|capsules?|truth)[^.!?\\n]{0,15})hard to) swallow(?:ing)?"),
+    /(?<!\p{L})(?:nigal|nigla)\p{L}* .{0,12}(?:nahi|nahin|dikkat|takleef|pareshani)|निगल\S* .{0,12}(?:नहीं|दिक्कत|तकलीफ|परेशानी)/u,
+    // Swelling of the face, mouth or throat
+    either('throat|tongue|lips?|mouth|face|airway|gal[ae]|hon?th|hon?ton|jee?bh|zu?baan|mu+n?h|chehr[ae]|गला|गले|होंठ[\\p{L}\\p{M}]*|होठ[\\p{L}\\p{M}]*|जीभ|मुंह|चेहर[ाे]',
+      swollen),
+    word("(?:face|lips?|tongue|eyes?|eyelids?)[^.!?\\n]{0,15}(?:(?<!no |reduces (?:face |facial )?)swell(?:ed|ing)|swollen|puffed|(?<!less )puffy)|(?:swelling|swollen)[^.!?\\n]{0,12} (?:eyes?|eyelids?)"),
+    word('(?:chehr[ae]|mu+n?h|hon?th|aa?nkh(?:e|en|ein)?|zu?baan|jee?bh) (?:\\p{L}+ ){0,2}(?:(?:phoo?l|phul) (?:ga|gy|ra)\\p{L}*|(?:soo?j|suj) (?:ga|gy|ra)\\p{L}*)'),
+    word('(?:चेहर[ाे]|मुंह|होंठ|आंख(?:ें)?|जीभ) (?:[\\p{L}\\p{M}]+ ){0,2}(?:फूल|सूज) (?:ग|रह)[\\p{L}\\p{M}]*'),
+    // "Gale par" is on the neck, as in "gale par lagana band kar diya".
+    word(`throat${near}${start}(?:clos(?:ed|ing|es)|tight\\p{L}*|block\\p{L}*)|(?:tight\\p{L}*|closing|blocked)[^.!?\\n]{0,12} throat|gal[ae] (?!par |pe |pr )[^.!?\\n]{0,12}?(?:band|ghut\\p{L}*|jakad\\p{L}*|tight)|(?:गला|गले) (?!पर |पे )[^.!?।\\n]{0,12}?(?:बंद|घुट|जकड|टाइट)[\\p{L}\\p{M}]*`),
+    // Chest pain, a racing heart, trouble speaking
+    /chest(?! (?:acne|pimples?|hair|area|of)).{0,15}(?:pain|hurt|tight|heav|pressure)|pain.{0,12} chest(?! (?:acne|pimples?|hair))|heart (?:is |was |started |keeps )?(?:racing|pounding)|palpitation/u,
+    /(?<!\p{L})(?:seene|sine|chhati|chati) .{0,12}(?:dard|jakad|bhari)|(?:सीने|छाती) ?.{0,12}(?:दर्द|जकड|भारी)/u,
+    /(?<!\p{L})dil .{0,10}(?:tez|zor).{0,8}dhadak|dhadkan .{0,8}(?:tez|badh)|दिल .{0,10}(?:तेज|जोर).{0,8}धडक|धडकन .{0,8}(?:तेज|बढ)/u,
+    /(?:trouble|difficulty|hard to|hardly|barely|struggl\p{L}+ to) ?(?:speak|talk)(?! (?:about|to|highly|hindi|english))|can(?:'|no)?t (?:speak|talk) (?:properly|clearly)/u,
+    /(?<!\p{L})bolne .{0,6}(?:dikkat|takleef|pareshani)|बोलने ?.{0,6}(?:दिक्कत|तकलीफ|परेशानी)/u,
+    // Dizziness or a fall. "Chakkar" also means a trip or a muddle, and "chakkar aa gaya" is a joke about prices,
+    // so those uses are left out.
+    /(?<!\p{L})(?:dizzy|dizziness)(?!\p{L})|light-? ?headed|black(?:ed|ing) out/u,
+    /(?<!(?<!\p{L})(?:price|daam|dam|kimat|keemat|qeemat|rate|bill|mrp) (?:dekh|sun)\p{L}* (?:kar |ke |hi )?(?:mujhe |mera |to |toh )?)(?<!\p{L})(?:cha(?:k|kk)ar (?:sa |se |jaisa |bhi )?(?:aa(?!(?:j|p|dh|s|m|khir)\p{L}*)|a ?(?:raha|rahe|gaya|gaye|gya)|kha ?(?:kar|ke)|mehsoos)|(?:sar|sir|ser) (?:ghoom|ghum|chakra)\p{L}*)/u,
+    /(?<!(?:दाम|कीमत|रेट|बिल) (?:देख|सुन)\S* (?:कर |के |ही )?(?:मुझे |मेरा |तो )?)(?:चक्कर (?:सा |से |जैसा |भी )?(?:आ(?!ज|प|ध|स|म|ख)|खा ?(?:कर|के)|महसूस)|(?:सिर|सर) (?:घूम|चकरा))/u,
+    /(?<!\p{L})(?:main|mai) (?:gir|behos) ?(?:gaya|gayi|gya|gyi|pada|padi)|(?<![\p{L}\p{M}])मैं गिर ?(?:गया|गई|गयी|पड)/u,
+    // Eyes and sight
+    word("(?<!(?:label|print|text|change|difference|results?)[^.!?\\n]{0,30})(?:can'?t|can ?not|could ?n'?t) see(?: anything| properly| clearly| at all| from| out|(?= *(?:[.!?,;\n]|$)))|(?:lost|losing) (?:my |his |her |their )?(?:vision|sight|eyesight)|gone blind|going blind|(?:vision|sight) (?:is |has )?(?:gone|lost|blurr\\p{L}*)|blurr(?:y|ed) (?:vision|sight)"),
+    either('aa?nkh\\p{L}*|आंख[\\p{L}\\p{M}]*',`${notResult}(?:dikh\\p{L}*(?: \\p{L}+)? ${no}|${no} dikh\\p{L}*|दिख[\\p{L}\\p{M}]*(?: [\\p{L}\\p{M}]+)? ${no}|${no} दिख[\\p{L}\\p{M}]*)|dikhna band|दिखना बंद`),
+    word(`(?:aa?nkh\\p{L}*|आंख[\\p{L}\\p{M}]*) (?:mein|me|mai|में|मे) (?:[\\p{L}\\p{M}]+ ){0,4}(?:chal[aie]|gir|ghus|pad|चल[ाीे]|गिर|घुस|पड़?) (?:ga[iy]\\p{L}*|ग[\\p{L}\\p{M}]*)`),
+    /(?<!(?<!\p{L})(?:label|likha|likhai|print|pack)(?!\p{L}).{0,12})(?<!\p{L})dhun?dh?la .{0,8}(?:dikh|nazar)|aankhon ke (?:saamne|samne|aage) andhera/u,
+    /(?<!(?:लेबल|लिखा|लिखावट|पैक).{0,12})धुंधला .{0,8}(?:दिख|नजर)|आंखों के (?:सामने|आगे) अंधेरा/u,
+    /(?:can(?:'|no)?t|unable to) open (?:my|his|her|their|the) eyes?|eyes? (?:won't|will not|can(?:'|no)?t|not) open|aankh(?:ein|en) .{0,12}(?:khul.{0,8}nahi|nahi.{0,8}khul)|आंखें ?.{0,12}(?:खुल.{0,8}नहीं|नहीं.{0,8}खुल)/u,
+    // Skin coming off. Not sunscreen "on my skin", and not dead skin after a scrub.
+    /(?<!(?:on|from) (?:my |the )?|(?:dead|dry|old) )(?<!\p{L})skin (?:is |was |has |started )?(?:came|com(?:e|ing)|fell|fall(?:en|ing)) off/u,
+    /(?<!(?:dead|dry|mari|hui) )(?<!\p{L})(?:skin|chamdi|twacha) (?:utar|udhad)|(?<!(?:डेड|मृत|रूखी|हुई) )(?:त्वचा|चमडी|स्किन) ?(?:उतर|उधड)/u,
+    // Burns, poisoning, collapse and heavy bleeding. "The acid burns a little" is not a burn.
+    word("(?:chemical|acid|severe|serious|(?:2nd|3rd|second|third)[ -]degree) burns?(?! (?:my|a little|a bit|slightly|when|so))|burn(?:t|ed) (?:by|with|from) (?:\\p{L}+ )?(?:acid|chemical|bleach)|acid attack"),
+    word('te[jz]aa?b\\p{L}*|तेजाब'),
+    word(`(?:swallowed|drank|drunk|drinking|ingested)${near}${start}(?:${product})|(?:baby|child|toddler|son|daughter|kid)(?: has| just)? (?:ate|eaten)${near}${start}(?:${product})`),
+    word(`(?:${product}|क्रीम|लोशन|शैंपू|केमिकल|फेस ?वॉश)(?: \\p{L}+)? (?:pi|pee|nigal|kha|पी|निगल|खा) (?:li|ga|l)\\p{L}*|(?:क्रीम|लोशन|शैंपू|केमिकल|फेस ?वॉश) (?:पी|निगल|खा) (?:ल|ग)[\\p{L}\\p{M}]*`),
+    word("overdosed?|poisoned|zeha?r (?:kha|pi)\\p{L}*|जहर"),
+    word("passed out|faint(?:ed|ing)|feel(?:s|ing)? faint|unconscious|unresponsive|collapsed|seizures?|be+ho+sh\\p{L}*|बेहोश[\\p{L}\\p{M}]*"),
+    word("(?:won'?t|will not|does ?n'?t|not|can'?t) stop bleeding|bleeding (?:heavily|badly|a lot|(?:won'?t|will not|does ?n'?t|is not|isn'?t) stop\\p{L}*)"),
+    word(`(?:khoo?n|खून)${near}${start}(?:${no} (?:ruk|band|रुक|बंद)[\\p{L}\\p{M}]*|(?:band|बंद) ${no})`),
+    // Self-harm. Not a shaving cut, and not killing germs ("ko marna").
+    word("suicid\\p{L}*|kill(?:ing)? my ?self|end(?:ing)? my life|(?:want|going) to die|self[ -]harm\\p{L}*|(?:hurt|cut|harm)(?:ting|ing)? my ?self(?![^.!?\\n]{0,15}shav)|khud ?ku?sh?i|khud ?khushi|aa?tmaha?tya|(?<!ko )mar(?:na|ne) (?:chah|ka man)\\p{L}*|jeena nahi\\p{L}*|jaan de\\p{L}*|आत्महत्या|खुदकुशी|(?<!को )मरना चाह[\\p{L}\\p{M}]*|जीना नहीं|जान दे[\\p{L}\\p{M}]*")
+  ]
+  return {urgentPatterns,eyePatterns}
+})()
+
+const plainWords = text => String(text).normalize('NFC').toLowerCase().replace(/[‘’`´]/g,"'").replace(/ँ/g,'ं').replace(/़/g,'')
+  .replace(/[^\S\n]+/g,' ')
+const looksUrgent = text => urgentPatterns.some(pattern => pattern.test(plainWords(text)))
+const productInEye = text => eyePatterns.some(pattern => pattern.test(plainWords(text)))
+if (typeof module !== 'undefined') module.exports = {looksUrgent,productInEye}
+
+// Finds likely cards by shared words. No AI: the reader always picks the claim.
+// Each line lists other words people use for the card, in English, Hinglish and Hindi.
+const extraWords = {
+  W1:'water resistant waterproof swimming swim pool sweat paani pani utarta पानी वॉटर रेज़िस्टेंट वाटरप्रूफ तैरना पसीना धुलता',
+  C2:'spf 30 50 longer hours ghante timer burn dhoop der घंटे धूप देर',
+  C3:'spf uv uva uvb broad spectrum label kinds tarah यूवी',
+  C4:'once morning day sunset reapply again subah ek baar din ek layer सुबह एक बार दिन दोबारा',
+  C5:'expiry expire expired old date bottle last year purana पुराना एक्सपायरी तारीख',
+  C6:'cloud clouds cloudy rain rainy monsoon skip baadal badal baarish barish बादल बारिश मौसम',
+  C7:'dark brown dusky black skin melanin sanwla sanwli saanvla kali सांवले सांवली काली गहरी त्वचा मेलानिन',
+  C8:'hypoallergenic allergy allergic sensitive reaction एलर्जी हाइपोएलर्जेनिक',
+  C9:'fairness whitening lightening cream prescription shop gora parchi bina फेयरनेस गोरा पर्ची क्रीम',
+  C10:'natural organic herbal ayurvedic kitchen homemade side effect effects face pack harmless kudrati gharelu nuksan प्राकृतिक नेचुरल हर्बल आयुर्वेदिक घरेलू नुकसान',
+  C11:'review reviews rating ratings stars comments influencer रिव्यू रेटिंग कमेंट',
+  C12:'aloe vera aloevera harmless safe side effect reaction एलोवेरा नुकसान',
+  C13:'aloe vera aloevera pimple pimples acne muhase muhaase एलोवेरा मुंहासे पिंपल',
+  C14:'scrub scrubbing exfoliate rub coffee besan sugar pores pimple pimples acne ragdo ragdna स्क्रब बेसन कॉफी रगड़ मुंहासे पिंपल',
+  C15:'dandruff oil oiling scalp hair tel rusi roosi डैंड्रफ रूसी तेल सिर',
+  C16:'onion juice hair fall regrow growth bald baldness pyaz pyaaz baal प्याज रस बाल गंजापन',
+  C17:'lemon turmeric dark spots spot tan pigmentation lighten brighten nimbu haldi daag नींबू हल्दी दाग धब्बे टैन',
+  C18:'ringworm fungal fungus itch daad khujli steroid cream medical shop दाद खुजली फंगल स्टेरॉयड',
+  C19:'steroid betnovate betamethasone clobetasol mometasone panderm face fair gora pimples स्टेरॉयड बेटनोवेट गोरा चेहरा',
+  C20:'eczema contagious spread spreads touch catch failta chhune एक्ज़िमा छूने फैलता',
+  C21:'dirt dirty wash washing face pimple pimples acne ganda gandagi गंदा गंदगी मुंहासे पिंपल चेहरा',
+  C22:'oily food fried chocolate diet eat pimple pimples acne khana khane teekha tala खाना चॉकलेट तला मुंहासे पिंपल',
+  C23:'sunscreen ageing aging wrinkles wrinkle sunburn jhurriyan jhurri झुर्रियां बुढ़ापा सनबर्न',
+  C24:'sunscreen dark spots pigmentation melasma fade fading daag jhaiyan jhai झाइयां दाग धब्बे सनस्क्रीन',
+  C25:'tan tanning suntan healthy damage टैन टैनिंग',
+  C26:'moisturiser moisturizer damp wet bath shower geeli geela गीली मॉइस्चराइज़र नहाने',
+  C27:'psoriasis contagious spread spreads touch chhune failta सोरायसिस छूने फैलता',
+  C28:'fish milk vitiligo white patches machhli machli doodh safed daag मछली दूध सफेद दाग',
+  C29:'hives urticaria pitti allergy food पित्ती एलर्जी खाना',
+  C30:'scabies dirty bathe mites khujli स्केबीज़ खुजली गंदे',
+  C31:'wart warts massa masse cut burn thread kaat मस्सा मस्से काट',
+  C32:'prickly heat rash ghamori ghamoriyan cream ointment powder घमौरी घमौरियां',
+  C33:'toothpaste colgate pimple pimples टूथपेस्ट कोलगेट मुंहासे पिंपल',
+  C34:'mineral physical chemical zinc sunscreen मिनरल केमिकल सनस्क्रीन',
+  C35:'pop popping squeeze squeezing pick zit zits pimple pimples pus phod phodna dabana फोड़ दबाना मुंहासे पिंपल',
+  C36:'oily skin acne prone moisturiser moisturizer तैलीय ऑयली मॉइस्चराइज़र',
+  C37:'homemade diy natural sunscreen coconut oil nariyal tel ghar नारियल तेल घर सनस्क्रीन',
+  C38:'rice water hair growth grow chawal paani baal चावल पानी बाल',
+  C39:'biotin tablets gummies supplement supplements hair nails naakhun बायोटिन गोली बाल नाखून',
+  C40:'shave shaving razor thicker darker hair mote ghane रेज़र शेव बाल मोटे घने',
+  C41:'burn burnt toothpaste colgate ghee butter ice jal jala jalne chhala जल जला जलने घी बर्फ टूथपेस्ट छाला',
+  C42:'lice louse head dirty hygiene joon joo जूं जुएं गंदे बाल',
+  C43:'kajal kohl surma eye eyes aankh aankhon काजल सुरमा आंख आंखों',
+  C44:'black henna mehndi mehandi kali मेहंदी मेंहदी काली',
+  C45:'vitiligo white patches leprosy safed daag spread touch failta chhune kodh सफेद दाग कोढ़ छूने फैलता',
+  C46:'stretch mark marks almond badam olive cocoa butter vitamin oil pregnancy स्ट्रेच मार्क्स बादाम तेल',
+  C47:'tea tree oil pimple pimples acne टी ट्री ऑयल मुंहासे पिंपल',
+  C48:'glutathione drip drips injection injections fair glow gora ग्लूटाथियोन इंजेक्शन ड्रिप गोरा'
+}
+const skipWords = new Set(('a an the is are it its i you my your me we to of in on at and or so if for with not no do does dont never always just only be been can will that this than from by as have has any all '+
+  'hai hain ho hota hoti hote ka ki ke ko se me mein mai par pe bhi hi toh to aur ya koi sab nahi nahin mat matlab lagao laga lagana lagane kya kar karo skin good use using works work works '+
+  'है हैं हो होता होती होते का की के को से में पर भी ही तो और या कोई नहीं मत लगाओ लगाने लगाना क्या').split(' '))
+const wordsOf = text => String(text).normalize('NFC').toLowerCase().replace(/ँ/g,'ं').replace(/़/g,'').replace(/[‘’'`´]/g,'')
+  .replace(/ph(?=al|ail|ayl)/g,'f').split(/[^\p{L}\p{M}\p{N}]+/u).filter(w => w && !skipWords.has(w))
+
+function searchIndex(cards) {
+  const list = cards.map(card => ({id:card.id, words:new Set(wordsOf([extraWords[card.id],card.claim.en,card.claim.hi].join(' ')))}))
+  const count = {}
+  for (const {words} of list) for (const w of words) count[w] = (count[w] || 0)+1
+  const worth = w => Math.log(1+list.length/count[w])
+  return query => {
+    const asked = [...new Set(wordsOf(query))]
+    const scored = list.map(({id,words}) => {
+      let score = 0
+      for (const q of asked) {
+        if (words.has(q)) score += worth(q)
+        // "pimpl" while typing, or "sunscreens"
+        else if (q.length > 3) {
+          let best = 0
+          for (const w of words) if (w.length > 3 && (w.startsWith(q) || q.startsWith(w))) best = Math.max(best,worth(w)*0.7)
+          score += best
+        }
+      }
+      return {id,score}
+    }).filter(s => s.score > 0).sort((a,b) => b.score-a.score)
+    return scored.filter(s => s.score >= scored[0].score*0.45).slice(0,6).map(s => s.id)
+  }
+}
+
+// Questions about one person, a baby or a pregnancy get no card, as in the live version.
+const personalPatterns = [
+  /\b(?:should i|can i|which (?:cream|medicine)|what (?:should|can) i|safe for (?:me|my))\b/,
+  /\b(?:my|our|meri|mera|mere) (?:\S+ ){0,4}?(?:baby|son|daughter|child|kid|bet[ai]|bacch[aei]|bachh[aei])\b/,
+  /\bi(?: am|'m) (?:pregnant|breastfeeding)\b|\bmain pregnant\b/,
+  /\bkya (?:lagau|lagaun|lagaoon|karu|karun|karoon|khau|khaun)\b/,
+  /क्या (?:लगाऊ|करू|खाऊ)|मेर[ीेा] (?:\S+ ){0,4}?(?:बेटी|बेटा|बेटे|बच्च)|मैं (?:गर्भवती|प्रेगनेंट)/
+]
+const looksPersonal = text => personalPatterns.some(p => p.test(String(text).normalize('NFC').toLowerCase().replace(/[‘’`´]/g,"'").replace(/ँ/g,'ं').replace(/\u093c/g,'')))
+if (typeof module !== 'undefined') module.exports = {searchIndex,looksPersonal,extraWords}
+
+const looksMedicinal = (() => {
+// A backstop in case the AI does not recognise a medicine. It cannot catch every one. A false alarm only means "Ask first".
+// Compiled on 25 December 2026. No doctor or pharmacist has checked it. Sources are in docs/live-ai.md.
+const start = '(?<![\\p{L}\\p{M}\\p{N}])', end = '(?![\\p{L}\\p{M}\\p{N}])';
+
+// Ingredients and drug classes. Parts of words are used where a whole drug family shares them: "metasone" and
+// "methasone" cover mometasone and betamethasone, "conazole" covers luliconazole and ketoconazole.
+const INGREDIENTS = new RegExp([
+  'steroid','met(?:h)?asone','cortisone','prednis','prednicarbate','clobetas','halobetasol','desonide','fluocino','fluticasone','diflorasone','triamcinolone','halcinonide',
+  'tretinoin','adapalene','tazarotene','trifarotene','acitretin','hydroquinone',
+  // Not a bare "azole": climbazole is in ordinary dandruff shampoos.
+  'conazole','trimazole','fonazole','tolnaftate','nystatin','terbinafine','butenafine','amorolfine','ciclopirox','griseofulvin','clioquinol',
+  'antibiotic','m[yi]cin','oxacin','cycline','mupirocin','fusidic','fusidate','framycetin','polymyxin','bacitracin','sulfadiazine','sulphadiazine','metronidazole','dapsone','acyclovir','aciclovir',
+  'crolimus','calcipotri','imiquimod','crisaborole','permethrin','ivermectin','crotamiton','dithranol','methoxsalen','trioxsalen','eflornithine','cyclosporin','ciclosporin','azathioprine',
+  'coal ?tar(?! (?:dye|colou?r))','podophyllotoxin','methotrexate','minoxidil',
+  // Not a bare "benzoyl", which is also inside the names of common sunscreen filters.
+  start+'benzoyl'+end+'(?! \\p{L}*ate)',
+  'स्टेर[ॉोा]?[यइ]ड','एंटीबायोटिक'
+].join('|'),'giu');
+
+// Brands sold in India whose ingredients are on the list above.
+const BRANDS = new RegExp(start+'(?:'+[
+  // With a steroid, often with an antifungal or antibiotic
+  'betnovate','betnederm','panderm','quadriderm','fourderm','lobate','tenovate','cosvate','clobetamil','zincoderm','topisal','dipsalic','diprovate','lotriderm','candid[ -]?b','momate','elocon','eumosone','flutivate',
+  // Skin lightening creams with hydroquinone, tretinoin and a steroid
+  'skinlite','melacare','skinshine','melalite','cosmelite','lomela','melabest','melamet','elosone','no scars cream',
+  // Acne
+  'retino[ -]?a','retin-a','a-ret','adaferin','epiduo','deriva','faceclin','clindac','acnovate','persol','benzac','aziderm','ezanic',
+  // Fungal and bacterial infection, eczema
+  'candid(?: 1%?)? (?:cream|powder|lotion|gel)','onabet','terbicip','luli(?:fin|can|z|bet|tec|act|derm|con)','t[ -]?bact','mupicip','fucidin','soframycin','neosporin','tacroz','tacrotor','talimus',
+  'बेटनोवेट','पैंडर्म','पैनडर्म','पैन्डर्म','पेनडर्म'
+].join('|')+')'+end,'iu');
+
+const PRESCRIPTION = /(?<!non[- ]?|\bno )prescription|schedule h1?\b|\brx\b/i;
+
+// These acids are also in ordinary cosmetics, so only a medicine's strength counts.
+const STRENGTHS = [{name:'salicylic acid',from:3},{name:'azelaic acid',from:10}];
+function strong(text) {
+  return STRENGTHS.some(({name,from}) => {
+    const amount = '(\\d+(?:\\.\\d+)?) ?%(?: ?\\(?w ?/ ?w\\)?)?';
+    const found = [...text.matchAll(new RegExp(`${amount} ?${name}|${name}[ :(-]{0,3}${amount}`,'gi'))];
+    return found.some(match => Number(match[1] ?? match[2]) >= from);
+  });
+}
+
+// "Steroid free" and "free from parabens and hydroquinone" say that the medicine is absent.
+function absent(text, from, to) {
+  if (/^s?[ -]free(?!\p{L})/iu.test(text.slice(to))) return true;
+  // A strength after the name means that it is in the product.
+  if (/^[^,.;]{0,12}?\d ?%/u.test(text.slice(to))) return false;
+  const before = text.slice(0,from).split(/[.;:\n।]/).pop();
+  const said = [...before.matchAll(/(?<!\p{L})(?:free (?:from|of)|no|without|zero)(?!\p{L})/giu)].pop();
+  // Anything the packet says it contains after that point is present again.
+  return !!said && !/(?<!\p{L})(?:with|contains?|containing|has|plus|but)(?!\p{L})|\d ?%/iu.test(before.slice(said.index+said[0].length));
+}
+
+function looksMedicinal(text) {
+  text = String(text).normalize('NFC').replace(/\s+/g,' ');
+  return BRANDS.test(text) || PRESCRIPTION.test(text) || strong(text)
+    || [...text.matchAll(INGREDIENTS)].some(match => !absent(text,match.index,match.index+match[0].length));
+}
+
+return looksMedicinal
+})()
+// Fixed rules and fixed replies. The AI only sorts words into reasons; this file decides what the page may say.
+// Both the local server and the page use this file. No professional has reviewed the replies.
+
+
+const TYPES = {cleanser:'Cleanser', moisturizer:'Moisturizer', sunscreen:'Sunscreen', treatment:'Serum or active', other:'Other product', medicine:'Medicine'};
+const TIMES = {morning:'Morning', evening:'Evening', both:'Morning and evening', unsure:'Not sure'};
+const REASONS = {
+  noresult:'I see no change yet', improved:'My skin already looks better', forgot:'I forget', toomany:'Too many steps or too little time',
+  unsure:'I am not sure when or in what order', cost:'It costs too much', unavailable:'I cannot find it near me', place:'It does not fit where I am now, such as a hostel or travel', feel:'I dislike how it feels, smells or looks',
+  pack:'The pack is hard to use', conflict:'I was told two different things', other:'Something else'
+};
+// Backstops in case the AI misses something. A false alarm only sends the person to a professional.
+const MEDICINE = /tretinoin|adapalene|hydroquinone|clindamycin|erythromycin|benzoyl|ketoconazole|clotrimazole|steroid|cortisone|betamethasone|mometasone|clobetasol|fluticasone|minoxidil|antibiotic|prescription|prescribed|\brx\b/i;
+const REACTION = /\bburn(s|ed|ing|t)?\b|\bsting(s|ing)?\b|\bstung\b|\bitch|\brash(es)?\b|redness|(gone|went|turned|turns|goes|got) red|swell|swollen|blister|peeling|bleed|allerg|irritat|breakouts?|jal(an|ne|ta|ti|raha|rahi)\b|khujli|sujan|soojan|\blaal\b|(^|[^\u0900-\u0963])(जल(न|ता|ती|ने|\s?रह)|लाल(िमा|ी)?(?![\u0900-\u0963]))|खुजली|सूजन|छाले|एलर्जी/i;
+const plain = text => String(text).normalize('NFC').replace(/[\u2018\u2019]/g,"'");
+const squash = text => plain(text).replace(/\s+/g,' ').trim().toLowerCase();
+const quoted = (part, whole) => squash(part).length > 1 && squash(whole).includes(squash(part));
+
+function validRoutine(steps) {
+  return Array.isArray(steps) && steps.length > 0 && steps.length <= 8 && steps.every(step => step && typeof step.name === 'string' &&
+    step.name.trim() && step.name.length <= 80 && Object.hasOwn(TYPES,step.type) && Object.hasOwn(TIMES,step.time));
+}
+
+const isMedicine = step => step.type === 'medicine' || (MEDICINE.test(plain(step.name)) || looksMedicinal(plain(step.name)));
+
+// Safety comes first and does not depend on the AI. Returns a route, or null when a normal reply is allowed.
+function safety(steps, said) {
+  const words = plain(said);
+  if (looksUrgent(said)) return 'urgent';
+  if (REACTION.test(words)) return 'reaction';
+  if ((MEDICINE.test(words) || looksMedicinal(words))) return 'medicine';
+  return null;
+}
+
+// Turns the AI's sorting into reasons a person can confirm. Anything without words to prove it is dropped.
+function sortReading(steps, said, read) {
+  const own = safety(steps,said);
+  if (own === 'urgent' || read.route === 'urgent') return {route:'urgent'};
+  if (own === 'reaction' || read.route === 'reaction') return {route:'reaction'};
+  if (own === 'medicine') return {route:'medicine'};
+  if (read.sensitive) return {route:'sensitive'};
+  const reasons = [];
+  for (const item of read.route === 'reasons' ? read.reasons : []) {
+    if (!quoted(item.quote,said) || item.step < 0 || item.step > steps.length) continue;
+    if (reasons.some(old => old.step === item.step && old.reason === item.reason)) continue;
+    reasons.push({step:item.step, reason:item.reason, quote:item.quote.trim()});
+  }
+  return reasons.length ? {route:'reasons', reasons:reasons.slice(0,3)} : {route:'unclear'};
+}
+
+// Reasons where the person may still manage part of the routine.
+const FITS = ['toomany','unavailable','place'];
+
+// step is 0 for the whole routine, otherwise its number. goBack is false when the person is happy without it.
+function reply(steps, {step, reason}, goBack = true) {
+  if (!validRoutine(steps) || !Number.isInteger(step) || step < 0 || step > steps.length || !Object.hasOwn(REASONS,reason)) return {route:'unclear'};
+  if (step ? isMedicine(steps[step-1]) : steps.some(isMedicine)) return {route:'medicine'};
+  return goBack ? {route:'reply', reason, step} : {route:'done'};
+}
+
+// The steps the person says they can still do. They choose; nothing is recommended. A medicine always stays in the list.
+// Returns null when nothing was left out.
+function plan(steps, keep) {
+  if (!validRoutine(steps)) return null;
+  const kept = steps.map((_,i) => i+1).filter(n => keep.includes(n) || isMedicine(steps[n-1]));
+  return kept.length === steps.length ? null : {route:'plan', keep:kept};
+}
+
+const planLines = (steps, lang) => steps.map((step,i) => `${i+1}. ${step.name.trim()} (${(lang === 'hi' ? TIMES_HI : TIMES)[step.time]})`).join('\n');
+const TIMES_HI = {morning:'सुबह', evening:'रात', both:'सुबह और रात', unsure:'पक्का नहीं'};
+
+// Each entry: title, what to do now, message for an advisor. {p} is the product, {plan} is the routine as entered.
+const TEXT = {
+  en:{
+    noresult:['Find out how long it should take','Check when you started, and look for a time on the packet. Do not use more, or add another product, to speed it up. Ask before you give up or start something new.','I have been using {p} and see no change yet. How long should I give it, and when should I stop?'],
+    improved:['Ask if this step was meant to continue','Better-looking skin does not tell you whether the routine is finished. Ask before you stop or buy more.','My skin looks better now. Should I continue with {p}, use it less often, or stop?'],
+    forgot:['Put it where you will see it','Keep it beside something you use at the same time, such as your toothbrush. If you miss a time, do not use extra to make up for it.','I often forget {p}. Is there a simpler way to fit it into my day?'],
+    toomany:['Ask which step matters most','A shorter routine you can keep may suit you better than dropping everything. Your advisor can say which step to keep on a busy day.','I cannot manage every step on busy days. Which of these matter most?\n{plan}'],
+    unsure:['This is the routine you entered','{plan}\n\nCheck it against your packet or advice note. If they do not settle it, ask.','I am not sure when to use {p}, or in what order. Can you check this?\n{plan}'],
+    cost:['Use what you have, then ask for a cheaper option','If your pack is in date and suits you, there is no need to buy another yet. Ask about a smaller pack or a cheaper product before it runs out.','{p} costs too much for me. Is there a smaller pack or a cheaper product that would do the same job?'],
+    unavailable:['Ask before you replace it','Do not guess from a similar-looking pack. If someone advised it, ask them which other products would do, and keep the names. If you chose it yourself, ask a pharmacist what to look for.','I cannot find {p} near me. Which other products would do the same job?'],
+    place:['Keep what works where you are','Ask whether this can wait until you are back, or be done in a simpler way. You do not have to drop everything else.','I cannot use {p} where I am living or staying now. Can it wait, or is there a simpler way to do the same job?'],
+    feel:['Say what feels wrong','Describe it: sticky, heavy, strong smell, white marks. That helps someone suggest a texture you will use, so the next pack is not wasted.','I do not like how {p} feels, smells or looks on my skin. Is there another texture that would do the same job?'],
+    pack:['Ask for help with the pack','Ask the shop to show you how it opens, or whether it comes with a pump or an easier cap.','The pack of {p} is hard for me to use. Is there one that is easier to open or hold?'],
+    conflict:['Ask one person to settle it','Show both instructions to the person who knows your skin best. This demo cannot choose between them.','I was told two different things about {p}. Which should I follow?'],
+    other:['Ask a pharmacist or skin specialist','This demo has no reply for this reason, so it will not guess.','I am having trouble with {p}. Can you help me decide what to do?'],
+    whole:'my skincare routine'
+  },
+  hi:{
+    noresult:['पूछें कि असर दिखने में कितना समय लगता है','देखें कि आपने कब शुरू किया था और पैक पर कोई समय लिखा है या नहीं। जल्दी असर के लिए ज़्यादा न लगाएं और कोई नया प्रोडक्ट न जोड़ें। छोड़ने या कुछ नया शुरू करने से पहले पूछें।','मैं {p} इस्तेमाल कर रहा/रही हूं, पर अभी कोई फ़र्क नहीं दिखा। इसे कितना समय दूं, और कब बंद करूं?'],
+    improved:['पूछें कि क्या इसे जारी रखना था','त्वचा बेहतर दिखने से यह पता नहीं चलता कि रूटीन पूरा हो गया। बंद करने या दोबारा खरीदने से पहले पूछें।','मेरी त्वचा अब बेहतर दिखती है। क्या {p} जारी रखूं, कम करूं, या बंद कर दूं?'],
+    forgot:['इसे ऐसी जगह रखें जहां नज़र पड़े','इसे उस चीज़ के पास रखें जो आप उसी समय इस्तेमाल करते हैं, जैसे टूथब्रश। एक बार छूट जाए तो बाद में ज़्यादा न लगाएं।','मैं अक्सर {p} लगाना भूल जाता/जाती हूं। क्या इसे दिन में शामिल करने का कोई आसान तरीका है?'],
+    toomany:['पूछें कि सबसे ज़रूरी स्टेप कौन सा है','सब कुछ छोड़ने से बेहतर शायद एक छोटा रूटीन हो जो आप निभा सकें। आपके सलाहकार बता सकते हैं कि व्यस्त दिन में कौन सा स्टेप रखें।','व्यस्त दिनों में मैं सारे स्टेप नहीं कर पाता/पाती। इनमें सबसे ज़रूरी कौन से हैं?\n{plan}'],
+    unsure:['यह वही रूटीन है जो आपने लिखा','{plan}\n\nइसे पैक या सलाह वाले नोट से मिलाएं। फिर भी साफ़ न हो तो पूछें।','मुझे पक्का नहीं पता कि {p} कब और किस क्रम में लगाना है। क्या आप इसे देख सकते हैं?\n{plan}'],
+    cost:['जो है उसे इस्तेमाल करें, फिर सस्ता विकल्प पूछें','पैक की तारीख ठीक है और वह आपको सूट करता है, तो अभी दूसरा खरीदने की ज़रूरत नहीं। खत्म होने से पहले छोटे पैक या सस्ते प्रोडक्ट के बारे में पूछें।','{p} मेरे लिए महंगा है। क्या कोई छोटा पैक या सस्ता प्रोडक्ट है जो यही काम करे?'],
+    unavailable:['बदलने से पहले पूछें','मिलता-जुलता पैक देखकर अंदाज़ा न लगाएं। अगर किसी ने सलाह दी थी, तो उनसे पूछें कि और कौन से प्रोडक्ट चलेंगे, और नाम लिख लें। अगर आपने खुद चुना था, तो फ़ार्मासिस्ट से पूछें कि क्या देखना है।','मुझे आसपास {p} नहीं मिल रहा। यही काम करने वाले और कौन से प्रोडक्ट चलेंगे?'],
+    place:['जहां हैं, वहां जो हो सके वह जारी रखें','पूछें कि क्या यह लौटने तक रुक सकता है, या किसी आसान तरीके से हो सकता है। बाकी सब छोड़ना ज़रूरी नहीं।','मैं अभी जहां रह रहा/रही हूं, वहां {p} इस्तेमाल नहीं हो पाता। क्या यह रुक सकता है, या यही काम करने का कोई आसान तरीका है?'],
+    feel:['बताएं कि क्या अच्छा नहीं लगता','साफ़ बताएं: चिपचिपा, भारी, तेज़ खुशबू, सफ़ेद निशान। इससे ऐसा प्रोडक्ट चुनना आसान होगा जो आप सच में लगाएं, और अगला पैक बेकार न जाए।','मुझे त्वचा पर {p} का एहसास, खुशबू या रंग पसंद नहीं। क्या यही काम करने वाला कोई दूसरा टेक्सचर है?'],
+    pack:['पैक के लिए मदद मांगें','दुकान पर पूछें कि यह कैसे खुलता है, या क्या यह पंप या आसान ढक्कन के साथ आता है।','{p} का पैक इस्तेमाल करना मेरे लिए मुश्किल है। क्या कोई ऐसा पैक है जिसे खोलना या पकड़ना आसान हो?'],
+    conflict:['एक ही व्यक्ति से तय करवाएं','दोनों सलाह उस व्यक्ति को दिखाएं जो आपकी त्वचा को सबसे अच्छी तरह जानता है। यह डेमो दोनों में से चुन नहीं सकता।','मुझे {p} के बारे में दो अलग बातें बताई गईं। किसे मानूं?'],
+    other:['फ़ार्मासिस्ट या त्वचा विशेषज्ञ से पूछें','इस वजह के लिए डेमो में कोई जवाब नहीं है, इसलिए यह अंदाज़ा नहीं लगाएगा।','मुझे {p} में दिक्कत आ रही है। क्या आप तय करने में मदद कर सकते हैं?'],
+    whole:'अपना स्किनकेयर रूटीन'
+  }
+};
+// Shown instead of any tip.
+const STOP = {
+  en:{
+    urgent:['Get help now','Call 112 or go to the nearest hospital. This demo cannot tell how serious it is.'],
+    reaction:['Do not push through this','Trouble breathing, speaking or seeing, a swollen face or throat, eyes that will not open, chest pain, feeling faint, or skin coming off? Call 112 now.\n\nIf not, check the warning on the packet, and speak to a pharmacist or dermatologist before you use it again. This demo cannot tell what caused it, so it gives no routine tips.'],
+    medicine:['Ask the doctor or pharmacist who gave it','This involves a medicine. Do not stop, change or replace it because of this demo.'],
+    sensitive:['Ask a doctor or pharmacist first','You mentioned pregnancy, breastfeeding, a child or a recent procedure. This demo gives no tips for that.'],
+    done:['You do not have to go back','Stopping something does not mean you must restart it. If a doctor, pharmacist or skin specialist advised it, ask them before you stop for good. Also ask someone if your skin gets worse.'],
+    unclear:['We could not sort this','Pick the closest reason yourself, or say a little more.']
+  },
+  hi:{
+    urgent:['अभी मदद लें','112 पर कॉल करें या सबसे पास के अस्पताल जाएं। यह डेमो नहीं बता सकता कि यह कितना गंभीर है।'],
+    reaction:['इसे सहते हुए जारी न रखें','सांस लेने, बोलने या देखने में दिक्कत, चेहरे या गले में सूजन, आंखें न खुलना, सीने में दर्द, चक्कर या बेहोशी, या त्वचा उतरना? अभी 112 पर कॉल करें।\n\nअगर ऐसा नहीं है, तो पैक पर लिखी चेतावनी देखें, और दोबारा लगाने से पहले फ़ार्मासिस्ट या त्वचा विशेषज्ञ से बात करें। यह डेमो नहीं बता सकता कि ऐसा क्यों हुआ, इसलिए कोई टिप नहीं देता।'],
+    medicine:['जिस डॉक्टर या फ़ार्मासिस्ट ने दी, उनसे पूछें','इसमें दवा शामिल है। इस डेमो की वजह से उसे बंद न करें, न बदलें।'],
+    sensitive:['पहले डॉक्टर या फ़ार्मासिस्ट से पूछें','आपने गर्भावस्था, स्तनपान, बच्चे या हाल की किसी प्रक्रिया का ज़िक्र किया। इसके लिए यह डेमो कोई टिप नहीं देता।'],
+    done:['दोबारा शुरू करना ज़रूरी नहीं','कुछ छोड़ने का मतलब यह नहीं कि उसे फिर शुरू करना ही है। अगर डॉक्टर, फ़ार्मासिस्ट या त्वचा विशेषज्ञ ने सलाह दी थी, तो पूरी तरह बंद करने से पहले उनसे पूछें। त्वचा खराब होने लगे, तब भी किसी से पूछें।'],
+    unclear:['हम इसे समझ नहीं पाए','सबसे नज़दीकी वजह खुद चुनें, या थोड़ा और बताएं।']
+  }
+};
+const PLAN = {
+  en:{title:'Your routine for now', note:'You chose these steps. Nobody has checked that they are enough.', medicine:'A medicine stays in the list. Ask the person who gave it before you skip it.',
+    message:'For now I can only do these steps. Is that enough, or should I change something?', none:'You said no step works right now. Ask which one to start with.', ask:'I cannot do any of my routine right now. Which one step should I start with?'},
+  hi:{title:'अभी के लिए आपका रूटीन', note:'ये स्टेप आपने चुने हैं। किसी ने जांचा नहीं है कि ये काफ़ी हैं।', medicine:'दवा सूची में रहेगी। उसे छोड़ने से पहले जिसने दी, उनसे पूछें।',
+    message:'अभी मैं सिर्फ़ ये स्टेप कर सकता/सकती हूं। क्या इतना काफ़ी है, या कुछ बदलूं?', none:'आपने कहा कि अभी कोई स्टेप नहीं हो पाएगा। पूछें कि किससे शुरू करें।', ask:'अभी मैं अपने रूटीन का कोई स्टेप नहीं कर पा रहा/रही। किस एक स्टेप से शुरू करूं?'}
+};
+function wording(steps, answer, lang = 'en') {
+  lang = lang === 'hi' ? 'hi' : 'en';
+  if (answer.route === 'plan') {
+    const say = PLAN[lang], kept = answer.keep.map(n => steps[n-1]), lines = planLines(kept,lang);
+    if (!kept.length) return {title:say.title, now:say.none, message:say.ask};
+    return {title:say.title, now:lines+'\n\n'+say.note+(kept.some(isMedicine) ? ' '+say.medicine : ''), message:say.message+'\n'+lines};
+  }
+  if (answer.route !== 'reply') {
+    const [title,now] = STOP[lang][Object.hasOwn(STOP.en,answer.route) ? answer.route : 'unclear'];
+    return {title, now, message:''};
+  }
+  const name = answer.step ? '"'+steps[answer.step-1].name.trim()+'"' : TEXT[lang].whole;
+  // Function replacements keep a "$" in a product name from being read as a pattern.
+  const put = text => text.replace(/\{p\}/g,() => name).replace(/\{plan\}/g,() => planLines(steps,lang));
+  const [title,now,message] = TEXT[lang][answer.reason].map(put);
+  return {title, now, message:message[0].toUpperCase()+message.slice(1)};
+}
+
+// The brand view holds a product type and a reason, never the person's words or product.
+const MIN_GROUP = 20;
+function brandView(counts, type) {
+  const rows = Object.entries(counts[type] || {}).filter(([,n]) => n > 0).sort((a,b) => b[1]-a[1]);
+  const shown = rows.filter(([,n]) => n >= MIN_GROUP);
+  // The total covers shown groups only, so the size of a hidden one cannot be worked out.
+  return {total:shown.reduce((sum,[,n]) => sum+n,0), rows:shown, hidden:shown.length < rows.length};
+}
+
+// Made-up numbers for the brand view, and the drawings on the shelf.
+const counts = {
+  cleanser:{place:29,unsure:38,toomany:52,feel:24,cost:21,forgot:47,noresult:12},
+  moisturizer:{feel:96,cost:71,noresult:58,forgot:33,unsure:9,pack:22},
+  sunscreen:{feel:128,forgot:64,cost:49,unsure:31,unavailable:7},
+  treatment:{noresult:104,unsure:66,cost:58,improved:41,conflict:27,forgot:20}
+};
+const ART = {
+  cleanser:'<path d="M20 30h36l6 72H14z" fill="#4aa3b8"/><path d="M44 30h12l6 72H46z" fill="#2f8297"/><rect x="23" y="14" width="30" height="17" rx="3" fill="#fff"/><rect x="24" y="52" width="26" height="24" rx="3" fill="#fff"/>',
+  moisturizer:'<rect x="8" y="60" width="60" height="43" rx="9" fill="#f6b93b"/><path d="M48 60h11a9 9 0 0 1 9 9v25a9 9 0 0 1-9 9H48z" fill="#d99518"/><rect x="5" y="44" width="66" height="18" rx="5" fill="#fff"/><rect x="18" y="74" width="26" height="16" rx="3" fill="#fff"/>',
+  sunscreen:'<path d="M16 6h44l-5 76H21z" fill="#ff7a4d"/><path d="M46 6h14l-5 76H45z" fill="#dd5528"/><rect x="21" y="82" width="34" height="21" rx="4" fill="#fff"/><circle cx="37" cy="40" r="12" fill="#ffe08a"/>',
+  treatment:'<rect x="19" y="52" width="38" height="51" rx="7" fill="#9b5fc0"/><path d="M45 52h5a7 7 0 0 1 7 7v37a7 7 0 0 1-7 7h-5z" fill="#7a429d"/><rect x="28" y="36" width="20" height="17" fill="#fff"/><path d="M31 36V20a7 9 0 0 1 14 0v16z" fill="#35102c"/><rect x="24" y="68" width="20" height="18" rx="3" fill="#fff"/>',
+  medicine:'<path d="M15 12h46l-6 74H21z" fill="#fff"/><path d="M15 12h46l-1.200 14H16.200z" fill="#c9d3da"/><path d="M33 38h10v10h10v10H43v10H33V58H23V48h10z" fill="#c62f3b"/><rect x="24" y="86" width="28" height="17" rx="3" fill="#6f8793"/>',
+  other:'<rect x="16" y="38" width="44" height="65" rx="8" fill="#6d8f3f"/><path d="M47 38h5a8 8 0 0 1 8 8v49a8 8 0 0 1-8 8h-5z" fill="#527028"/><rect x="26" y="20" width="24" height="19" rx="4" fill="#fff"/><rect x="22" y="58" width="22" height="22" rx="3" fill="#fff"/>'
+};
+
+const DATA = {"cards":[{"id":"W1","verdict":"not","source":{"title":"US FDA · Sunscreen: How to Help Protect Your Skin from the Sun","section":"Is sunscreen waterproof?","url":"https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/sunscreen-how-help-protect-your-skin-sun","quote":"“All sunscreens eventually wash off.”","asOf":"2026-10-16"},"claim":{"en":"“Water resistant means my sunscreen is waterproof.”","hi":"“मेरे सनस्क्रीन पर वॉटर रेज़िस्टेंट लिखा है, यानी यह वॉटरप्रूफ़ है।”"},"answer":{"en":"No. Water resistance lasts for a limited time.","hi":"नहीं। पानी में इसका असर सीमित समय तक रहता है।"},"limit":{"en":"These words alone do not tell you the duration for a specific product. US labels give 40 or 80 minutes for swimming or sweating.","hi":"सिर्फ इन शब्दों से अवधि पता नहीं चलती। अमेरिकी लेबल पर तैरने या पसीना आने पर 40 या 80 मिनट की अवधि लिखी होती है।"},"points":{"en":["Water resistance is temporary. Sunscreen can wash off.","The words alone do not give the tested time. The label does."],"hi":["पानी में असर सीमित समय तक रहता है। सनस्क्रीन धुल सकता है।","सिर्फ इन शब्दों से अवधि पता नहीं चलती। वह लेबल पर लिखी होती है।"]}},{"id":"C2","verdict":"not","source":{"title":"US FDA · Sun Protection Factor (SPF)","section":"SPF and time in the sun","url":"https://www.fda.gov/about-fda/center-drug-evaluation-and-research-cder/sun-protection-factor-spf","quote":"“SPF is not directly related to time of solar exposure”","asOf":"2017-07-14"},"claim":{"en":"“SPF 30 means I can stay in the sun 30 times longer.”","hi":"“SPF 30 यानी मैं धूप में 30 गुना ज़्यादा देर रह सकता हूँ।”"},"answer":{"en":"No. SPF relates to the amount of sun exposure, not to time.","hi":"नहीं। SPF का संबंध धूप की मात्रा से है, समय से नहीं।"},"limit":{"en":"The number alone does not give you a safe number of minutes. The same energy that takes an hour in the early morning can arrive in about 15 minutes at midday.","hi":"सिर्फ इस नंबर से सुरक्षित मिनट पता नहीं चलते। सुबह एक घंटे में जितनी धूप मिलती है, दोपहर में उतनी लगभग 15 मिनट में मिल सकती है।"},"points":{"en":["SPF is about the amount of sun exposure, not time.","The number gives no safe number of minutes, because sun strength changes, for example with the time of day."],"hi":["SPF धूप की मात्रा के बारे में है, समय के बारे में नहीं।","इस नंबर से सुरक्षित मिनट पता नहीं चलते, क्योंकि धूप की तेज़ी बदलती रहती है, जैसे दिन के समय के साथ।"]}},{"id":"C3","verdict":"not","source":{"title":"US FDA · Sunscreen: How to Help Protect Your Skin from the Sun","section":"What do SPF and Broad Spectrum mean?","url":"https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/sunscreen-how-help-protect-your-skin-sun","quote":"“not all sunscreens are broad spectrum”","asOf":"2026-10-16"},"claim":{"en":"“High SPF means it blocks every kind of UV.”","hi":"“SPF ज़्यादा है, यानी यह हर तरह की UV किरणों को रोकता है।”"},"answer":{"en":"No. SPF mainly measures protection from UVB. “Broad spectrum” on a US label refers to both UVA and UVB.","hi":"नहीं। SPF मुख्य रूप से UVB से सुरक्षा बताता है। अमेरिकी लेबल पर “ब्रॉड स्पेक्ट्रम” का मतलब UVA और UVB दोनों से है।"},"limit":{"en":"The SPF number alone does not tell you about UVA. You would need to look for “broad spectrum” on the label.","hi":"सिर्फ SPF से UVA के बारे में पता नहीं चलता। इसके लिए लेबल पर “ब्रॉड स्पेक्ट्रम” देखना होगा।"},"points":{"en":["SPF is mainly about UVB, not every kind of UV.","You need to check the label for “broad spectrum” to know about UVA."],"hi":["SPF मुख्य रूप से UVB के बारे में है, हर तरह की UV के बारे में नहीं।","UVA के बारे में जानने के लिए लेबल पर “ब्रॉड स्पेक्ट्रम” देखना होगा।"]}},{"id":"C4","verdict":"not","source":{"title":"US FDA · Sunscreen: How to Help Protect Your Skin from the Sun","section":"How do I apply sunscreen?","url":"https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/sunscreen-how-help-protect-your-skin-sun","quote":"“Reapply at least every two hours”","asOf":"2026-10-16"},"claim":{"en":"“Apply sunscreen once in the morning and you are covered all day.”","hi":"“सुबह एक बार सनस्क्रीन लगाओ, पूरे दिन की छुट्टी।”"},"answer":{"en":"No. The FDA says to reapply at least every two hours.","hi":"नहीं। FDA के अनुसार कम से कम हर दो घंटे में दोबारा लगाना चाहिए।"},"limit":{"en":"Two hours is not a guarantee. Swimming or sweating means reapplying more often.","hi":"दो घंटे कोई गारंटी नहीं है। तैरने या पसीना आने पर और जल्दी लगाना होता है।"},"points":{"en":["Sunscreen needs reapplying at least every two hours.","Swimming or sweating means reapplying more often than that."],"hi":["कम से कम हर दो घंटे में दोबारा लगाना होता है।","तैरने या पसीना आने पर इससे भी जल्दी लगाना होता है।"]}},{"id":"C5","verdict":"not","source":{"title":"US FDA · Sunscreen: How to Help Protect Your Skin from the Sun","section":"Does sunscreen expire?","url":"https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/sunscreen-how-help-protect-your-skin-sun","quote":"“should be considered expired three years after purchase”","asOf":"2026-10-16"},"claim":{"en":"“Sunscreen never really expires, so last year’s bottle is always fine.”","hi":"“सनस्क्रीन कभी एक्सपायर नहीं होता, पुरानी बोतल भी ठीक है।”"},"answer":{"en":"No. The FDA says not to use sunscreen after its expiration date.","hi":"नहीं। FDA के अनुसार एक्सपायरी तारीख के बाद सनस्क्रीन इस्तेमाल न करें।"},"limit":{"en":"A bottle may have no date. The FDA says to treat it as expired three years after purchase, so you need to know when it was bought.","hi":"हो सकता है बोतल पर तारीख न हो। तब FDA के अनुसार खरीदने के तीन साल बाद उसे एक्सपायर मानें। इसलिए खरीदने का समय पता होना चाहिए।"},"points":{"en":["Do not use sunscreen past its expiration date.","With no date on the bottle, treat it as expired three years after purchase."],"hi":["एक्सपायरी तारीख के बाद सनस्क्रीन इस्तेमाल न करें।","तारीख न हो तो खरीदने के तीन साल बाद उसे एक्सपायर मानें।"]}},{"id":"C6","verdict":"not","source":{"title":"US FDA · Tips to Stay Safe in the Sun","section":"UV and clouds","url":"https://www.fda.gov/consumers/consumer-updates/tips-stay-safe-sun-sunscreen-sunglasses","quote":"“up to 80% of the sun’s UV rays can get through the clouds”","asOf":"2026-09-10"},"claim":{"en":"“It is cloudy, so I can skip sunscreen.”","hi":"“बादल हैं, आज सनस्क्रीन की ज़रूरत नहीं।”"},"answer":{"en":"No. The FDA says up to 80% of UV rays can get through clouds.","hi":"नहीं। FDA के अनुसार 80% तक UV किरणें बादलों से निकल सकती हैं।"},"limit":{"en":"“Up to 80%” is a maximum. It does not tell you how strong the UV is on a particular day.","hi":"“80% तक” ज़्यादा से ज़्यादा सीमा है। इससे किसी एक दिन की UV का पता नहीं चलता।"},"points":{"en":["UV rays can still get through clouds.","“Up to 80%” is a maximum, so it does not tell you the UV on a given day."],"hi":["UV किरणें बादलों से भी निकल सकती हैं।","“80% तक” अधिकतम सीमा है, इससे किसी एक दिन की UV पता नहीं चलती।"]}},{"id":"C7","verdict":"not","source":{"title":"US FDA · Tips to Stay Safe in the Sun","section":"Who is at risk","url":"https://www.fda.gov/consumers/consumer-updates/tips-stay-safe-sun-sunscreen-sunglasses","quote":"“People of all skin colors are at risk for this damage.”","asOf":"2026-09-10"},"claim":{"en":"“Dark skin does not need sunscreen.”","hi":"“सांवली त्वचा को सनस्क्रीन की ज़रूरत नहीं होती।”"},"answer":{"en":"No. The FDA says people of all skin colours are at risk of sun damage.","hi":"नहीं। FDA के अनुसार हर रंग की त्वचा को धूप से नुकसान का खतरा है।"},"limit":{"en":"Risk is not identical. The FDA also says fair skin is more likely to burn under the same conditions. This card cannot tell you your own risk.","hi":"खतरा सबके लिए बराबर नहीं है। FDA यह भी कहता है कि एक जैसी धूप में गोरी त्वचा के जलने की संभावना ज़्यादा है। यह कार्ड आपका अपना खतरा नहीं बता सकता।"},"points":{"en":["People of all skin colours can be harmed by the sun.","The risk is not the same for everyone. Fair skin is more likely to burn."],"hi":["हर रंग की त्वचा को धूप से नुकसान हो सकता है।","खतरा सबके लिए बराबर नहीं है। गोरी त्वचा के जलने की संभावना ज़्यादा है।"]}},{"id":"C8","verdict":"not","source":{"title":"US FDA · “Hypoallergenic” Cosmetics","section":"Meaning of the term","url":"https://www.fda.gov/cosmetics/cosmetics-labeling-claims/hypoallergenic-cosmetics","quote":"“The term means whatever a particular company wants it to mean.”","asOf":"2022-02-25"},"claim":{"en":"“It says hypoallergenic, so it cannot cause a reaction.”","hi":"“इस पर हाइपोएलर्जेनिक लिखा है, तो एलर्जी हो ही नहीं सकती।”"},"answer":{"en":"No. The FDA says the term means whatever a particular company wants it to mean.","hi":"नहीं। FDA के अनुसार हर कंपनी इस शब्द का अपना मतलब तय कर सकती है।"},"limit":{"en":"The word does not tell you what is inside. Someone who knows what they react to can check the ingredient list.","hi":"इस शब्द से पता नहीं चलता कि उत्पाद में क्या है। जिन्हें पता है कि उन्हें किससे एलर्जी है, वे सामग्री की सूची देख सकते हैं।"},"points":{"en":["“Hypoallergenic” does not promise there will be no reaction.","You need the ingredient list to know what is in the product."],"hi":["“हाइपोएलर्जेनिक” एलर्जी न होने का वादा नहीं है।","उत्पाद में क्या है, यह जानने के लिए सामग्री की सूची देखनी होगी।"]}},{"id":"C9","verdict":"not","source":{"title":"US FDA · Skin products containing mercury and/or hydroquinone","section":"OTC skin lightening products","url":"https://www.fda.gov/consumers/health-fraud-scams/fda-warns-consumers-skin-products-containing-mercury-andor-hydroquinone","quote":"“There are no FDA-approved or legally marketed OTC skin lightening products.”","asOf":"2026-08-24"},"claim":{"en":"“This fairness cream is sold without a prescription, so it must be safe.”","hi":"“यह फेयरनेस क्रीम बिना पर्ची के मिलती है, यानी सुरक्षित है।”"},"answer":{"en":"No. The FDA says no skin lightening product is approved or legally sold over the counter in the US, and warns that some contain mercury or hydroquinone.","hi":"नहीं। FDA के अनुसार अमेरिका में बिना पर्ची वाली कोई भी त्वचा गोरी करने की क्रीम स्वीकृत या कानूनी नहीं है। कुछ में पारा या हाइड्रोक्विनोन होने की चेतावनी भी है।"},"limit":{"en":"This does not show what is in one particular cream, and it does not describe Indian rules. A doctor can advise on dark spots.","hi":"इससे किसी एक क्रीम की सामग्री पता नहीं चलती और यह भारत के नियम नहीं बताता। दाग-धब्बों के लिए डॉक्टर से सलाह लें।"},"points":{"en":["Being on sale does not make it safe. Some of these products contain mercury or hydroquinone.","This does not tell you what is in one particular cream."],"hi":["दुकान पर मिलना सुरक्षित होने का सबूत नहीं है। ऐसी कुछ क्रीमों में पारा या हाइड्रोक्विनोन होता है।","इससे किसी एक क्रीम की सामग्री पता नहीं चलती।"]}},{"id":"C10","verdict":"not","source":{"title":"US FDA · “Organic” Cosmetics","section":"Safety of organic ingredients","url":"https://www.fda.gov/cosmetics/cosmetics-labeling-claims/organic-cosmetics","quote":"“An ingredient’s source does not determine its safety.”","asOf":"2022-02-25"},"claim":{"en":"“It is natural, so it cannot harm your skin.”","hi":"“यह प्राकृतिक है, इसलिए त्वचा को नुकसान नहीं हो सकता।”"},"answer":{"en":"No. The FDA says an ingredient’s source does not determine its safety. Many plants contain substances that may be toxic or cause allergies.","hi":"नहीं। FDA के अनुसार सामग्री के स्रोत से उसकी सुरक्षा तय नहीं होती। कई पौधों में ऐसे पदार्थ होते हैं जो ज़हरीले हो सकते हैं या एलर्जी कर सकते हैं।"},"limit":{"en":"This does not mean natural ingredients are harmful. The FDA page is about “organic” cosmetics and does not assess any particular home remedy.","hi":"इसका मतलब यह नहीं कि प्राकृतिक सामग्री नुकसान करती है। FDA का यह पृष्ठ “ऑर्गेनिक” कॉस्मेटिक्स के बारे में है और किसी एक घरेलू नुस्खे की जाँच नहीं करता।"},"points":{"en":["Being natural does not show that something is safe. Plants can contain toxic or allergy-causing substances.","This does not show that a particular natural ingredient is harmful either."],"hi":["प्राकृतिक होना सुरक्षित होने का सबूत नहीं है। पौधों में ज़हरीले या एलर्जी करने वाले पदार्थ हो सकते हैं।","इससे यह भी साबित नहीं होता कि कोई एक प्राकृतिक सामग्री नुकसान करती है।"]}},{"id":"C11","verdict":"not","source":{"title":"US FTC · How To Evaluate Online Reviews","section":"Real and fake reviews","url":"https://consumer.ftc.gov/articles/how-evaluate-online-reviews","quote":"“Don’t assume that, just by looking, you can spot the difference between a real review and a fake one.”","asOf":"2024-02-28"},"claim":{"en":"“It has great reviews, so it must work.”","hi":"“इसके रिव्यू बहुत अच्छे हैं, तो यह ज़रूर असर करता है।”"},"answer":{"en":"No. The US Federal Trade Commission (FTC) says not to assume you can tell a real review from a fake one just by looking.","hi":"नहीं। अमेरिकी संस्था FTC के अनुसार यह न मानें कि आप सिर्फ देखकर असली और नकली रिव्यू में फर्क कर लेंगे।"},"limit":{"en":"This does not mean the reviews are fake. The FTC page is about online reviews in general, not skincare. It suggests comparing several sources, including impartial expert reviews.","hi":"इसका मतलब यह नहीं कि रिव्यू नकली हैं। FTC का यह पृष्ठ सभी ऑनलाइन रिव्यू के बारे में है, सिर्फ स्किनकेयर के बारे में नहीं। वह कई स्रोतों की तुलना करने की सलाह देता है, जिनमें निष्पक्ष विशेषज्ञों के रिव्यू भी हों।"},"points":{"en":["You cannot be sure a review is real just by looking at it.","Compare several sources, including impartial experts, before relying on reviews."],"hi":["सिर्फ देखकर पक्का नहीं कह सकते कि रिव्यू असली है।","रिव्यू पर भरोसा करने से पहले कई स्रोतों की तुलना करें, जिनमें निष्पक्ष विशेषज्ञ भी हों।"]}},{"id":"C12","verdict":"not","source":{"title":"US NIH · NCCIH · Aloe Vera","section":"What Do We Know About Safety?","url":"https://www.nccih.nih.gov/health/aloe-vera","quote":"“there have been occasional reports of burning, itching, rash, and eczema”","asOf":"2025-02"},"claim":{"en":"“It is just aloe vera gel. What harm could it do?”","hi":"“एलोवेरा जेल ही तो है, इससे क्या नुकसान होगा?”"},"answer":{"en":"No. NCCIH, a US health agency, says aloe gel on the skin is generally well tolerated, but there are occasional reports of burning, itching, rash and eczema.","hi":"हो सकता है। अमेरिकी स्वास्थ्य संस्था NCCIH के अनुसार त्वचा पर एलो जेल आम तौर पर ठीक रहता है, पर कभी-कभी जलन, खुजली, दाने और एक्ज़िमा की खबरें आई हैं।"},"limit":{"en":"This does not tell you how your skin will react, or what else is in a particular gel.","hi":"इससे यह पता नहीं चलता कि आपकी त्वचा पर क्या असर होगा या किसी एक जेल में और क्या मिला है।"},"points":{"en":["Aloe gel is generally well tolerated on the skin.","Some people have still had burning, itching, a rash or eczema."],"hi":["त्वचा पर एलो जेल आम तौर पर ठीक रहता है।","फिर भी कुछ लोगों को जलन, खुजली, दाने या एक्ज़िमा हुआ है।"]}},{"id":"C13","verdict":"unsure","source":{"title":"US NIH · NCCIH · Aloe Vera","section":"What Have We Learned?","url":"https://www.nccih.nih.gov/health/aloe-vera","quote":"“Two small studies suggest that topical application of aloe gel…”","asOf":"2025-02"},"claim":{"en":"“Aloe vera gel clears pimples.”","hi":"“एलोवेरा जेल से पिंपल ठीक हो जाते हैं।”"},"answer":{"en":"Two small studies suggest aloe gel may improve acne when used along with other treatments, says NCCIH, a US health agency. They do not show that it clears pimples by itself.","hi":"अमेरिकी स्वास्थ्य संस्था NCCIH के अनुसार दो छोटे अध्ययन बताते हैं कि दूसरे इलाज के साथ एलो जेल लगाने से मुँहासे कम हो सकते हैं। इनसे यह साबित नहीं होता कि अकेले एलो जेल से पिंपल ठीक हो जाते हैं।"},"limit":{"en":"Two small studies cannot settle it, and this does not show that aloe gel does nothing. A doctor can advise on acne that does not clear.","hi":"दो छोटे अध्ययनों से पक्का नहीं कहा जा सकता। इससे यह भी साबित नहीं होता कि एलो जेल बेकार है। मुँहासे ठीक न हों तो डॉक्टर से सलाह लें।"},"points":{"en":["The evidence is limited to two small studies, which suggest it may help.","In those studies aloe gel was used along with other treatments, not alone."],"hi":["प्रमाण सिर्फ दो छोटे अध्ययनों से है, जिनके अनुसार इससे मदद मिल सकती है।","उन अध्ययनों में एलो जेल अकेले नहीं, दूसरे इलाज के साथ लगाया गया था।"]}},{"id":"C14","verdict":"not","source":{"title":"American Academy of Dermatology · Skin care tips dermatologists use","section":"Do not scrub your skin","url":"https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-tips-dermatologists-use","quote":"“Scrubbing irritates your skin, which can worsen any skin condition, including acne.”","asOf":"2024-10-29"},"claim":{"en":"“Scrub your face well and the pimples will go.”","hi":"“चेहरा अच्छे से रगड़ो, पिंपल चले जाएँगे।”"},"answer":{"en":"No. The American Academy of Dermatology says scrubbing irritates the skin and can worsen any skin condition, including acne.","hi":"नहीं। अमेरिकन एकेडमी ऑफ डर्मेटोलॉजी के अनुसार रगड़ने से त्वचा में जलन होती है और मुँहासे समेत त्वचा की कोई भी समस्या बढ़ सकती है।"},"limit":{"en":"The page is about scrubbing in general. It does not mention coffee or gram flour, or what a pack does when it is left on without rubbing.","hi":"यह पृष्ठ रगड़ने के बारे में है। इसमें कॉफी या बेसन का ज़िक्र नहीं है और यह नहीं बताता कि बिना रगड़े लगाए गए पैक का क्या असर होता है।"},"points":{"en":["Scrubbing irritates the skin and can make acne worse.","This is about scrubbing. It does not tell you what a coffee or gram flour pack does without rubbing."],"hi":["रगड़ने से त्वचा में जलन होती है और मुँहासे बढ़ सकते हैं।","यह जानकारी रगड़ने के बारे में है। बिना रगड़े लगाए गए कॉफी या बेसन के पैक का असर इससे पता नहीं चलता।"]}},{"id":"C15","verdict":"not","source":{"title":"IADVL · Dandruff","section":"Common triggers","url":"https://public.iadvl.org/dandruff","quote":"“Common triggers (factors that may worsen) include oily skin or scalp”","asOf":null,"readOn":"2026-12-24"},"claim":{"en":"“Oil your scalp and the dandruff will go.”","hi":"“सिर में तेल लगाओ, रूसी चली जाएगी।”"},"answer":{"en":"This source does not support it. IADVL, the Indian dermatologists’ association, lists an oily scalp among the things that may make dandruff worse. It says treatment helps but there is no permanent cure.","hi":"यह स्रोत इसका समर्थन नहीं करता। भारतीय त्वचा विशेषज्ञों की संस्था IADVL के अनुसार तैलीय सिर से रूसी बढ़ सकती है। इलाज से आराम मिलता है, पर यह हमेशा के लिए ठीक नहीं होती।"},"limit":{"en":"The page does not test hair oils, so it does not show that every oil makes dandruff worse. A dermatologist can advise if it does not clear.","hi":"इस पृष्ठ में बालों के तेल की जाँच नहीं है। इसलिए यह साबित नहीं होता कि हर तेल से रूसी बढ़ती है। आराम न मिले तो त्वचा विशेषज्ञ से सलाह लें।"},"points":{"en":["An oily scalp is listed as something that may make dandruff worse, not as a cure.","The page does not test hair oils, so it cannot say what one oil will do."],"hi":["तैलीय सिर को रूसी बढ़ाने वाला कारण बताया गया है, इलाज नहीं।","इस पृष्ठ में तेल की जाँच नहीं है, इसलिए किसी एक तेल का असर पता नहीं चलता।"]}},{"id":"C16","verdict":"unsure","source":{"title":"International Journal of Trichology · Topical Alternatives for Hair Loss","section":"Onion juice","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC12251978","quote":"“most of the studies have limited sample size, lack of comparison with standard therapies”","asOf":"2025-06-23"},"claim":{"en":"“Onion juice grows your hair back.”","hi":"“प्याज़ के रस से बाल वापस उग आते हैं।”"},"answer":{"en":"Not for hair loss in general. One small 2002 study found more regrowth with onion juice than with water, but only in people with patchy hair loss (alopecia areata).","hi":"हर तरह के बाल झड़ने के लिए नहीं। 2002 के एक छोटे अध्ययन में पानी के मुकाबले प्याज़ के रस से ज़्यादा बाल उगे, पर सिर्फ उन लोगों में जिनके बाल गोल चकत्तों में झड़े थे (एलोपेसिया एरीटा)।"},"limit":{"en":"The onion group had 23 people, and many had mild redness. The study does not cover common hair thinning. A dermatologist can find the cause of hair loss.","hi":"प्याज़ वाले समूह में सिर्फ 23 लोग थे और कई को हल्की लाली हुई। इस अध्ययन में आम तौर पर बाल पतले होने की जाँच नहीं हुई। बाल झड़ने का कारण त्वचा विशेषज्ञ बता सकते हैं।"},"points":{"en":["The evidence is one small study of a particular condition, patchy hair loss.","It does not show that onion juice works for common hair fall or thinning."],"hi":["प्रमाण एक खास समस्या, यानी चकत्तों में बाल झड़ने, पर हुए एक छोटे अध्ययन से है।","इससे साबित नहीं होता कि आम तौर पर बाल झड़ने या पतले होने में प्याज़ का रस काम करता है।"]}},{"id":"C17","verdict":"not","source":{"title":"IADVL · Facial Pigmentation","section":"Quick tips, and myths and facts","url":"https://public.iadvl.org/facial-pigmentation","quote":"“Avoid DIYs like lemon juice or turmeric — they can irritate or burn”","asOf":null,"readOn":"2026-12-24"},"claim":{"en":"“Rub lemon on dark spots to lighten them.”","hi":"“दाग-धब्बों पर नींबू लगाओ, हल्के हो जाएँगे।”"},"answer":{"en":"No. IADVL, the Indian dermatologists’ association, calls this a myth and says lemon juice or turmeric can irritate or burn the skin.","hi":"नहीं। भारतीय त्वचा विशेषज्ञों की संस्था IADVL इसे मिथक बताती है। उसके अनुसार नींबू का रस या हल्दी त्वचा में जलन कर सकती है या उसे जला सकती है।"},"limit":{"en":"The page is about dark patches on the face. It does not say how often a reaction happens. A dermatologist can advise on spots that stay.","hi":"यह पृष्ठ चेहरे के दाग-धब्बों के बारे में है। इससे पता नहीं चलता कि ऐसी प्रतिक्रिया कितनी बार होती है। दाग बने रहें तो त्वचा विशेषज्ञ से सलाह लें।"},"points":{"en":["Lemon juice and turmeric can irritate or burn the skin.","IADVL says it is a myth that remedies such as lemon juice lighten dark spots."],"hi":["नींबू का रस और हल्दी त्वचा में जलन कर सकते हैं या उसे जला सकते हैं।","IADVL के अनुसार यह मिथक है कि नींबू जैसे नुस्खों से दाग हल्के होते हैं।"]}},{"id":"C18","verdict":"not","source":{"title":"US CDC · Treatment of Ringworm","section":"Steroid creams","url":"https://www.cdc.gov/ringworm/treatment/index.html","quote":"“Steroids can make ringworm worse.”","asOf":"2026-10-21"},"claim":{"en":"“Any steroid cream from the shop will clear ringworm.”","hi":"“दुकान की कोई भी स्टेरॉयड क्रीम दाद ठीक कर देगी।”"},"answer":{"en":"No. The US CDC says steroids can make ringworm worse, because they weaken the skin’s ability to fight the fungus.","hi":"नहीं। अमेरिकी संस्था CDC के अनुसार स्टेरॉयड से दाद बढ़ सकता है, क्योंकि इससे फंगस से लड़ने की त्वचा की क्षमता कम हो जाती है।"},"limit":{"en":"This does not tell you whether a rash is ringworm or what is in one cream. A doctor or pharmacist can check both.","hi":"इससे यह पता नहीं चलता कि कोई चकत्ता दाद है या नहीं, या किसी क्रीम में क्या है। डॉक्टर या फार्मासिस्ट दोनों जाँच सकते हैं।"},"points":{"en":["Steroid creams can make ringworm worse.","This cannot tell you whether a rash is ringworm. A doctor or pharmacist needs to check."],"hi":["स्टेरॉयड क्रीम से दाद बढ़ सकता है।","इससे पता नहीं चलता कि चकत्ता दाद है या नहीं। डॉक्टर या फार्मासिस्ट को दिखाना होगा।"]}},{"id":"C19","verdict":"not","source":{"title":"IJDVL · Topical corticosteroid abuse on the face","section":"Study of patients at 12 skin clinics in India","url":"https://pubmed.ncbi.nlm.nih.gov/21393945/","quote":"“TC misuse in patients with facial dermatoses is quite common, and most of this use is unwarranted.”","asOf":"2011-03"},"claim":{"en":"“This steroid cream makes you fair and clears pimples.”","hi":"“इस स्टेरॉयड क्रीम से रंग साफ होता है और पिंपल जाते हैं।”"},"answer":{"en":"Not without a doctor’s advice. In a study of patients at 12 skin clinics in India, 433 were using steroid creams on the face and about 9 in 10 of them had side effects. New or worse acne was the most common.","hi":"डॉक्टर की सलाह के बिना नहीं। भारत के 12 त्वचा केंद्रों के मरीज़ों पर हुए अध्ययन में 433 लोग चेहरे पर स्टेरॉयड क्रीम लगा रहे थे। उनमें 10 में से लगभग 9 को दुष्प्रभाव हुए। सबसे आम था मुँहासे होना या बढ़ना।"},"limit":{"en":"These people were already at a skin clinic, so this does not show how many of all users have problems. Anyone already using one should ask a doctor before changing it.","hi":"ये लोग पहले से त्वचा केंद्र में आए थे, इसलिए इससे पता नहीं चलता कि सभी इस्तेमाल करने वालों में कितनों को दिक्कत होती है। जो पहले से लगा रहे हैं, वे बदलाव से पहले डॉक्टर से पूछें।"},"points":{"en":["Steroid creams on the face often caused side effects in this study, including acne.","The people studied were already at skin clinics, so the figure may not fit everyone."],"hi":["इस अध्ययन में चेहरे पर स्टेरॉयड क्रीम से अक्सर दुष्प्रभाव हुए, जिनमें मुँहासे भी थे।","ये लोग पहले से त्वचा केंद्र में आए थे, इसलिए यह आँकड़ा सब पर लागू नहीं हो सकता।"]}},{"id":"C20","verdict":"not","source":{"title":"MedlinePlus, US National Library of Medicine · Eczema","section":"What eczema is","url":"https://medlineplus.gov/eczema.html","quote":"“Eczema is not contagious.”","asOf":"2025-06-15"},"claim":{"en":"“Do not touch someone with eczema. You will catch it.”","hi":"“एक्ज़िमा वाले को मत छुओ, तुम्हें भी हो जाएगा।”"},"answer":{"en":"No. The US National Library of Medicine says eczema is not contagious.","hi":"नहीं। अमेरिका की नेशनल लाइब्रेरी ऑफ मेडिसिन के अनुसार एक्ज़िमा छूने से नहीं फैलता।"},"limit":{"en":"Some other itchy rashes, such as ringworm, can spread. This cannot tell you which rash someone has.","hi":"खुजली वाले कुछ दूसरे चकत्ते, जैसे दाद, फैल सकते हैं। इससे पता नहीं चलता कि किसी को कौन सा चकत्ता है।"},"points":{"en":["Eczema does not spread from person to person.","Some other rashes can spread, and this cannot tell you which rash someone has."],"hi":["एक्ज़िमा एक से दूसरे को नहीं फैलता।","कुछ दूसरे चकत्ते फैल सकते हैं, और इससे पता नहीं चलता कि किसी को कौन सा चकत्ता है।"]}},{"id":"C21","verdict":"not","source":{"title":"MedlinePlus, US National Library of Medicine · Acne","section":"Myths about causes","url":"https://medlineplus.gov/acne.html","quote":"“blackheads and pimples are not caused by dirt”","asOf":"2024-10-12"},"claim":{"en":"“You get pimples because your face is dirty.”","hi":"“चेहरा गंदा रहता है, इसलिए पिंपल होते हैं।”"},"answer":{"en":"No. The US National Library of Medicine calls this a common myth and says blackheads and pimples are not caused by dirt.","hi":"नहीं। अमेरिका की नेशनल लाइब्रेरी ऑफ मेडिसिन इसे आम मिथक बताती है। उसके अनुसार ब्लैकहेड और पिंपल गंदगी से नहीं होते।"},"limit":{"en":"No one knows exactly what causes acne. This does not mean you should stop washing. The same page says to clean your skin gently.","hi":"मुँहासों का सही कारण किसी को ठीक से पता नहीं है। इसका मतलब यह नहीं कि चेहरा धोना छोड़ दें। वही पृष्ठ त्वचा को हल्के से साफ करने को कहता है।"},"points":{"en":["Pimples and blackheads are not caused by dirt.","This does not mean you should stop washing. Gentle cleaning is still advised."],"hi":["पिंपल और ब्लैकहेड गंदगी से नहीं होते।","इसका मतलब यह नहीं कि चेहरा धोना छोड़ दें। हल्के से साफ करने की सलाह फिर भी है।"]}},{"id":"C22","verdict":"not","source":{"title":"MedlinePlus, US National Library of Medicine · Acne","section":"Myths about causes","url":"https://medlineplus.gov/acne.html","quote":"“there is little evidence that foods have much effect on acne in most people”","asOf":"2024-10-12"},"claim":{"en":"“Stop oily food and chocolate and your pimples will go.”","hi":"“तला हुआ खाना और चॉकलेट छोड़ो, पिंपल चले जाएँगे।”"},"answer":{"en":"Probably not for most people. The US National Library of Medicine says there is little evidence that foods have much effect on acne in most people.","hi":"ज़्यादातर लोगों में शायद नहीं। अमेरिका की नेशनल लाइब्रेरी ऑफ मेडिसिन के अनुसार इस बात के बहुत कम प्रमाण हैं कि ज़्यादातर लोगों में खाने से मुँहासों पर खास असर पड़ता है।"},"limit":{"en":"“Most people” is not everyone, and little evidence is not proof of no effect. This says nothing about whether these foods are healthy.","hi":"“ज़्यादातर लोग” का मतलब सब लोग नहीं है, और कम प्रमाण होने से यह साबित नहीं होता कि कोई असर नहीं है। इससे पता नहीं चलता कि यह खाना सेहत के लिए अच्छा है या नहीं।"},"points":{"en":["There is little evidence that foods have much effect on acne in most people.","It does not rule out an effect for some people."],"hi":["इस बात के बहुत कम प्रमाण हैं कि ज़्यादातर लोगों में खाने से मुँहासों पर खास असर पड़ता है।","कुछ लोगों पर असर हो सकता है, इससे यह बात खारिज नहीं होती।"]}},{"id":"C23","verdict":"supported","source":{"title":"US FDA · Sunscreen: How to Help Protect Your Skin from the Sun","section":"What about sunscreens from other countries?","url":"https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/sunscreen-how-help-protect-your-skin-sun","quote":"“help to prevent sunburn and/or to reduce the risks of skin cancer and early skin aging caused by the sun”","asOf":"2026-10-16"},"claim":{"en":"“Sunscreen helps prevent sunburn and early skin ageing.”","hi":"“सनस्क्रीन सनबर्न और समय से पहले त्वचा की उम्र बढ़ने से बचाने में मदद करता है।”"},"answer":{"en":"Yes, when it is used as directed with other sun protection, says the FDA. For early skin ageing, look for “broad spectrum” and SPF 15 or higher.","hi":"हाँ, अगर इसे निर्देश के अनुसार और धूप से बचाव के दूसरे तरीकों के साथ लगाएँ, FDA के अनुसार। उम्र के असर से बचाव के लिए “broad spectrum” और SPF 15 या ज़्यादा देखें।"},"limit":{"en":"It lowers the risk but does not remove it, and it does not undo ageing that has already happened. US labels must warn that other sunscreens have been shown only to help prevent sunburn.","hi":"इससे खतरा कम होता है, खत्म नहीं होता। जो असर हो चुका है, वह इससे वापस नहीं जाता। अमेरिकी लेबल पर बाकी सनस्क्रीन के लिए चेतावनी होती है कि वे सिर्फ सनबर्न से बचाने में मदद करते पाए गए हैं।"},"points":{"en":["Sunscreen helps prevent sunburn and early ageing when used as directed with other sun protection.","For early ageing it has to be broad spectrum with SPF 15 or higher."],"hi":["निर्देश के अनुसार और दूसरे बचाव के साथ लगाने पर सनस्क्रीन सनबर्न और समय से पहले उम्र के असर से बचाने में मदद करता है।","उम्र के असर से बचाव के लिए broad spectrum और SPF 15 या ज़्यादा होना चाहिए।"]}},{"id":"C24","verdict":"supported","source":{"title":"IADVL · Facial Pigmentation","section":"Morning routine","url":"https://public.iadvl.org/facial-pigmentation","quote":"“without sunscreen, spots won’t fade”","asOf":null,"readOn":"2026-12-24"},"claim":{"en":"“Dark spots will not fade without sunscreen.”","hi":"“सनस्क्रीन के बिना काले धब्बे हल्के नहीं होंगे।”"},"answer":{"en":"Yes. IADVL, the Indian dermatologists’ association, says spots won’t fade without sunscreen. It suggests SPF 30 or higher, broad spectrum and PA+++ or more.","hi":"हाँ। भारतीय त्वचा विशेषज्ञों की संस्था IADVL के अनुसार सनस्क्रीन के बिना धब्बे हल्के नहीं होंगे। उसकी सलाह है SPF 30 या ज़्यादा, broad spectrum और PA+++ या ज़्यादा।"},"limit":{"en":"This does not mean sunscreen alone will clear dark spots, and they can come back. A dermatologist can check what is causing them.","hi":"इसका मतलब यह नहीं कि सिर्फ सनस्क्रीन से धब्बे चले जाएँगे। वे वापस भी आ सकते हैं। त्वचा विशेषज्ञ कारण की जाँच कर सकते हैं।"},"points":{"en":["Sunscreen is needed for dark spots to fade.","Sunscreen alone may not clear them, and they can come back."],"hi":["धब्बे हल्के होने के लिए सनस्क्रीन ज़रूरी है।","सिर्फ सनस्क्रीन से धब्बे शायद न जाएँ, और वे वापस आ सकते हैं।"]}},{"id":"C25","verdict":"supported","source":{"title":"MedlinePlus, US National Library of Medicine · Tanning","section":"What are UV rays, and how do they affect the skin?","url":"https://medlineplus.gov/tanning.html","quote":"“This means that your tan is a sign of skin damage.” About UV rays: “It exposes you to harmful rays and puts you at risk for health problems such as melanoma and other skin cancers.”","asOf":"2026-09-26"},"claim":{"en":"“A suntan is a sign of skin damage.”","hi":"“धूप से त्वचा का टैन होना नुकसान की निशानी है।”"},"answer":{"en":"Yes. The US National Library of Medicine says skin makes more pigment to protect itself from further damage, so a tan is a sign of damage. It also says exposure to UV rays puts you at risk of melanoma and other skin cancers.","hi":"हाँ। अमेरिका की नेशनल लाइब्रेरी ऑफ़ मेडिसिन के अनुसार त्वचा खुद को और नुकसान से बचाने के लिए ज़्यादा रंग बनाती है, इसलिए टैन नुकसान की निशानी है। उसके अनुसार UV किरणों से मेलानोमा और दूसरे त्वचा कैंसर का खतरा भी होता है।"},"limit":{"en":"This is about skin that darkens from the sun or a tanning bed, not about your natural skin colour. It cannot tell you how much damage one person has.","hi":"यह बात धूप या टैनिंग बेड से गहरी हुई त्वचा की है, आपके प्राकृतिक रंग की नहीं। इससे पता नहीं चलता कि किसी एक व्यक्ति को कितना नुकसान हुआ है।"},"points":{"en":["A tan is a sign of damage from UV rays, which also raise the risk of skin cancer.","This is about tanning, not natural skin colour."],"hi":["टैन UV किरणों से हुए नुकसान की निशानी है, और इन किरणों से त्वचा कैंसर का खतरा भी बढ़ता है।","यह बात टैन की है, त्वचा के प्राकृतिक रंग की नहीं।"]}},{"id":"C26","verdict":"supported","source":{"title":"MedlinePlus, US National Library of Medicine · Dry skin, self-care","section":"Home Care","url":"https://medlineplus.gov/ency/patientinstructions/000751.htm","quote":"“Moisturizers help lock in moisture, so they work best on damp skin.”","asOf":"2025-07-03"},"claim":{"en":"“Moisturiser works best on damp skin.”","hi":"“मॉइस्चराइज़र हल्की गीली त्वचा पर सबसे अच्छा काम करता है।”"},"answer":{"en":"Yes. MedlinePlus, from the US National Library of Medicine, says moisturisers help lock in moisture, so they work best on damp skin. Pat dry after a bath, then apply.","hi":"हाँ। अमेरिका की नेशनल लाइब्रेरी ऑफ़ मेडिसिन की साइट MedlinePlus के अनुसार मॉइस्चराइज़र नमी को रोककर रखता है, इसलिए हल्की गीली त्वचा पर सबसे अच्छा काम करता है। नहाने के बाद त्वचा थपथपाकर सुखाएँ, फिर लगाएँ।"},"limit":{"en":"The page is about caring for dry skin. It does not compare products or say which one suits you. See a doctor if dryness does not get better.","hi":"यह पेज रूखी त्वचा की देखभाल के बारे में है। यह नहीं बताता कि आपके लिए कौन सा मॉइस्चराइज़र सही है। रूखापन ठीक न हो तो डॉक्टर को दिखाएँ।"},"points":{"en":["Moisturiser helps lock in moisture, so it works best on damp skin.","After a bath, pat the skin dry and then apply it."],"hi":["मॉइस्चराइज़र नमी को रोककर रखता है, इसलिए हल्की गीली त्वचा पर सबसे अच्छा काम करता है।","नहाने के बाद त्वचा थपथपाकर सुखाएँ, फिर लगाएँ।"]}},{"id":"C27","verdict":"not","source":{"title":"IADVL · Psoriasis","section":"Can family members or contacts develop Psoriasis?","url":"https://public.iadvl.org/psoriasis","quote":"“Psoriasis is not an infectious disease”","asOf":null,"readOn":"2026-12-24"},"claim":{"en":"“Psoriasis spreads if you touch someone who has it.”","hi":"“सोरायसिस वाले को छूने से सोरायसिस फैलता है।”"},"answer":{"en":"No. IADVL, the Indian dermatologists’ association, says psoriasis is not an infectious disease and does not spread by touch or by sharing clothes or food.","hi":"नहीं। भारतीय त्वचा विशेषज्ञों की संस्था IADVL के अनुसार सोरायसिस संक्रामक बीमारी नहीं है। यह छूने से या कपड़े और खाना साझा करने से नहीं फैलता।"},"limit":{"en":"This is about psoriasis only. Some other scaly rashes, such as ringworm, do spread, and you cannot tell them apart from a post. A doctor can.","hi":"यह बात सिर्फ सोरायसिस की है। दाद जैसे कुछ दूसरे चकत्ते फैलते हैं, और पोस्ट देखकर फ़र्क नहीं बताया जा सकता। डॉक्टर बता सकते हैं।"},"points":{"en":["Psoriasis does not spread by touch or by sharing clothes or food.","Some other rashes do spread, so a doctor needs to say which one it is."],"hi":["सोरायसिस छूने से या कपड़े और खाना साझा करने से नहीं फैलता।","कुछ दूसरे चकत्ते फैलते हैं, इसलिए कौन सा चकत्ता है यह डॉक्टर बताएँगे।"]}},{"id":"C28","verdict":"not","source":{"title":"IADVL · Vitiligo","section":"Myths","url":"https://public.iadvl.org/vitiligo","quote":"“There is no scientific proof that eating certain foods, or combinations of foods, causes vitiligo.”","asOf":null,"readOn":"2026-12-24"},"claim":{"en":"“Drinking milk after fish causes white patches.”","hi":"“मछली के बाद दूध पीने से सफ़ेद दाग हो जाते हैं।”"},"answer":{"en":"No. IADVL, the Indian dermatologists’ association, lists this as a myth and says there is no scientific proof that any food or mix of foods causes vitiligo.","hi":"नहीं। भारतीय त्वचा विशेषज्ञों की संस्था IADVL इसे मिथक बताती है। उसके अनुसार इसका कोई वैज्ञानिक प्रमाण नहीं है कि किसी खाने या खाने के मेल से विटिलिगो होता है।"},"limit":{"en":"White patches can have other causes, and this cannot tell you what one patch is. A dermatologist can check it.","hi":"सफ़ेद दाग के दूसरे कारण भी हो सकते हैं। इससे पता नहीं चलता कि कोई एक दाग क्या है। त्वचा विशेषज्ञ जाँच सकते हैं।"},"points":{"en":["There is no scientific proof that milk with fish, or any food, causes vitiligo.","White patches can have other causes, so a dermatologist should check them."],"hi":["इसका वैज्ञानिक प्रमाण नहीं है कि मछली के साथ दूध या किसी और खाने से विटिलिगो होता है।","सफ़ेद दाग के दूसरे कारण भी हो सकते हैं, इसलिए त्वचा विशेषज्ञ को दिखाएँ।"]}},{"id":"C29","verdict":"not","source":{"title":"IADVL · Urticaria","section":"Chronic Urticaria","url":"https://public.iadvl.org/urticaria","quote":"“In most cases of chronic hives, the cause is unknown.”","asOf":null,"readOn":"2026-12-24"},"claim":{"en":"“Hives always mean you are allergic to some food.”","hi":"“पित्ती निकलने का मतलब हमेशा किसी खाने से एलर्जी है।”"},"answer":{"en":"No. IADVL, the Indian dermatologists’ association, says a food allergy is only one possible trigger of short-term hives. When hives keep coming back for a long time, the cause is usually unknown and rarely an allergy.","hi":"नहीं। भारतीय त्वचा विशेषज्ञों की संस्था IADVL के अनुसार कम समय की पित्ती के कई कारणों में खाने की एलर्जी सिर्फ एक है। लंबे समय तक बार-बार होने वाली पित्ती का कारण अक्सर पता नहीं चलता और वह एलर्जी से कम ही होती है।"},"limit":{"en":"It cannot tell you what caused one person’s hives. Hives with swelling of the face or throat, trouble breathing or giddiness are an emergency. In India, call 112.","hi":"इससे पता नहीं चलता कि किसी एक व्यक्ति की पित्ती का कारण क्या है। पित्ती के साथ चेहरे या गले में सूजन, साँस में तकलीफ़ या चक्कर आना आपात स्थिति है। भारत में 112 पर कॉल करें।"},"points":{"en":["Food allergy is only one possible trigger. Long-lasting hives often have no known cause.","Hives with swelling of the face or throat, or trouble breathing, need emergency help."],"hi":["खाने की एलर्जी सिर्फ एक संभावित कारण है। लंबी चलने वाली पित्ती का कारण अक्सर पता नहीं चलता।","पित्ती के साथ चेहरे या गले में सूजन या साँस में तकलीफ़ हो, तो तुरंत आपात मदद चाहिए।"]}},{"id":"C30","verdict":"not","source":{"title":"IADVL · Scabies","section":"Scabies: Myths vs. Facts","url":"https://public.iadvl.org/scabies","quote":"“Scabies can happen to anyone, no matter how clean they are.”","asOf":null,"readOn":"2026-12-24"},"claim":{"en":"“Only dirty people get scabies.”","hi":"“स्केबीज़ सिर्फ गंदे रहने वालों को होती है।”"},"answer":{"en":"No. IADVL, the Indian dermatologists’ association, says scabies can happen to anyone, however clean they are. It usually spreads through long skin-to-skin contact.","hi":"नहीं। भारतीय त्वचा विशेषज्ञों की संस्था IADVL के अनुसार स्केबीज़ किसी को भी हो सकती है, चाहे वह कितना भी साफ़ रहे। यह आम तौर पर देर तक त्वचा से त्वचा छूने पर फैलती है।"},"limit":{"en":"Itching has many causes, so this cannot tell you if someone has scabies. It needs proper treatment from a doctor, and close family members often need it too.","hi":"खुजली के कई कारण होते हैं, इसलिए इससे पता नहीं चलता कि किसी को स्केबीज़ है या नहीं। इसका सही इलाज डॉक्टर से लें। अक्सर साथ रहने वाले परिवार का इलाज भी ज़रूरी होता है।"},"points":{"en":["Anyone can get scabies, however clean they are.","It usually spreads through long skin-to-skin contact, not through dirt."],"hi":["स्केबीज़ किसी को भी हो सकती है, चाहे वह कितना भी साफ़ रहे।","यह आम तौर पर देर तक त्वचा छूने से फैलती है, गंदगी से नहीं।"]}},{"id":"C31","verdict":"not","source":{"title":"MedlinePlus, US National Library of Medicine · Warts","section":"Treatment","url":"https://medlineplus.gov/ency/article/000885.htm","quote":"“Do not attempt to remove a wart yourself by burning, cutting, tearing, picking, or by any other method.”","asOf":"2024-10-13"},"claim":{"en":"“Just cut or burn the wart off at home.”","hi":"“मस्से को घर पर ही काट दो या जला दो।”"},"answer":{"en":"No. MedlinePlus, from the US National Library of Medicine, says not to remove a wart yourself by burning, cutting, tearing or picking. Most warts go away on their own within 2 years.","hi":"नहीं। अमेरिका की नेशनल लाइब्रेरी ऑफ़ मेडिसिन की साइट MedlinePlus के अनुसार मस्से को खुद जलाकर, काटकर, खींचकर या नोचकर न हटाएँ। ज़्यादातर मस्से 2 साल के अंदर अपने आप चले जाते हैं।"},"limit":{"en":"It cannot tell you whether a bump is a wart. Show a doctor any growth that bleeds, changes or is on the face or genitals, or any wart if you have diabetes or weak immunity.","hi":"इससे पता नहीं चलता कि कोई उभार मस्सा ही है। जिससे खून आए, जो बदल रहा हो या चेहरे या जननांग पर हो, उसे डॉक्टर को दिखाएँ। डायबिटीज़ या कमज़ोर इम्यूनिटी हो तो हर मस्सा दिखाएँ।"},"points":{"en":["Do not cut, burn, tear or pick off a wart yourself.","Most warts go away on their own within 2 years, and a doctor can check a growth that worries you."],"hi":["मस्से को खुद काटें, जलाएँ, खींचें या नोचें नहीं।","ज़्यादातर मस्से 2 साल के अंदर अपने आप चले जाते हैं। चिंता वाला उभार डॉक्टर को दिखाएँ।"]}},{"id":"C32","verdict":"not","source":{"title":"US CDC · NIOSH · Heat-related Illnesses","section":"Heat rash, first aid","url":"https://www.cdc.gov/niosh/heat-stress/about/illnesses.html","quote":"“Don’t use ointments and cream.”","asOf":"2026-03-03"},"claim":{"en":"“Put a thick cream on prickly heat and it will heal.”","hi":"“घमौरियों पर गाढ़ी क्रीम लगाओ, ठीक हो जाएँगी।”"},"answer":{"en":"No. The US CDC’s first aid advice for workers with heat rash says not to use ointments and cream. It says to move somewhere cooler and less humid if possible and keep the rash dry.","hi":"नहीं। गर्मी से होने वाले चकत्तों पर अमेरिकी संस्था CDC की कामगारों के लिए प्राथमिक सलाह है कि क्रीम या मरहम न लगाएँ। हो सके तो ठंडी और कम उमस वाली जगह जाएँ और चकत्ते को सूखा रखें।"},"limit":{"en":"This advice is for adult workers in hot places. It is not for babies, and it does not cover a cream a doctor has given you. See a doctor if the rash is painful, has pus or does not settle.","hi":"यह सलाह गर्म जगहों पर काम करने वाले वयस्कों के लिए है, बच्चों के लिए नहीं। डॉक्टर की दी हुई क्रीम इसमें शामिल नहीं है। दर्द या मवाद हो या आराम न मिले, तो डॉक्टर को दिखाएँ।"},"points":{"en":["For heat rash, the advice is not to use creams or ointments.","Staying cooler and keeping the rash dry is what it suggests instead."],"hi":["घमौरियों पर क्रीम या मरहम न लगाने की सलाह है।","इसकी जगह ठंडी जगह पर रहें और चकत्ते को सूखा रखें।"]}},{"id":"C33","verdict":"not","source":{"title":"American Academy of Dermatology · Adult acne treatment dermatologists recommend","section":"Is toothpaste an effective at-home treatment for adult acne?","url":"https://www.aad.org/public/diseases/acne/diy/adult-acne-treatment","quote":"“None of these ingredients fight acne, but they can irritate or harm your skin.”","asOf":"2023-01-10"},"claim":{"en":"“Put toothpaste on a pimple and it will be gone by morning.”","hi":"“पिंपल पर टूथपेस्ट लगाओ, सुबह तक गायब।”"},"answer":{"en":"No. Dermatologists quoted by the American Academy of Dermatology say toothpaste does not fight acne and can irritate or harm your skin.","hi":"नहीं। अमेरिकन एकेडमी ऑफ़ डर्मेटोलॉजी के पेज पर त्वचा विशेषज्ञ कहते हैं कि टूथपेस्ट पिंपल पर असर नहीं करता और त्वचा में जलन या नुकसान कर सकता है।"},"limit":{"en":"The page is about toothpaste in general, not one brand. It suggests acne ingredients tested for the skin instead. A pharmacist or dermatologist can say which suits you.","hi":"यह बात आम टूथपेस्ट की है, किसी एक ब्रांड की नहीं। पेज इसकी जगह त्वचा के लिए जाँची गई पिंपल की चीज़ें सुझाता है। आपके लिए क्या ठीक है, यह फ़ार्मासिस्ट या त्वचा विशेषज्ञ बता सकते हैं।"},"points":{"en":["Toothpaste does not fight acne and can irritate the skin.","Use something made and tested for acne instead, and ask a pharmacist or dermatologist which one suits you."],"hi":["टूथपेस्ट पिंपल पर असर नहीं करता और त्वचा में जलन कर सकता है।","इसकी जगह पिंपल के लिए बनी और जाँची गई चीज़ लें, और फ़ार्मासिस्ट या त्वचा विशेषज्ञ से पूछें कि कौन सी ठीक है।"]}},{"id":"C34","verdict":"not","source":{"title":"American Academy of Dermatology · Sunscreen FAQs","section":"Types of sunscreen","url":"https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/sunscreen-faqs","quote":"“Dermatologists recommend physical sunscreen for people with sensitive skin.” “The best type of sunscreen is the one you will use consistently.”","asOf":"2026-12-14"},"claim":{"en":"“Mineral sunscreen is always better than chemical sunscreen.”","hi":"“मिनरल सनस्क्रीन हमेशा केमिकल सनस्क्रीन से बेहतर होता है।”"},"answer":{"en":"Not always. The American Academy of Dermatology says both types can protect you if they are broad spectrum, water resistant and SPF 30 or higher. It recommends mineral (physical) sunscreen for sensitive skin.","hi":"हमेशा नहीं। अमेरिकन एकेडमी ऑफ़ डर्मेटोलॉजी के अनुसार दोनों तरह के सनस्क्रीन बचाव कर सकते हैं, अगर वे ब्रॉड स्पेक्ट्रम, वॉटर रेज़िस्टेंट और SPF 30 या ज़्यादा हों। संवेदनशील त्वचा के लिए वह मिनरल (फ़िज़िकल) सनस्क्रीन की सलाह देती है।"},"limit":{"en":"The Academy also says some sunscreen ingredients can be absorbed into the body and need more research, and that this alone does not mean they are harmful. This cannot say which one suits your skin.","hi":"एकेडमी यह भी कहती है कि सनस्क्रीन की कुछ चीज़ें शरीर में जा सकती हैं और इस पर और शोध चाहिए, पर सिर्फ इससे वे नुकसानदेह साबित नहीं होतीं। आपकी त्वचा के लिए कौन सा ठीक है, यह इससे पता नहीं चलता।"},"points":{"en":["Both mineral and chemical sunscreens can protect well, so neither is always better.","Mineral sunscreen is recommended for sensitive skin."],"hi":["मिनरल और केमिकल दोनों सनस्क्रीन अच्छा बचाव कर सकते हैं, इसलिए कोई एक हमेशा बेहतर नहीं है।","संवेदनशील त्वचा के लिए मिनरल सनस्क्रीन की सलाह दी जाती है।"]}},{"id":"C35","verdict":"not","source":{"title":"American Academy of Dermatology · Pimple popping: Why only a dermatologist should do it","section":"Side effects of popping","url":"https://www.aad.org/public/diseases/acne/skin-care/popping","quote":"“When you pop pimples yourself, you also run the risk of getting an infection from the bacteria on your hands.”","asOf":"2023-10-17"},"claim":{"en":"“Just pop the pimple and it will heal faster.”","hi":"“पिंपल को दबाकर फोड़ दो, जल्दी ठीक हो जाएगा।”"},"answer":{"en":"No. The American Academy of Dermatology says popping can push some of the contents deeper and increase inflammation. It can lead to infection, more painful acne and permanent scars.","hi":"नहीं। अमेरिकन एकेडमी ऑफ़ डर्मेटोलॉजी के अनुसार फोड़ने से अंदर की चीज़ें और गहराई में जा सकती हैं और सूजन बढ़ सकती है। इससे संक्रमण, ज़्यादा दर्द वाले पिंपल और हमेशा रहने वाले दाग हो सकते हैं।"},"limit":{"en":"It does not say that every popped pimple will leave a scar. A dermatologist can remove one safely if it needs it.","hi":"इसका मतलब यह नहीं कि हर फोड़ा हुआ पिंपल दाग छोड़ेगा। ज़रूरत हो तो त्वचा विशेषज्ञ उसे सुरक्षित तरीके से निकाल सकते हैं।"},"points":{"en":["Popping a pimple can cause infection, more inflammation and permanent scars.","A dermatologist can remove a pimple safely if it needs it."],"hi":["पिंपल फोड़ने से संक्रमण, ज़्यादा सूजन और हमेशा रहने वाले दाग हो सकते हैं।","ज़रूरत हो तो त्वचा विशेषज्ञ उसे सुरक्षित तरीके से निकाल सकते हैं।"]}},{"id":"C36","verdict":"not","source":{"title":"American Academy of Dermatology · How to control oily skin","section":"Tips for oily skin","url":"https://www.aad.org/public/everyday-care/skin-care-basics/dry/oily-skin","quote":"“Although you have oily skin, it is still important to apply moisturizer to keep your skin hydrated.”","asOf":"2024-09-03"},"claim":{"en":"“Oily skin does not need moisturiser.”","hi":"“ऑयली त्वचा को मॉइस्चराइज़र की ज़रूरत नहीं होती।”"},"answer":{"en":"No. The American Academy of Dermatology says moisturiser is still important for oily skin, to keep it hydrated.","hi":"नहीं। अमेरिकन एकेडमी ऑफ़ डर्मेटोलॉजी के अनुसार ऑयली त्वचा में नमी बनाए रखने के लिए भी मॉइस्चराइज़र ज़रूरी है।"},"limit":{"en":"It does not say every moisturiser suits oily skin. IADVL, the Indian dermatologists’ association, suggests a light gel type. A dermatologist can advise if your skin breaks out.","hi":"इसका मतलब यह नहीं कि हर मॉइस्चराइज़र ऑयली त्वचा के लिए ठीक है। भारतीय त्वचा विशेषज्ञों की संस्था IADVL हल्के जेल जैसे मॉइस्चराइज़र का सुझाव देती है। पिंपल बढ़ें तो त्वचा विशेषज्ञ से पूछें।"},"points":{"en":["Oily skin still needs moisturiser to stay hydrated.","Not every moisturiser suits oily skin. A light gel type is suggested."],"hi":["ऑयली त्वचा को भी नमी के लिए मॉइस्चराइज़र चाहिए।","हर मॉइस्चराइज़र ऑयली त्वचा के लिए ठीक नहीं होता। हल्के जेल जैसे का सुझाव दिया जाता है।"]}},{"id":"C37","verdict":"not","source":{"title":"American Academy of Dermatology · Homemade sunscreens are not proven to be effective","section":"Press release","url":"https://www.aad.org/news/homemade-sunscreens-not-effective","quote":"“research shows that most homemade sunscreens lack effective sun protection”","asOf":"2024-07-02"},"claim":{"en":"“Coconut oil is a natural sunscreen, so you can skip the bought one.”","hi":"“नारियल तेल कुदरती सनस्क्रीन है, बाज़ार वाला छोड़ दो।”"},"answer":{"en":"No. The American Academy of Dermatology says most homemade sunscreens lack effective sun protection, and that their SPF cannot be guaranteed because they are not tested like products you buy.","hi":"नहीं। अमेरिकन एकेडमी ऑफ़ डर्मेटोलॉजी के अनुसार ज़्यादातर घर के बने सनस्क्रीन धूप से अच्छा बचाव नहीं करते। उनके SPF की गारंटी नहीं दी जा सकती, क्योंकि उनकी जाँच बाज़ार के सनस्क्रीन जैसी नहीं होती।"},"limit":{"en":"The page is about homemade sunscreens and does not name coconut oil. It does not say that oils harm the skin in other uses.","hi":"यह पेज घर के बने सनस्क्रीन के बारे में है और नारियल तेल का नाम नहीं लेता। यह नहीं कहता कि तेल दूसरे इस्तेमाल में त्वचा को नुकसान करते हैं।"},"points":{"en":["Most homemade sunscreens do not protect well, and nobody can guarantee their SPF.","The source is about homemade sunscreens and does not test coconut oil by name."],"hi":["ज़्यादातर घर के बने सनस्क्रीन अच्छा बचाव नहीं करते, और उनके SPF की गारंटी नहीं होती।","स्रोत घर के बने सनस्क्रीन के बारे में है, उसने नारियल तेल की अलग से जाँच नहीं की है।"]}},{"id":"C38","verdict":"unsure","source":{"title":"Journal of Cosmetic Dermatology · Hairfluencer social media trends","section":"Rice water","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10083897","quote":"“there is no scientific evidence that rice water leads to hair growth.”","asOf":"2022-06-21"},"claim":{"en":"“Rice water makes your hair grow faster.”","hi":"“चावल के पानी से बाल तेज़ी से बढ़ते हैं।”"},"answer":{"en":"It has not been shown to. A 2022 letter by dermatology researchers found no scientific evidence that rice water leads to hair growth.","hi":"यह साबित नहीं हुआ है। 2022 में त्वचा विज्ञान के शोधकर्ताओं के एक पत्र के अनुसार, चावल के पानी से बाल बढ़ने का कोई वैज्ञानिक प्रमाण नहीं है।"},"limit":{"en":"No evidence is not proof that it does nothing. The letter mentions one report of smoother, more flexible hair, and says heavy starch may damage hair. A dermatologist can find the cause of hair loss.","hi":"प्रमाण न होने का मतलब यह नहीं कि कोई असर नहीं होता। पत्र में एक रिपोर्ट का ज़िक्र है जिसमें बाल ज़्यादा मुलायम और लचीले हुए, और यह भी कि ज़्यादा स्टार्च बालों को नुकसान कर सकता है। बाल झड़ने का कारण त्वचा विशेषज्ञ बता सकते हैं।"},"points":{"en":["No scientific evidence was found that rice water makes hair grow.","That does not prove it does nothing. One report found smoother hair, which is not the same as growth."],"hi":["चावल के पानी से बाल बढ़ने का कोई वैज्ञानिक प्रमाण नहीं मिला।","इससे यह साबित नहीं होता कि कोई असर नहीं होता। एक रिपोर्ट में बाल मुलायम हुए, पर यह बाल बढ़ना नहीं है।"]}},{"id":"C39","verdict":"unsure","source":{"title":"US NIH · Office of Dietary Supplements · Biotin","section":"Hair, nail and skin health","url":"https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional/","quote":"“However, these claims are supported, at best, by only a few case reports and small studies.”","asOf":null,"readOn":"2026-12-25"},"claim":{"en":"“Biotin tablets give you thick hair and strong nails.”","hi":"“बायोटिन की गोलियों से बाल घने और नाखून मज़बूत होते हैं।”"},"answer":{"en":"It is not proven. The US National Institutes of Health says these claims are supported, at best, by a few case reports and small studies.","hi":"यह साबित नहीं हुआ है। अमेरिका के नेशनल इंस्टीट्यूट्स ऑफ़ हेल्थ के अनुसार, इन दावों के पीछे ज़्यादा से ज़्यादा कुछ मरीज़ों की रिपोर्ट और छोटे अध्ययन हैं।"},"limit":{"en":"This does not cover people who lack biotin. High doses can make some blood tests wrong, including thyroid tests, so tell your doctor if you take it.","hi":"यह बात उन लोगों के लिए नहीं है जिनमें बायोटिन की कमी है। ज़्यादा मात्रा से खून की कुछ जाँचें गलत आ सकती हैं, जैसे थायरॉयड की, इसलिए लेते हों तो डॉक्टर को बताएँ।"},"points":{"en":["Only a few case reports and small studies support biotin for hair, skin or nails.","High doses can make some blood tests wrong, so tell your doctor if you take it."],"hi":["बाल, त्वचा या नाखून के लिए बायोटिन के पीछे बस कुछ मरीज़ों की रिपोर्ट और छोटे अध्ययन हैं।","ज़्यादा मात्रा से खून की कुछ जाँचें गलत आ सकती हैं, इसलिए डॉक्टर को बताएँ।"]}},{"id":"C40","verdict":"not","source":{"title":"Mayo Clinic · Does shaved hair grow back thicker?","section":"Answer","url":"https://www.mayoclinic.org/healthy-lifestyle/adult-health/expert-answers/hair-removal/faq-20058427","quote":"“No — shaving hair doesn’t change its thickness, color or rate of growth.”","asOf":"2024-06-14"},"claim":{"en":"“Shave once and the hair grows back thicker and darker.”","hi":"“एक बार शेव करो तो बाल मोटे और काले उगते हैं।”"},"answer":{"en":"No. Mayo Clinic says shaving does not change the thickness, colour or growth rate of hair.","hi":"नहीं। मेयो क्लिनिक के अनुसार शेव करने से बालों की मोटाई, रंग या बढ़ने की रफ़्तार नहीं बदलती।"},"limit":{"en":"This is about shaving only. Hair that becomes thicker or appears in new places for no clear reason is worth showing to a doctor.","hi":"यह बात सिर्फ शेव करने की है। अगर बिना साफ वजह के बाल मोटे हो रहे हों या नई जगह उग रहे हों, तो डॉक्टर को दिखाना अच्छा है।"},"points":{"en":["Shaving does not change how thick, dark or fast hair grows.","If hair really is thicker or growing in new places, a doctor can check why."],"hi":["शेव करने से बालों की मोटाई, रंग या रफ़्तार नहीं बदलती।","बाल सच में मोटे हो रहे हों या नई जगह उग रहे हों, तो डॉक्टर कारण देख सकते हैं।"]}},{"id":"C41","verdict":"not","source":{"title":"NHS, UK · Burns and scalds","section":"Treating burns and scalds","url":"https://www.nhs.uk/conditions/burns-and-scalds/treatment/","quote":"“Hold the burn or scald under cool running water for 20 minutes.” “do not put any creams, oils or butter on burns or scalds”","asOf":"2026-03-31"},"claim":{"en":"“Put toothpaste or ghee on a burn straight away.”","hi":"“जलने पर तुरंत टूथपेस्ट या घी लगाओ।”"},"answer":{"en":"No. The UK’s NHS says to hold the burn under cool running water for 20 minutes, as soon as possible, and not to put creams, oils or butter on it. An NHS burns network also says no toothpaste or ice.","hi":"नहीं। ब्रिटेन की स्वास्थ्य सेवा NHS के अनुसार जली हुई जगह को जल्दी से जल्दी 20 मिनट तक ठंडे बहते पानी के नीचे रखें, और उस पर क्रीम, तेल या मक्खन न लगाएँ। NHS का एक बर्न नेटवर्क टूथपेस्ट और बर्फ़ के लिए भी मना करता है।"},"limit":{"en":"Go to hospital for a burn that is large or deep, on the face or genitals, or from a chemical or electricity. In India, call 112 in an emergency.","hi":"अगर जला हुआ हिस्सा बड़ा या गहरा हो, चेहरे या गुप्तांग पर हो, या केमिकल या बिजली से जला हो, तो अस्पताल जाएँ। भारत में आपात स्थिति में 112 पर कॉल करें।"},"points":{"en":["Cool the burn under cool running water for 20 minutes, as soon as possible.","Do not put toothpaste, butter, oil, cream or ice on it."],"hi":["जली हुई जगह को जल्दी से जल्दी 20 मिनट तक ठंडे बहते पानी के नीचे रखें।","उस पर टूथपेस्ट, मक्खन, तेल, क्रीम या बर्फ़ न लगाएँ।"]}},{"id":"C42","verdict":"not","source":{"title":"US CDC · About Head Lice","section":"How it spreads","url":"https://www.cdc.gov/lice/about/head-lice.html","quote":"“Getting head lice is not related to cleanliness of you or your environment.”","asOf":"2024-06-04"},"claim":{"en":"“Only people who do not wash their hair get lice.”","hi":"“जूँ उन्हीं को होती हैं जो बाल नहीं धोते।”"},"answer":{"en":"No. The US CDC says getting head lice is not related to how clean you or your surroundings are. They spread mainly by direct contact with the hair of someone who has them.","hi":"नहीं। अमेरिकी संस्था CDC के अनुसार जूँ होने का आपकी या आपके आसपास की सफ़ाई से संबंध नहीं है। ये मुख्य रूप से उस व्यक्ति के बालों से सीधे संपर्क से फैलती हैं जिसे जूँ हैं।"},"limit":{"en":"This does not say how to treat lice. A pharmacist or doctor can advise, especially for a child.","hi":"इससे यह पता नहीं चलता कि जूँ का इलाज कैसे करें। फ़ार्मासिस्ट या डॉक्टर सलाह दे सकते हैं, खासकर बच्चे के लिए।"},"points":{"en":["Head lice are not related to cleanliness.","They spread mainly through direct hair-to-hair contact."],"hi":["जूँ का सफ़ाई से संबंध नहीं है।","ये मुख्य रूप से बालों के सीधे संपर्क से फैलती हैं।"]}},{"id":"C43","verdict":"not","source":{"title":"US FDA · Kohl, Kajal, Al-Kahal, Surma, Tiro, Tozali, or Kwalli","section":"Beware of Lead Poisoning","url":"https://www.fda.gov/cosmetics/cosmetic-products/kohl-kajal-al-kahal-surma-tiro-tozali-or-kwalli-any-name-beware-lead-poisoning","quote":"“Kohl, kajal, al-Kahal, surma, tiro, tozali, and kwalli often contain high levels of lead.”","asOf":"2022-02-28"},"claim":{"en":"“Kajal and surma are traditional, so they are good for your eyes.”","hi":"“काजल और सुरमा पुराने ज़माने से हैं, आँखों के लिए अच्छे हैं।”"},"answer":{"en":"You cannot assume so. The US FDA says kohl, kajal and surma often contain high levels of lead. High lead exposure is linked to anaemia, kidney problems and brain damage.","hi":"ऐसा मान नहीं सकते। अमेरिकी संस्था FDA के अनुसार काजल और सुरमा में अक्सर सीसा (लेड) की मात्रा ज़्यादा होती है। ज़्यादा सीसे का संबंध खून की कमी, गुर्दे की परेशानी और दिमाग को नुकसान से है।"},"limit":{"en":"“Often” is not always, and this cannot tell you what is in one product. It describes US rules, not Indian ones. Lead is a special danger for children, so ask a doctor if a child has used it.","hi":"“अक्सर” का मतलब हमेशा नहीं है, और इससे किसी एक प्रोडक्ट के बारे में पता नहीं चलता। यह अमेरिका के नियम बताता है, भारत के नहीं। सीसा बच्चों के लिए खास तौर पर खतरनाक है, इसलिए बच्चे को लगाया हो तो डॉक्टर से पूछें।"},"points":{"en":["Kajal and surma often contain high levels of lead, so “traditional” does not mean safe.","This cannot tell you whether one particular product contains lead."],"hi":["काजल और सुरमा में अक्सर सीसा ज़्यादा होता है, इसलिए पारंपरिक होने का मतलब सुरक्षित होना नहीं है।","इससे पता नहीं चलता कि किसी एक प्रोडक्ट में सीसा है या नहीं।"]}},{"id":"C44","verdict":"not","source":{"title":"US FDA · Temporary Tattoos, Henna/Mehndi, and “Black Henna”","section":"Black henna","url":"https://www.fda.gov/cosmetics/cosmetic-products/temporary-tattoos-hennamehndi-and-black-henna-fact-sheet","quote":"PPD is “an ingredient that can cause dangerous skin reactions in some people.”","asOf":"2024-10-15"},"claim":{"en":"“Black mehndi is only henna, so it is safe on skin.”","hi":"“काली मेहंदी भी मेहंदी ही है, त्वचा के लिए सुरक्षित है।”"},"answer":{"en":"No. The US FDA says henna is normally brown to reddish-brown. Black henna often has a hair dye with PPD added, which can cause dangerous skin reactions in some people.","hi":"नहीं। अमेरिकी संस्था FDA के अनुसार मेहंदी का रंग आम तौर पर भूरा या लाल-भूरा होता है। काली मेहंदी में अक्सर PPD वाली हेयर डाई मिलाई जाती है, जिससे कुछ लोगों की त्वचा पर खतरनाक रिएक्शन हो सकता है।"},"limit":{"en":"Not everyone reacts, and this cannot tell you what is in one cone. It describes US rules, not Indian ones. See a doctor if the skin blisters or swells after mehndi.","hi":"हर किसी को रिएक्शन नहीं होता, और इससे पता नहीं चलता कि किसी एक कोन में क्या है। यह अमेरिका के नियम बताता है, भारत के नहीं। मेहंदी के बाद छाले या सूजन हो तो डॉक्टर को दिखाएँ।"},"points":{"en":["Black henna often contains a hair dye with PPD, which can cause dangerous skin reactions.","Natural henna is brown or reddish-brown, not black."],"hi":["काली मेहंदी में अक्सर PPD वाली हेयर डाई होती है, जिससे खतरनाक रिएक्शन हो सकता है।","असली मेहंदी का रंग भूरा या लाल-भूरा होता है, काला नहीं।"]}},{"id":"C45","verdict":"not","source":{"title":"IADVL · Vitiligo","section":"Myths and facts","url":"https://public.iadvl.org/vitiligo","quote":"“Vitiligo is not contagious, which means it does not spread by touch.”","asOf":null,"readOn":"2026-12-25"},"claim":{"en":"“White patches spread, so do not touch or eat with them.”","hi":"“सफ़ेद दाग फैलता है, उनको मत छुओ, साथ मत खाओ।”"},"answer":{"en":"No. IADVL, the Indian dermatologists’ association, says vitiligo is not contagious and does not spread by touching, hugging or sharing food. It says it is not related to leprosy.","hi":"नहीं। भारतीय त्वचा विशेषज्ञों की संस्था IADVL के अनुसार विटिलिगो छूने, गले मिलने या साथ खाने से नहीं फैलता। उसके अनुसार इसका कुष्ठ रोग से कोई संबंध नहीं है।"},"limit":{"en":"White patches can have other causes, so this cannot tell you what one patch is. A dermatologist can check it.","hi":"सफ़ेद दाग के और भी कारण हो सकते हैं, इसलिए इससे पता नहीं चलता कि कोई एक दाग क्या है। त्वचा विशेषज्ञ देख सकते हैं।"},"points":{"en":["Vitiligo does not spread by touch or by sharing food.","It is not related to leprosy, but a dermatologist should check any new white patch."],"hi":["विटिलिगो छूने या साथ खाने से नहीं फैलता।","इसका कुष्ठ रोग से संबंध नहीं है, पर नया सफ़ेद दाग त्वचा विशेषज्ञ को दिखाएँ।"]}},{"id":"C46","verdict":"not","source":{"title":"American Academy of Dermatology · Stretch marks: Why they appear and how to get rid of them","section":"Home remedies","url":"https://www.aad.org/public/cosmetic/scars-stretch-marks/stretch-marks-why-appear","quote":"“In studies, neither almond oil, cocoa butter, olive oil, nor vitamin E prevented stretch marks.”","asOf":null,"readOn":"2026-12-25"},"claim":{"en":"“Rub almond oil every day and you will not get stretch marks.”","hi":"“रोज़ बादाम तेल लगाओ, स्ट्रेच मार्क्स नहीं होंगे।”"},"answer":{"en":"No. The American Academy of Dermatology says that in studies, almond oil, cocoa butter, olive oil and vitamin E did not prevent stretch marks.","hi":"नहीं। अमेरिकन एकेडमी ऑफ़ डर्मेटोलॉजी के अनुसार अध्ययनों में बादाम तेल, कोको बटर, जैतून तेल और विटामिन E से स्ट्रेच मार्क्स नहीं रुके।"},"limit":{"en":"This is about preventing them with these four. The page says no single treatment works for everyone. A dermatologist can explain what may make them less noticeable.","hi":"यह बात इन चार चीज़ों से रोकथाम की है। पेज के अनुसार कोई एक इलाज सब पर काम नहीं करता। इन्हें हल्का करने के तरीके त्वचा विशेषज्ञ बता सकते हैं।"},"points":{"en":["In studies, almond oil, cocoa butter, olive oil and vitamin E did not prevent stretch marks.","No single treatment works for everyone, and a dermatologist can explain the options."],"hi":["अध्ययनों में बादाम तेल, कोको बटर, जैतून तेल और विटामिन E से स्ट्रेच मार्क्स नहीं रुके।","कोई एक इलाज सब पर काम नहीं करता, विकल्प त्वचा विशेषज्ञ बता सकते हैं।"]}},{"id":"C47","verdict":"unsure","source":{"title":"US NIH · NCCIH · Tea Tree Oil","section":"What have we learned?","url":"https://www.nccih.nih.gov/health/tea-tree-oil","quote":"“A small amount of research suggests that tea tree oil might be helpful for acne”","asOf":"2025-04"},"claim":{"en":"“Tea tree oil clears pimples.”","hi":"“टी ट्री ऑयल से पिंपल ठीक हो जाते हैं।”"},"answer":{"en":"It might help, but this is not proven. NCCIH, a US health agency, says only a small amount of research suggests tea tree oil might be helpful for acne.","hi":"इससे मदद मिल सकती है, पर यह साबित नहीं हुआ है। अमेरिकी संस्था NCCIH के अनुसार थोड़े से शोध से ही लगता है कि टी ट्री ऑयल पिंपल में मदद कर सकता है।"},"limit":{"en":"Some people get redness or irritation from it. Never swallow it, because it can cause serious symptoms, even coma. A doctor can advise on acne that does not clear.","hi":"कुछ लोगों को इससे लाली या जलन होती है। इसे कभी न निगलें, इससे गंभीर लक्षण और कोमा तक हो सकता है। पिंपल ठीक न हों तो डॉक्टर सलाह दे सकते हैं।"},"points":{"en":["Only a small amount of research suggests it might help acne.","It can irritate the skin and must never be swallowed."],"hi":["थोड़े से शोध से ही लगता है कि यह पिंपल में मदद कर सकता है।","इससे त्वचा में जलन हो सकती है, और इसे कभी निगलना नहीं चाहिए।"]}},{"id":"C48","verdict":"not","source":{"title":"Dermatology Practical & Conceptual · Glutathione for skin lightening","section":"Conclusion","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5808366","quote":"The evidence on glutathione by injection is “minimal and contradictory”.","asOf":"2018"},"claim":{"en":"“Glutathione drips are a safe, proven way to get fair skin.”","hi":"“ग्लूटाथायोन ड्रिप गोरा होने का सुरक्षित और पक्का तरीका है।”"},"answer":{"en":"No. A 2018 review in a dermatology journal found the evidence for glutathione injections “minimal and contradictory”, and raised concern about possible harm.","hi":"नहीं। त्वचा विज्ञान की एक पत्रिका की 2018 की समीक्षा के अनुसार ग्लूटाथायोन इंजेक्शन के प्रमाण बहुत कम और एक-दूसरे से उलट हैं। उसने संभावित नुकसान को लेकर चिंता भी जताई।"},"limit":{"en":"The review is from 2018, so newer studies may exist, and it does not describe Indian rules. Ask a dermatologist before any injection for skin colour.","hi":"यह समीक्षा 2018 की है, इसलिए नए अध्ययन हो सकते हैं, और यह भारत के नियम नहीं बताती। त्वचा के रंग के लिए कोई भी इंजेक्शन लेने से पहले त्वचा विशेषज्ञ से पूछें।"},"points":{"en":["The evidence that these injections lighten skin is minimal and contradictory.","There is concern about possible harm, so ask a dermatologist before any such injection."],"hi":["इन इंजेक्शन से रंग साफ होने के प्रमाण बहुत कम और एक-दूसरे से उलट हैं।","संभावित नुकसान की चिंता है, इसलिए पहले त्वचा विशेषज्ञ से पूछें।"]}}],"until":"2027-06-01","time":{"goals":{"dry":{"early":2,"late":2,"checkIn":2,"source":{"title":"American Academy of Dermatology · Dry skin: Overview","url":"https://www.aad.org/public/diseases/a-z/dry-skin-overview/","quote":"“When effective, you tend to see improvement within 2 weeks.”","readOn":"2026-12-25"}},"acne":{"early":4,"late":6,"checkIn":6,"source":{"title":"American Academy of Dermatology · 9 things to try when acne won’t clear","url":"https://www.aad.org/public/diseases/acne/diy/wont-clear","quote":"“Give an acne treatment at least 4 weeks to work.”","asOf":"2023-09-12"}},"lines":{"early":6,"late":12,"checkIn":6,"source":{"title":"American Academy of Dermatology · Wrinkle remedies","url":"https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/wrinkle-remedies","quote":"“most products take at least six weeks to work.” “Sometimes it can take three months.”","readOn":"2026-12-25"}},"spots":{"early":26,"late":52,"checkIn":26,"source":{"title":"American Academy of Dermatology · How to fade dark spots in darker skin tones","url":"https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots","quote":"“A spot that is a few shades darker than your natural skin color will usually fade within 6 to 12 months.”","asOf":"2025-03-10"},"soonerSource":{"title":"American Academy of Dermatology · Skin cancer: Symptoms, diagnosis, and causes","url":"https://www.aad.org/public/diseases/skin-cancer/find/know-how","quote":"“If you find a spot or growth on your skin that’s growing, bleeding, or changing, see a board-certified dermatologist.”","asOf":"2026-07-30"}},"dandruff":{"early":4,"late":4,"checkIn":4,"source":{"title":"NHS, UK · Dandruff","url":"https://www.nhs.uk/conditions/dandruff/","quote":"“Use the shampoo for up to 4 weeks to see if your dandruff gets better.”","asOf":"2026-07-27"}},"sun":{"checkIn":4,"source":{"title":"US FDA · Sunscreen: How to Help Protect Your Skin from the Sun","url":"https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/sunscreen-how-help-protect-your-skin-sun","quote":"“Reapply at least every two hours”","asOf":"2026-10-16"}},"none":{"checkIn":4}},"used":{"u0":[0,2],"u2":[2,4],"u4":[4,6],"u6":[6,12],"u12":[12,26],"u26":[26,52],"u52":[52,999]},"allowed":{"cleanser":["acne","none"],"moisturizer":["dry","lines","none"],"sunscreen":["sun","spots","none"],"treatment":["acne","spots","lines","dry","none"],"other":["acne","spots","lines","dry","dandruff","none"]},"defaults":{"cards":{"C24":"spots","C26":"dry"},"types":{"sunscreen":"sun"}}},"words":{"en":{"name":"Check & Check-in","banner":"Student draft for Brandstorm 2027. No health professional has checked it.","title":"Heard a skin or hair claim? Look it up.","ask":"Type the claim, or a few words from it","example":"e.g. toothpaste on pimples","private":"No AI is used. What you type is not sent or saved by this page.","emergency":"In an emergency in India, call","pick":"Which one do you mean?","none":"None of these","nothing":"No claim here matches those words.","browse":"Or pick a claim","back":"Look up another claim","heard":"The claim","explain":"Say it in your own words","explainHow":"What would you tell the person who shared this? Say it aloud. Nothing is recorded.","compare":"Show the two main points","clear":"Clear","urgentNote":"This page checks for some emergency words, but it can miss them.","urgentText":"This may be an emergency. Contact local emergency services now. In India, call 112. This page cannot judge how serious it is. If it is not an emergency, type only the claim you want to check.","personal":"This page has general information only. It cannot advise you about your own skin, a pregnancy or a child. Please ask a dermatologist.","expired":"These answers are past their review date, so they are no longer shown.","about":"About this page","aboutText":"Made by students as a test version. The claim answers were drafted with AI from the linked pages. The follow-up replies are fixed text. No health professional has reviewed any of it. Most sources are from the US and do not set out Indian rules. General information only, not a diagnosis or personal advice.","groups":{"sun":"Sun and sunscreen","acne":"Pimples and oily skin","tone":"Dark spots and fair skin","hair":"Hair and scalp","conditions":"Skin conditions","home":"Labels, home remedies and safety"},"s1":"Check","s2":"Before buying","s3":"Weeks later","steps":"Steps","homeTitle":"Check a claim. Later, tell us if you still use the product.","homeText":"Look up what you heard about skin or hair. Weeks later, say if you still use the product, and get one next step if you stopped.","d1":"Today","d1b":"Check a claim","d1c":"“Oily skin does not need moisturiser.”","d2":"Weeks later","d2b":"Are you still using it?","d2c":"I stopped. It feels sticky.","either":"Start with either one. You do not need to do both.","brandGo":"See what a brand would learn","savedTitle":"Welcome back","savedOpen":"Yes, check in now","forget":"Delete this from my phone","savedLine":"You saved a check-in for {p}, due {d}.","checkTitle":"Heard a skin or hair claim? Look it up.","notBuy":"There is no buying question for this claim. We ask it only for claims about sunscreen, moisturiser and product labels.","buyGo":"Thinking of buying something? One question first","buyLater":"Already bought something? Check in","buyTitle":"Can you get it nearby and use it where you live?","buyText":"Think about the shops near you, and about where you stay now, such as a hostel or a shared home. This page does not sell or recommend anything.","buyWhat":"What are you thinking of buying?","a_yes":"Yes, both","a_near":"I cannot get it nearby","a_place":"I cannot easily use it where I live","a_unsure":"I am not sure","r_yes":["Then that will not be what stops you","Having a product nearby does not mean it suits you. Read the packet, and ask a pharmacist if you are unsure."],"r_near":["Ask before you choose a replacement","Do not guess from a similar-looking pack. Ask a pharmacist what to look for, and whether you could keep getting it."],"r_place":["Sort this out before you pay","Ask the shop whether there is a kind that is simpler to use where you are. If not, you can wait. You do not have to buy anything today."],"r_unsure":["Find out before you pay","Ask a shop near you if they usually keep it. Then think about when and where you would use it each day."],"laterTitle":"Do you want to check in after {w}?","laterText":"This page cannot remind you. You can save the date on this phone, or copy a reminder into your own calendar.","save":"Save it on this phone","saved":"Saved in this browser only. Open this page again on or after {d}.","saveFail":"This browser would not save it. Copy the reminder instead.","copyRem":"Copy a reminder","remText":"{d}: Am I still using {p}? If not, why did I stop?","copied":"Copied. Nothing was sent.","copyFail":"Your browser blocked copying. The text is selected, so copy it from your phone’s menu.","skip":"Demo: skip ahead {w}","fuTitle":"Weeks later: are you still using it?","fuText":"Tap the product. No photo and no diary.","fuFrom":"Earlier you checked:","fuPlan":"Before buying, you said:","whole":"All of it","edit":"Not your products? Change them","editText":"These are examples. A name is optional.","add":"Add a product","remove":"Remove","pname":"Name, if you like","product":"Product","type":"type","time":{"title":"When should I see a change?","goalLabel":"What do you want it to help with?","pickGoal":"Choose one","usedLabel":"How long have you used it regularly?","askTitle":"Is it too early to tell?","noChange":"I see no change yet","stop":"Burning, itching or peeling is not a sign to wait. Stop, and ask a pharmacist or dermatologist.","goal":{"dry":"Dry skin","acne":"Pimples","lines":"Fine lines","spots":"Dark spots","dandruff":"Dandruff","sun":"Protection from the sun","none":"Something else"},"about":{"dry":"If moisturizing helps, dry skin usually gets better within 2 weeks.","acne":"An acne product needs at least 4 weeks. If it works, some change should show in 4 to 6 weeks. Clearing can take 2 to 3 months or longer.","lines":"Most products take at least 6 weeks. Some take 3 months.","spots":"Once the cause has stopped, a spot a few shades darker than your skin usually fades in 6 to 12 months. Deeper color can take years.","dandruff":"Use an anti-dandruff shampoo for up to 4 weeks to see if it helps.","sun":"There is no change to wait for. Sunscreen is there to help protect your skin from the sun. Put it on again at least every two hours.","none":"We have no trusted time for this. Look on the packet, or ask a pharmacist."},"sooner":{"dry":"If it is getting worse, or your skin is very itchy, ask a doctor now.","acne":"For deep pimples, or ones that leave scars, see a dermatologist now.","lines":"","spots":"Show a dermatologist any spot that is growing, changing or bleeding. Do not wait for it to fade.","dandruff":"If your scalp is red, swollen or very itchy, see a doctor now.","sun":"","none":""},"general":"This is general information. It does not show that a product works or suits you.","used":{"u0":"Less than 2 weeks","u2":"2 to 4 weeks","u4":"4 to 6 weeks","u6":"6 weeks to 3 months","u12":"3 to 6 months","u26":"6 months to 1 year","u52":"More than 1 year","u":"Not sure"},"r_early":["Too early to tell","It may still be too soon to see a change. Do not use more, or add another product, to speed it up."],"r_between":["A change may start to show now","It can still take longer. Follow the packet, and ask a pharmacist if you are unsure whether to go on."],"r_late":["Time to ask someone","You have given it the time this source describes. Ask a pharmacist or dermatologist before you use it for longer or buy it again."],"r_sun":["You may not see a change","Seeing no change does not mean it has failed."],"some":"These times are for regular use. You said you use it only sometimes.","stopped":"You do not have to start it again. If you want to, ask a pharmacist first.","message":"I have used {p} for this long: {u}. I wanted help with: {g}. I see no change yet. Should I wait, stop or change it?","messageSun":"I use {p} for protection from the sun. Am I using enough, and often enough?","after":{"2":"2 weeks","4":"4 weeks","6":"6 weeks","26":"6 months"},"timed":"This date follows the time given above. You can check in sooner.","ours":"Four weeks is our own choice, not medical advice. You can check in sooner."},"nameWord":"name","still":"What happened?","u_yes":"Still using it","u_some":"Only sometimes","u_no":"I stopped","u_never":"I never bought it","danger":"Trouble breathing, a swollen face or throat, or chest pain? Call 112 now.","alsoTitle":"Does one of these apply?","reaction":"My skin burned, itched, peeled or broke out","sensitive":"I am pregnant or breastfeeding, had a recent skin procedure, or this is for a child","why":"What got in the way? Pick up to three","backQ":"Do you want to go back to it?","backYes":"Yes, if something changes","backNo":"No, I am happy without it","fit":"Which steps can you still do for now?","locked":"medicine: ask before you skip it","said":"In your own words, if you like","saidHint":"English, Hindi or Hinglish","saidNote":"There is no AI here. The page only checks your words for warning signs, and it can miss some. Your words are not sent or saved.","show":"Show my next step","needStep":"First tap a product, or “All of it”.","needStill":"Choose what happened.","needWhy":"Pick at least one thing that got in the way.","three":"You can pick three. Tap one again to remove it.","resTitle":"Your next step","yesT":"Nothing to change today","yesN":"Keep following the packet, or the advice you were given. If your skin starts to burn, itch or peel, stop and ask a pharmacist or dermatologist.","neverT":"That is fine","neverN":"You do not have to buy something because you heard about it. You can look up another claim whenever you like.","msg":"Message for your pharmacist or advisor","copyMsg":"Copy message","call":"Call 112","again":"Start again","brandTitle":"What a skincare brand would learn","brandText":"In a real version, a brand would see only group totals, never one person’s answers. This page sends nothing to anyone.","b1":"Which claims people check","b2":"Why a product was hard to get or use before buying","b3":"Why people stopped, by type of product","made":"These numbers are made up to show the idea.","chartType":"Type of product","hidden":"Reasons with fewer than 20 people are hidden to protect privacy.","mine":"your reason","counted":"In a real version, your answer would add one to the marked reason. The chart itself has not changed.","types":{"cleanser":"Face wash","moisturizer":"Moisturizer","sunscreen":"Sunscreen","treatment":"Serum","other":"Other product","medicine":"Medicine or prescribed cream"},"times":{"morning":"Morning","evening":"Evening","both":"Morning and evening","unsure":"Not sure"},"verdict":{"supported":"Supported","not":"Not supported","unsure":"Not proven yet","nocard":"Ask a dermatologist first"},"limit":"What it cannot tell you","source":"Source","asOf":"Page date","noDate":"No page date shown · read","scope":"General information, not personal advice. It does not set out Indian rules. This card is a draft with no expert review.","draft":"Draft answer. No expert has reviewed it.","nocard":"We recommend you consult a dermatologist before trying it.","eye":"Rinse the eye now with clean, lukewarm tap water for at least 20 minutes. Take out contact lenses. Do not rub the eye. Then get medical help straight away, and take the product or its name with you.","eyeSource":"Source: Mayo Clinic ↗ · Draft, no expert has reviewed it","find":{"open":"Find a dermatologist","govTitle":"Government hospital","gov":"Ask for the skin (dermatology) department. This is usually the cheapest choice.","govMap":"Search government hospitals on Google Maps ↗","govBook":"Book a visit at hospitals that use the government’s online system ↗","teleTitle":"Online, through eSanjeevani","tele":"This is the government’s online doctor service. Maharashtra’s health department lists dermatology on it. In other states, check whether a skin doctor is available.","teleLink":"Open eSanjeevani ↗","nearTitle":"Dermatologist near you","near":"Check that the doctor is registered and has a dermatology qualification, such as an MD, DNB or diploma in dermatology.","nearMap":"Search dermatologists on Google Maps ↗","nearCheck":"Check a doctor on the Indian Medical Register ↗","note":"These links open other websites. This page does not ask for or send your location, but Google Maps may use it. We do not recommend any particular doctor or hospital."}},"hi":{"name":"Check & Check-in","banner":"Brandstorm 2027 के लिए छात्रों द्वारा बनाया गया मसौदा। किसी स्वास्थ्य विशेषज्ञ ने इसे नहीं जाँचा है।","title":"त्वचा या बालों के बारे में कोई दावा सुना? यहाँ देखें।","ask":"दावा लिखें, या उसके कुछ शब्द","example":"जैसे: पिंपल पर टूथपेस्ट","private":"यहाँ एआई का इस्तेमाल नहीं होता। आप जो लिखते हैं, यह पेज उसे न भेजता है, न सहेजता है।","emergency":"भारत में आपात स्थिति में कॉल करें:","pick":"आप किस दावे की बात कर रहे हैं?","none":"इनमें से कोई नहीं","nothing":"इन शब्दों से मिलता कोई दावा यहाँ नहीं है।","browse":"या कोई दावा चुनें","back":"दूसरा दावा देखें","heard":"दावा","explain":"अपने शब्दों में बताएँ","explainHow":"यह दावा भेजने वाले को आप क्या बताएँगे? बोलकर देखें। कुछ भी रिकॉर्ड नहीं होता।","compare":"दो मुख्य बातें दिखाएँ","clear":"मिटाएँ","urgentNote":"यह पेज आपात स्थिति के कुछ शब्द पहचानता है, पर उससे छूट भी सकते हैं।","urgentText":"यह आपात स्थिति हो सकती है। अभी स्थानीय आपात सेवा से संपर्क करें। भारत में 112 पर कॉल करें। यह पेज गंभीरता नहीं जाँच सकता। अगर यह आपात स्थिति नहीं है, तो सिर्फ वही दावा लिखें जिसे जाँचना है।","personal":"इस पेज पर सिर्फ सामान्य जानकारी है। यह आपकी अपनी त्वचा, गर्भावस्था या बच्चे के बारे में सलाह नहीं दे सकता। कृपया त्वचा विशेषज्ञ से पूछें।","expired":"इन जवाबों की समीक्षा की तारीख निकल चुकी है, इसलिए वे अब नहीं दिखाए जाते।","about":"इस पेज के बारे में","aboutText":"इसे छात्रों ने परीक्षण के लिए बनाया है। दावों के जवाब एआई की मदद से, दिए गए स्रोतों के आधार पर लिखे गए हैं। फ़ॉलो-अप के जवाब पहले से तय टेक्स्ट हैं। किसी स्वास्थ्य विशेषज्ञ ने इनमें से कुछ भी नहीं जाँचा है। ज़्यादातर स्रोत अमेरिका के हैं और भारत के नियम नहीं बताते। यह सिर्फ सामान्य जानकारी है, रोग की पहचान या निजी सलाह नहीं।","groups":{"sun":"धूप और सनस्क्रीन","acne":"पिंपल और ऑयली त्वचा","tone":"दाग-धब्बे और गोरापन","hair":"बाल और सिर की त्वचा","conditions":"त्वचा की समस्याएँ","home":"लेबल, घरेलू नुस्खे और सुरक्षा"},"s1":"जाँचें","s2":"खरीदने से पहले","s3":"कुछ हफ़्ते बाद","steps":"निर्देश चरण","homeTitle":"पहले दावा जाँचें। बाद में बताएँ कि आप प्रोडक्ट अब भी इस्तेमाल कर रहे हैं या नहीं।","homeText":"त्वचा या बालों के बारे में जो सुना, उसे यहाँ देखें। कुछ हफ़्ते बाद बताएँ कि प्रोडक्ट अब भी लगाते हैं या नहीं। छोड़ दिया हो, तो एक अगला कदम पाएँ।","d1":"आज","d1b":"दावा जाँचें","d1c":"“ऑयली त्वचा को मॉइस्चराइज़र की ज़रूरत नहीं होती।”","d2":"कुछ हफ़्ते बाद","d2b":"क्या अब भी लगा रहे हैं?","d2c":"छोड़ दिया। चिपचिपा लगता है।","either":"किसी से भी शुरू करें। दोनों करना ज़रूरी नहीं।","brandGo":"देखें कि ब्रांड क्या सीखेगा","savedTitle":"फिर से स्वागत है","savedOpen":"हाँ, अभी बताएँ","forget":"इसे मेरे फ़ोन से हटाएँ","savedLine":"आपने {p} के बारे में {d} को बताने के लिए याद रखा था।","checkTitle":"त्वचा या बालों के बारे में कोई दावा सुना? यहाँ देखें।","notBuy":"इस दावे के लिए खरीदने वाला सवाल नहीं है। वह सवाल सिर्फ सनस्क्रीन, मॉइस्चराइज़र और प्रोडक्ट के लेबल वाले दावों पर आता है।","buyGo":"कुछ खरीदने की सोच रहे हैं? पहले एक सवाल","buyLater":"पहले ही खरीद लिया? बताएँ कैसा चल रहा है","buyTitle":"क्या यह आपके आसपास मिलता है, और जहाँ आप रहते हैं वहाँ इसे लगा पाएँगे?","buyText":"आसपास की दुकानों के बारे में सोचें, और उस जगह के बारे में भी जहाँ आप अभी रहते हैं, जैसे हॉस्टल या साझा घर। यह पेज कुछ बेचता नहीं और किसी प्रोडक्ट की सिफ़ारिश नहीं करता।","buyWhat":"आप क्या खरीदने की सोच रहे हैं?","a_yes":"हाँ, दोनों","a_near":"यह आसपास नहीं मिलता","a_place":"जहाँ रहता/रहती हूँ, वहाँ लगाना आसान नहीं","a_unsure":"पक्का नहीं पता","r_yes":["तो यह वजह आपको नहीं रोकेगी","आसपास मिलने का मतलब यह नहीं कि प्रोडक्ट आपको सूट करेगा। पैक पढ़ें, और पक्का न हो तो फ़ार्मासिस्ट से पूछें।"],"r_near":["दूसरा चुनने से पहले पूछें","मिलता-जुलता पैक देखकर अंदाज़ा न लगाएँ। फ़ार्मासिस्ट से पूछें कि क्या देखना है, और क्या यह आगे भी मिलता रहेगा।"],"r_place":["पैसे देने से पहले इसका हल देखें","दुकान पर पूछें कि क्या ऐसा कोई प्रोडक्ट है जिसे आपके यहाँ लगाना आसान हो। न हो, तो रुक सकते हैं। आज ही कुछ खरीदना ज़रूरी नहीं।"],"r_unsure":["पैसे देने से पहले पता करें","पास की दुकान से पूछें कि क्या वे इसे आम तौर पर रखते हैं। फिर सोचें कि रोज़ इसे कब और कहाँ लगाएँगे।"],"laterTitle":"क्या आप {w} बाद बताना चाहेंगे?","laterText":"यह पेज आपको याद नहीं दिला सकता। आप तारीख इस फ़ोन में सहेज सकते हैं, या रिमाइंडर कॉपी करके अपने कैलेंडर में डाल सकते हैं।","save":"इस फ़ोन में सहेजें","saved":"सिर्फ इसी ब्राउज़र में सहेजा गया। {d} को या उसके बाद यह पेज फिर खोलें।","saveFail":"यह ब्राउज़र इसे सहेज नहीं पाया। रिमाइंडर कॉपी कर लें।","copyRem":"रिमाइंडर कॉपी करें","remText":"{d}: क्या मैं अब भी {p} लगा रहा/रही हूँ? अगर नहीं, तो क्यों छोड़ा?","copied":"कॉपी हो गया। कुछ भी भेजा नहीं गया।","copyFail":"आपके ब्राउज़र ने कॉपी नहीं होने दिया। टेक्स्ट चुना हुआ है, फ़ोन के मेन्यू से कॉपी करें।","skip":"डेमो: {w} आगे चलें","fuTitle":"कुछ हफ़्ते बाद: क्या अब भी लगा रहे हैं?","fuText":"प्रोडक्ट पर टैप करें। न फ़ोटो चाहिए, न डायरी।","fuFrom":"पहले आपने यह दावा देखा था:","fuPlan":"खरीदने से पहले आपने कहा था:","whole":"सब कुछ","edit":"ये आपके प्रोडक्ट नहीं हैं? बदलें","editText":"ये उदाहरण हैं। नाम लिखना ज़रूरी नहीं।","add":"प्रोडक्ट जोड़ें","remove":"हटाएँ","pname":"चाहें तो नाम लिखें","product":"प्रोडक्ट","type":"प्रकार","time":{"title":"फ़र्क कब दिखना चाहिए?","goalLabel":"आप इसे किस लिए लगाना चाहते हैं?","pickGoal":"एक चुनें","usedLabel":"आप इसे नियमित रूप से कितने समय से लगा रहे हैं?","askTitle":"क्या अभी कुछ कहना जल्दबाज़ी होगी?","noChange":"अभी कोई फ़र्क नहीं दिखा","stop":"जलन, खुजली या त्वचा छिलने पर इंतज़ार न करें। लगाना बंद करें और फ़ार्मासिस्ट या त्वचा विशेषज्ञ से पूछें।","goal":{"dry":"रूखी त्वचा","acne":"पिंपल","lines":"महीन रेखाएँ","spots":"काले धब्बे","dandruff":"रूसी (डैंड्रफ़)","sun":"धूप से बचाव","none":"कुछ और"},"about":{"dry":"मॉइस्चराइज़र से फ़ायदा हो, तो रूखी त्वचा आम तौर पर 2 हफ़्ते के अंदर बेहतर होने लगती है।","acne":"पिंपल के प्रोडक्ट को कम से कम 4 हफ़्ते चाहिए। असर हो रहा हो, तो 4 से 6 हफ़्ते में कुछ फ़र्क दिखना चाहिए। त्वचा साफ़ होने में 2 से 3 महीने या ज़्यादा लग सकते हैं।","lines":"ज़्यादातर प्रोडक्ट को कम से कम 6 हफ़्ते लगते हैं। कुछ को 3 महीने लगते हैं।","spots":"धब्बे की वजह रुक जाने के बाद, त्वचा से थोड़ा गहरा धब्बा आम तौर पर 6 से 12 महीने में हल्का होता है। ज़्यादा गहराई वाले रंग को सालों लग सकते हैं।","dandruff":"एंटी-डैंड्रफ़ शैंपू 4 हफ़्ते तक लगाकर देखें कि फ़ायदा होता है या नहीं।","sun":"इसमें किसी फ़र्क का इंतज़ार नहीं करना है। सनस्क्रीन त्वचा को धूप से बचाने में मदद के लिए है। इसे कम से कम हर दो घंटे में दोबारा लगाएँ।","none":"इसके लिए हमारे पास किसी भरोसेमंद स्रोत का बताया समय नहीं है। पैक पर देखें या फ़ार्मासिस्ट से पूछें।"},"sooner":{"dry":"रूखापन बढ़ रहा हो, या बहुत खुजली हो, तो अभी डॉक्टर से पूछें।","acne":"पिंपल गहरे हों या निशान छोड़ते हों, तो अभी त्वचा विशेषज्ञ को दिखाएँ।","lines":"","spots":"कोई धब्बा बढ़ रहा हो, बदल रहा हो या उससे खून आता हो, तो त्वचा विशेषज्ञ को दिखाएँ। उसके हल्के होने का इंतज़ार न करें।","dandruff":"सिर की त्वचा लाल हो, सूजी हो या बहुत खुजली हो, तो अभी डॉक्टर को दिखाएँ।","sun":"","none":""},"general":"यह सामान्य जानकारी है। इससे यह साबित नहीं होता कि कोई प्रोडक्ट असर करता है या आपके लिए सही है।","used":{"u0":"2 हफ़्ते से कम","u2":"2 से 4 हफ़्ते","u4":"4 से 6 हफ़्ते","u6":"6 हफ़्ते से 3 महीने","u12":"3 से 6 महीने","u26":"6 महीने से 1 साल","u52":"1 साल से ज़्यादा","u":"पक्का नहीं"},"r_early":["अभी कुछ कहना जल्दबाज़ी होगी","हो सकता है फ़र्क दिखने का समय अभी न आया हो। जल्दी असर के लिए ज़्यादा न लगाएँ और कोई नया प्रोडक्ट न जोड़ें।"],"r_between":["अब फ़र्क दिखना शुरू हो सकता है","इसमें और समय भी लग सकता है। पैक पर लिखे निर्देश मानें। जारी रखने को लेकर पक्का न हों, तो फ़ार्मासिस्ट से पूछें।"],"r_late":["अब किसी से पूछने का समय है","इस स्रोत में जितना समय बताया गया है, उतना आप दे चुके हैं। इसे और लगाने या दोबारा खरीदने से पहले फ़ार्मासिस्ट या त्वचा विशेषज्ञ से पूछें।"],"r_sun":["हो सकता है कोई फ़र्क न दिखे","फ़र्क न दिखने का मतलब यह नहीं कि सनस्क्रीन बेकार है।"],"some":"ये समय नियमित इस्तेमाल के लिए हैं। आपने बताया कि आप इसे कभी-कभी ही लगाते हैं।","stopped":"इसे दोबारा शुरू करना ज़रूरी नहीं है। शुरू करना चाहें, तो पहले फ़ार्मासिस्ट से पूछें।","message":"मैंने {p} इतने समय तक लगाया है: {u}। मुझे इसमें मदद चाहिए थी: {g}। अभी कोई फ़र्क नहीं दिखा। इंतज़ार करूँ, बंद करूँ या बदलूँ?","messageSun":"मैं धूप से बचाव के लिए {p} लगाता/लगाती हूँ। क्या मैं इसे सही मात्रा में और बार-बार लगा रहा/रही हूँ?","after":{"2":"2 हफ़्ते","4":"4 हफ़्ते","6":"6 हफ़्ते","26":"6 महीने"},"timed":"यह तारीख ऊपर बताए समय के हिसाब से है। आप पहले भी बता सकते हैं।","ours":"चार हफ़्ते हमने खुद चुने हैं, यह डॉक्टरी सलाह नहीं है। आप पहले भी बता सकते हैं।"},"nameWord":"नाम","still":"क्या हुआ?","u_yes":"अब भी लगाता/लगाती हूँ","u_some":"कभी-कभी","u_no":"छोड़ दिया","u_never":"खरीदा ही नहीं","danger":"सांस लेने में दिक्कत, चेहरे या गले में सूजन, या सीने में दर्द? अभी 112 पर कॉल करें।","alsoTitle":"क्या इनमें से कुछ लागू होता है?","reaction":"त्वचा में जलन, खुजली, छिलना या दाने हुए","sensitive":"मैं गर्भवती हूँ या स्तनपान कराती हूँ, हाल में त्वचा की कोई प्रक्रिया हुई है, या यह बच्चे के लिए है","why":"क्या दिक्कत आई? तीन तक चुनें","backQ":"क्या आप इसे फिर लगाना चाहते हैं?","backYes":"हाँ, अगर कुछ बदले","backNo":"नहीं, मैं इसके बिना खुश हूँ","fit":"अभी आप कौन से स्टेप कर सकते हैं?","locked":"दवा: छोड़ने से पहले पूछें","said":"चाहें तो अपने शब्दों में लिखें","saidHint":"हिंदी, अंग्रेज़ी या हिंग्लिश","saidNote":"यहाँ एआई नहीं है। यह पेज आपके शब्दों में सिर्फ खतरे के संकेत देखता है, और कुछ छूट भी सकते हैं। आपके शब्द न भेजे जाते हैं, न सहेजे जाते हैं।","show":"मेरा अगला कदम दिखाएँ","needStep":"पहले किसी प्रोडक्ट पर या “सब कुछ” पर टैप करें।","needStill":"चुनें कि क्या हुआ।","needWhy":"कम से कम एक दिक्कत चुनें।","three":"आप तीन चुन सकते हैं। हटाने के लिए फिर टैप करें।","resTitle":"आपका अगला कदम","yesT":"आज कुछ बदलने की ज़रूरत नहीं","yesN":"पैक पर लिखे या आपको मिले निर्देश मानते रहें। त्वचा में जलन, खुजली या छिलना शुरू हो, तो लगाना बंद करें और फ़ार्मासिस्ट या त्वचा विशेषज्ञ से पूछें।","neverT":"कोई बात नहीं","neverN":"किसी चीज़ के बारे में सुन लेने से उसे खरीदना ज़रूरी नहीं हो जाता। आप जब चाहें दूसरा दावा देख सकते हैं।","msg":"फ़ार्मासिस्ट या सलाहकार के लिए संदेश","copyMsg":"संदेश कॉपी करें","call":"112 पर कॉल करें","again":"फिर से शुरू करें","brandTitle":"स्किनकेयर ब्रांड क्या सीखेगा","brandText":"असली वर्शन में ब्रांड को सिर्फ कुल गिनती दिखेगी, किसी एक व्यक्ति के जवाब कभी नहीं। यह पेज किसी को कुछ नहीं भेजता।","b1":"लोग कौन से दावे जाँचते हैं","b2":"खरीदने से पहले ही प्रोडक्ट मिलना या लगाना मुश्किल क्यों था","b3":"लोगों ने क्यों छोड़ा, प्रोडक्ट के प्रकार के हिसाब से","made":"ये आँकड़े बनाए हुए हैं, सिर्फ विचार दिखाने के लिए।","chartType":"प्रोडक्ट का प्रकार","hidden":"जिन वजहों में 20 से कम लोग हैं, वे निजता के लिए छिपाई गई हैं।","mine":"आपकी वजह","counted":"असली वर्शन में आपके जवाब से निशान वाली वजह में एक और जुड़ता। यह चार्ट बदला नहीं है।","types":{"cleanser":"फ़ेस वॉश","moisturizer":"मॉइस्चराइज़र","sunscreen":"सनस्क्रीन","treatment":"सीरम","other":"दूसरा प्रोडक्ट","medicine":"दवा या डॉक्टर की दी क्रीम"},"times":{"morning":"सुबह","evening":"रात","both":"सुबह और रात","unsure":"पक्का नहीं"},"reasons":{"noresult":"अभी कोई फ़र्क नहीं दिखा","improved":"त्वचा पहले से बेहतर दिखती है","forgot":"मैं भूल जाता/जाती हूँ","toomany":"बहुत सारे स्टेप या बहुत कम समय","unsure":"पक्का नहीं कि कब या किस क्रम में लगाना है","cost":"यह बहुत महंगा है","unavailable":"यह मेरे आसपास नहीं मिलता","place":"अभी जहाँ हूँ, वहाँ नहीं हो पाता, जैसे हॉस्टल या सफ़र","feel":"इसका एहसास, खुशबू या रंग पसंद नहीं","pack":"पैक इस्तेमाल करना मुश्किल है","conflict":"मुझे दो अलग बातें बताई गईं","other":"कुछ और"},"verdict":{"supported":"प्रमाण इसका समर्थन करते हैं","not":"प्रमाण इसका समर्थन नहीं करते","unsure":"अभी साबित नहीं हुआ","nocard":"पहले त्वचा विशेषज्ञ से पूछें"},"limit":"क्या पता नहीं चलता","source":"स्रोत","asOf":"पृष्ठ की तारीख","noDate":"पृष्ठ पर तारीख नहीं है · पढ़ा गया","scope":"यह सामान्य जानकारी है, निजी सलाह नहीं। यह भारत के नियम नहीं बताती। यह कार्ड मसौदा है और विशेषज्ञ समीक्षा बाकी है।","draft":"यह जवाब मसौदा है। किसी विशेषज्ञ ने इसे नहीं जाँचा।","nocard":"हमारी सलाह है कि इसे आज़माने से पहले त्वचा विशेषज्ञ से सलाह लें।","eye":"आँख को अभी साफ़, गुनगुने नल के पानी से कम से कम 20 मिनट तक धोएँ। कॉन्टैक्ट लेंस निकाल दें। आँख को न रगड़ें। फिर तुरंत डॉक्टरी मदद लें, और प्रोडक्ट या उसका नाम साथ ले जाएँ।","eyeSource":"स्रोत: Mayo Clinic ↗ · ड्राफ़्ट, किसी विशेषज्ञ ने जाँच नहीं की है","find":{"open":"त्वचा विशेषज्ञ खोजें","govTitle":"सरकारी अस्पताल","gov":"त्वचा रोग (डर्मेटोलॉजी) विभाग के बारे में पूछें। यह आम तौर पर सबसे सस्ता विकल्प है।","govMap":"Google Maps पर सरकारी अस्पताल खोजें ↗","govBook":"सरकार की ऑनलाइन व्यवस्था से जुड़े अस्पतालों में समय लें ↗","teleTitle":"ऑनलाइन, eSanjeevani से","tele":"यह सरकार की ऑनलाइन डॉक्टर सेवा है। महाराष्ट्र के स्वास्थ्य विभाग की सूची में इस पर त्वचा रोग सेवा है। दूसरे राज्यों में देख लें कि त्वचा के डॉक्टर उपलब्ध हैं या नहीं।","teleLink":"eSanjeevani खोलें ↗","nearTitle":"आपके पास के त्वचा विशेषज्ञ","near":"देख लें कि डॉक्टर पंजीकृत हैं और उनके पास त्वचा रोग की योग्यता है, जैसे डर्मेटोलॉजी में MD, DNB या डिप्लोमा।","nearMap":"Google Maps पर त्वचा विशेषज्ञ खोजें ↗","nearCheck":"Indian Medical Register पर डॉक्टर की जाँच करें ↗","note":"ये लिंक दूसरी वेबसाइटें खोलते हैं। यह पेज आपकी जगह न पूछता है, न भेजता है, लेकिन Google Maps उसका इस्तेमाल कर सकता है। हम किसी खास डॉक्टर या अस्पताल की सिफ़ारिश नहीं करते।"}}},"groups":{"sun":["W1","C2","C3","C4","C5","C6","C7","C23","C25","C34","C37"],"acne":["C13","C14","C21","C22","C33","C35","C36","C47"],"tone":["C9","C17","C19","C24","C48"],"hair":["C15","C16","C38","C39","C40","C42"],"conditions":["C18","C20","C27","C28","C29","C30","C31","C32","C45"],"home":["C8","C10","C11","C12","C26","C41","C43","C44","C46"]},"buy":{"C8":"","C10":"","C11":"","C26":"moisturizer","C36":"moisturizer","W1":"sunscreen","C2":"sunscreen","C3":"sunscreen","C4":"sunscreen","C5":"sunscreen","C6":"sunscreen","C7":"sunscreen","C23":"sunscreen","C24":"sunscreen","C34":"sunscreen","C37":"sunscreen"}}
+{
+const $ = id => document.getElementById(id)
+const byId = Object.fromEntries(DATA.cards.map(c => [c.id.toLowerCase(),c])), search = searchIndex(DATA.cards)
+const esc = s => String(s).replace(/[&<>"']/g,c => '&#'+c.charCodeAt(0)+';')
+const day = d => [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+const expired = day(new Date()) >= DATA.until, KEY = 'claim-follow-up'
+const start = () => [{type:'cleanser',name:'',time:'both'},{type:'moisturizer',name:'',time:'evening'},{type:'sunscreen',name:'',time:'morning'}]
+const newTrip = () => ({card:null,type:'',buy:null,due:null,goal:''})
+let lang = 'en', timer, trip = newTrip(), steps = start(), step = null, still = null, picked = [], special = null, keep = [], answers = [], counted = [], carried = '', goal = '', used = '', unseen = false
+let live = null // Filled in only by the PC version, live.js.
+const store = {get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}}
+if (store.get('claim-lang') === 'hi') lang = 'hi'
+
+const T = () => DATA.words[lang]
+const reasonText = r => lang === 'hi' ? T().reasons[r] : REASONS[r]
+const fill = (s,p,d,w) => s.replace(/\{p\}/g,() => p).replace(/\{d\}/g,() => d).replace(/\{w\}/g,() => w)
+const typeName = type => lang === 'hi' ? T().types[type] : T().types[type].toLowerCase()
+const showDate = iso => {const [y,m,d] = iso.split('-').map(Number); return new Date(y,m-1,d).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN',{day:'numeric',month:'long',year:'numeric'})}
+const link = (url,text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`
+const node = (tag,text = '',cls = '') => {const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e}
+const button = (text,act,on) => {const e = node('button',text); e.type = 'button'; e.onclick = act; if (on !== undefined) e.setAttribute('aria-pressed',on); return e}
+async function copy(text,box,out) {
+  try {await navigator.clipboard.writeText(text); out.textContent = T().copied}
+  catch {getSelection().selectAllChildren(box); out.textContent = T().copyFail}
+}
+
+// 1. Check a claim
+const claimButton = id => `<li><button type="button" class="claim" data-go="${id.toLowerCase()}">${esc(byId[id.toLowerCase()].claim[lang])}</button></li>`
+const eyeHtml = text => productInEye(text) ? `<div class="card alarm"><p>${esc(T().eye)}</p>${link('https://www.mayoclinic.org/first-aid/first-aid-eye-emergency/basics/art-20056647',T().eyeSource)}</div>` : ''
+const callHtml = () => `<a class="call" href="tel:112">${esc(T().call)}</a>`
+function findHtml() {
+  const f = T().find
+  return `<div class="part find"><h2>${esc(f.open)}</h2>
+<div><b>${esc(f.govTitle)}</b><p>${esc(f.gov)}</p>${link('https://www.google.com/maps/search/?api=1&query=government+hospital+dermatology+department',f.govMap)}${link('https://ors.gov.in/orsportal/',f.govBook)}</div>
+<div><b>${esc(f.teleTitle)}</b><p>${esc(f.tele)}</p>${link('https://esanjeevani.mohfw.gov.in/',f.teleLink)}</div>
+<div><b>${esc(f.nearTitle)}</b><p>${esc(f.near)}</p>${link('https://www.google.com/maps/search/?api=1&query=dermatologist',f.nearMap)}${link('https://www.nmc.org.in/information-desk/indian-medical-register/',f.nearCheck)}</div>
+<p class="small soft">${esc(f.note)}</p></div>`
+}
+// When to expect a change. Every time shown comes from a named source, in timing.json.
+const goalsFor = type => DATA.time.allowed[type] || []
+const defaultGoal = (type,id) => DATA.time.defaults.cards[id] || DATA.time.defaults.types[type] || ''
+const timeOf = g => DATA.time.goals[expired ? 'none' : g] || DATA.time.goals.none
+function goalPicker(type,value,change) {
+  const w = T().time, s = node('select')
+  s.append(new Option(w.pickGoal,''),...goalsFor(type).map(g => new Option(w.goal[g],g)))
+  s.value = value; s.onchange = () => change(s.value); return s
+}
+function field(id,text,select) {const box = node('div'), label = node('label',text); label.htmlFor = select.id = id; box.append(label,select); return box}
+const sourceHtml = s => `<p lang="en" class="small">${esc(s.quote)}</p>`+link(s.url,s.title+' ↗')+`<span class="small soft">${esc(s.asOf ? T().asOf+' '+s.asOf : T().noDate+' '+s.readOn)}</span>`
+// When not to wait. It has its own source where the page about the time does not say it.
+function addSooner(box,g) {
+  const text = T().time.sooner[g], from = DATA.time.goals[g].soonerSource
+  if (text) box.append(node('b',text))
+  if (from) box.insertAdjacentHTML('beforeend',sourceHtml(from))
+}
+function timePart(id,type,value,change) {
+  const w = T().time, box = node('div','','part'), g = value && (expired ? 'none' : value), {source} = timeOf(g)
+  box.append(node('h3',w.title),field(id,w.goalLabel,goalPicker(type,value,change)))
+  if (!g) return box
+  box.append(node('p',w.about[g]))
+  addSooner(box,g)
+  box.append(node('p',w.stop))
+  if (source) {box.insertAdjacentHTML('beforeend',sourceHtml(source)); box.append(node('p',w.general,'small soft'))}
+  return box
+}
+// The emergency check comes before anything else, on this device.
+function drawFound() {
+  if (live) return live.found()
+  const t = T(), text = $('q').value.trim(), urgent = text && looksUrgent(text), personal = text && !urgent && looksPersonal(text)
+  $('browse').hidden = Boolean(urgent || personal || expired)
+  let html = ''
+  if (urgent) html = eyeHtml(text)+`<div class="card alarm"><p>${esc(t.urgentText)}</p>${callHtml()}</div>`
+  else if (personal) html = `<div class="card"><p>${esc(t.personal)}</p></div>${findHtml()}`
+  else if (expired) html = `<div class="card"><p>${esc(t.expired)}</p></div>`
+  else if (text.length > 1) {
+    const ids = search(text)
+    html = ids.length ? `<h2>${esc(t.pick)}</h2><ul>${ids.map(claimButton).join('')}</ul><div><button type="button" data-go="no-card">${esc(t.none)}</button></div>`
+      : `<p>${esc(t.nothing)}</p><div><button type="button" data-go="no-card">${esc(t.verdict.nocard)}</button></div>`
+  }
+  $('found').innerHTML = html
+}
+function answerHtml(card) {
+  const t = T(), back = `<div><button type="button" data-go="check">${esc(t.back)}</button></div>`
+  if (expired) return `<div class="card"><p>${esc(t.expired)}</p></div>${back}`
+  if (!card) return `<div class="card"><div class="word">${esc(t.verdict.nocard)}</div><p>${esc(t.nocard)}</p></div>${findHtml()}${back}`
+  const s = card.source
+  return `<div><p class="small soft">${esc(t.heard)}</p><h2>${esc(card.claim[lang])}</h2></div>
+<div class="card ${card.verdict}"><div class="word">${{supported:'✓',not:'✕',unsure:'?'}[card.verdict]} ${esc(t.verdict[card.verdict])}</div><p>${esc(card.answer[lang])}</p><b class="small">${esc(t.draft)}</b></div>
+<div class="part"><h3>${esc(t.limit)}</h3><p>${esc(card.limit[lang])}</p></div>
+<div class="part"><h3>${esc(t.source)}</h3><p lang="en">${esc(s.quote)}</p>${link(s.url,s.title+' · '+s.section+' ↗')}<span class="small soft">${esc(s.asOf ? t.asOf+' '+s.asOf : t.noDate+' '+s.readOn)}</span></div>
+${card.id in DATA.buy ? `<div id="when"></div><a class="btn go" href="#buy">${esc(t.buyGo)}</a><a class="btn" href="#later">${esc(t.buyLater)}</a>` : `<p class="card">${esc(t.notBuy)}</p>`}
+<details><summary>${esc(t.explain)}</summary><div class="stack" style="padding-bottom:14px"><p>${esc(t.explainHow)}</p><ul class="points">${card.points[lang].map(p => `<li>${esc(p)}</li>`).join('')}</ul></div></details>
+<p class="small soft">${esc(t.scope)}</p>${back}`
+}
+
+function drawWhen(focus) {
+  if (!$('when')) return
+  $('when').replaceChildren(timePart('whenGoal',trip.type || 'other',trip.goal,g => {trip.goal = g; drawWhen(true)}))
+  if (focus) $('whenGoal').focus()
+}
+
+// 2. One question before buying
+function drawBuy() {
+  const t = T(), card = trip.card && byId[trip.card]
+  $('buyClaim').textContent = card ? t.heard+': '+card.claim[lang] : ''
+  // A medicine is not something this page asks about buying.
+  $('buyType').replaceChildren(...Object.keys(t.types).filter(k => k !== 'medicine').map(k => new Option(t.types[k],k)))
+  $('buyType').value = trip.type || 'other'
+  $('buyOpts').setAttribute('aria-label',t.buyTitle)
+  $('buyOpts').replaceChildren(...['yes','near','place','unsure'].map(k => button(t['a_'+k],() => {trip.type = $('buyType').value; trip.buy = k; drawBuy(); $('buyOpts').querySelector('[aria-pressed=true]').focus()},trip.buy === k)))
+  $('buyOut').replaceChildren()
+  $('buyWhen').replaceChildren(timePart('buyGoal',$('buyType').value,trip.goal,g => {trip.goal = g; drawBuy(); $('buyGoal').focus()}))
+  if (!trip.buy) return
+  const [title,now] = t['r_'+trip.buy], box = node('div','','card'), next = node('div','','part')
+  box.append(node('h3',title),node('p',now))
+  const d = new Date(); const weeks = timeOf(trip.goal).checkIn, after = t.time.after[weeks]; d.setDate(d.getDate()+weeks*7)
+  const due = day(d), p = typeName(trip.type), rem = fill(t.remText,p,showDate(due)), remBox = node('p',rem,'message'), out = node('p','','small'), row = node('div','','row')
+  out.setAttribute('role','status'); remBox.style.background = 'var(--tint)'
+  row.append(button(t.save,() => {
+    trip.due = due
+    // Only the claim's number, the kind of product, the button tapped and the date are kept. Never typed words.
+    out.textContent = store.set(KEY,JSON.stringify(trip)) ? fill(t.saved,p,showDate(due)) : t.saveFail
+  }),button(t.copyRem,() => copy(rem,remBox,out)))
+  const skip = node('a',fill(t.skip,'','',after),'btn go'); skip.href = '#later'
+  next.append(node('h2',fill(t.laterTitle,'','',after)),node('p',t.laterText+' '+(timeOf(trip.goal).early ? t.time.timed : t.time.ours)),remBox,row,out)
+  $('buyOut').append(box,next,skip)
+}
+
+// 3. Weeks later
+const named = () => steps.map(s => ({...s,name:s.name.trim() || T().types[s.type]}))
+const goBack = () => still === 'some' || $('back').value === 'yes'
+const asksWhy = () => still === 'no' || still === 'some'
+const warning = () => steps.some(s => looksUrgent(s.name)) ? 'urgent' : safety(named(),$('said').value)
+// Puts the product from the claim or the buying question on the shelf, already picked.
+function carry() {
+  const now = [trip.card,trip.type,trip.buy].join()
+  if (!trip.type || now === carried) return
+  carried = now
+  if (step && steps[step-1]?.type === trip.type) {goal = trip.goal || goal; return}
+  let i = steps.findIndex(s => s.type === trip.type)
+  if (i < 0) i = steps.push({type:trip.type,name:'',time:'unsure'})-1
+  step = i+1; still = null; picked = []; special = null; resetTime(); goal = trip.goal || goal; hideResult()
+}
+// These answers belong to one product, so another product starts without them.
+function resetTime() {used = ''; unseen = false; goal = step ? defaultGoal(steps[step-1].type) : ''}
+function hideResult() {$('result').hidden = true; answers = []; counted = []; $('status').textContent = $('copied').textContent = ''}
+function changed() {hideResult(); early()}
+function early() {
+  const urgent = warning() === 'urgent'
+  $('early').innerHTML = urgent ? eyeHtml($('said').value) : ''
+  if (urgent) $('early').append(replyCard({route:'urgent'}))
+}
+function drawShelf() {
+  $('shelf').setAttribute('aria-label',T().fuText)
+  $('shelf').replaceChildren(...named().map((s,i) => {
+    const e = button('',() => {if (step !== i+1) {step = i+1; resetTime()} drawShelf(); drawChoices(); drawFit(); changed(); $('shelf').children[i].focus()},step === i+1)
+    e.innerHTML = '<svg viewBox="0 0 76 104" aria-hidden="true">'+ART[s.type]+'</svg>' // Fixed drawings only.
+    e.append(node('span',s.name)); return e
+  }))
+  $('whole').setAttribute('aria-pressed',step === 0)
+}
+function choose(options,value,label,change) {
+  const s = node('select'); s.append(...Object.entries(options).map(([k,v]) => new Option(v,k)))
+  s.value = value; s.setAttribute('aria-label',label); s.onchange = () => change(s.value); return s
+}
+function drawSteps() {
+  const t = T()
+  $('steps').replaceChildren(...steps.map((s,i) => {
+    const row = node('div','','step'), name = node('input'), label = t.product+' '+(i+1)
+    name.maxLength = 80; name.value = s.name; name.placeholder = t.pname; name.setAttribute('aria-label',label+' '+t.nameWord)
+    name.oninput = () => {s.name = name.value; live?.steps(); drawShelf(); drawFit(); drawTime(); changed()}
+    const gone = button(t.remove,() => {steps.splice(i,1); step = null; resetTime(); live?.steps(); drawLater(); changed(); $('add').focus()})
+    gone.setAttribute('aria-label',t.remove+': '+named()[i].name); gone.disabled = steps.length === 1
+    row.append(choose(t.types,s.type,label+' '+t.type,v => {s.type = v; if (step === i+1) resetTime(); live?.steps(); drawLater(); changed()}),choose(t.times,s.time,label+' '+t.time,v => {s.time = v; changed()}),name,gone)
+    return row
+  }))
+  $('add').hidden = steps.length >= 8
+}
+function drawChoices() {
+  const t = T(), set = (box,keys,text,on,act) => $(box).replaceChildren(...keys.map((k,i) => button(text(k),() => {if (act(k) === false) return; drawChoices(); drawFit(); changed(); $(box).children[i].focus()},on(k))))
+  set('still',['yes','some','no','never'],k => t['u_'+k],k => still === k,k => {still = k})
+  set('first',['reaction','sensitive'],k => t[k],k => special === k,k => {special = special === k ? null : k})
+  set('reasons',Object.keys(REASONS),reasonText,k => picked.includes(k),k => {
+    if (picked.includes(k)) picked = picked.filter(r => r !== k)
+    else if (picked.length === 3) {$('status').textContent = t.three; return false}
+    else picked.push(k)
+  })
+  $('whyBox').hidden = !asksWhy(); $('backBox').hidden = still !== 'no'
+  drawTime()
+}
+// Asked only when no change is the problem. Not asked for a medicine, or for the whole routine.
+const asksTime = () => Boolean(step) && !isMedicine(named()[step-1]) && (still === 'yes' ? unseen : asksWhy() && picked.includes('noresult'))
+function drawTime() {
+  const w = T().time, options = {'':w.pickGoal,...w.used}
+  $('timeAsk').hidden = still !== 'yes'
+  $('timeAsk').replaceChildren(button(w.noChange,() => {unseen = !unseen; drawTime(); changed(); $('timeAsk').firstChild.focus()},unseen))
+  $('timeBox').hidden = !asksTime()
+  if ($('timeBox').hidden) return
+  const again = id => {drawTime(); changed(); $(id).focus()}
+  $('timeBox').replaceChildren(node('h3',w.askTitle),field('goalFor',w.goalLabel,goalPicker(steps[step-1].type,goal,g => {goal = g; again('goalFor')})),
+    ...(goal === 'sun' ? [] : [field('usedFor',w.usedLabel,choose(options,used,w.usedLabel,v => {used = v; again('usedFor')}))]))
+}
+// Where the person is in the time that the source gives. '' means there is no time to compare with.
+function stage() {
+  const g = timeOf(goal), weeks = DATA.time.used[used]
+  if (!asksTime() || expired) return ''
+  if (goal === 'sun') return 'sun'
+  if (!g.early || !weeks) return ''
+  return weeks[1] <= g.early ? 'early' : weeks[0] >= g.late ? 'late' : 'between'
+}
+const timing = () => ({stage:stage(),goal,used,still})
+function timeCard(a) {
+  const w = T().time, box = node('div','','card'), [title,now] = w['r_'+a.stage], product = '“'+named()[step-1].name+'”'
+  box.append(node('h3',title),node('p',now),node('p',w.about[a.goal]))
+  addSooner(box,a.goal)
+  if (a.still === 'some' && a.stage !== 'sun') box.append(node('p',w.some))
+  if (a.still === 'no') box.append(node('p',w.stopped))
+  box.append(node('p',w.stop)); box.insertAdjacentHTML('beforeend',sourceHtml(timeOf(a.goal).source))
+  const words = (a.stage === 'sun' ? w.messageSun : w.message).replace('{u}',() => w.used[a.used]).replace('{g}',() => w.goal[a.goal]).replace('{p}',() => product), text = node('p',words,'message')
+  box.append(node('b',T().msg),text,button(T().copyMsg,() => copy(words,text,$('copied')))); return box
+}
+function drawFit() {
+  const list = named()
+  keep = list.map((_,i) => i+1).filter(n => n !== step || isMedicine(list[n-1]))
+  $('fit').hidden = !(asksWhy() && step !== null && goBack() && picked.some(r => FITS.includes(r)))
+  $('fitSteps').replaceChildren(...list.map((s,i) => {
+    const label = node('label'), box = node('input'), locked = isMedicine(s)
+    box.type = 'checkbox'; box.checked = keep.includes(i+1); box.disabled = locked
+    box.onchange = () => {keep = keep.filter(n => n !== i+1); if (box.checked) keep.push(i+1); changed()}
+    label.append(box,node('span',s.name+(locked ? ' ('+T().locked+')' : ''))); return label
+  }))
+}
+function drawLater() {
+  const t = T(), card = trip.card && byId[trip.card], b = $('back').value || 'yes'
+  $('fuFrom').textContent = [card && t.fuFrom+' '+card.claim[lang],trip.buy && t.fuPlan+' '+t['a_'+trip.buy]+'.'].filter(Boolean).join(' ')
+  $('fuFrom').hidden = !$('fuFrom').textContent
+  $('back').options[0].text = t.backYes; $('back').options[1].text = t.backNo; $('back').value = b
+  $('said').placeholder = t.saidHint
+  drawShelf(); drawSteps(); drawChoices()
+  const k = keep; drawFit()
+  live?.later()
+  if (answers.length) {keep = k; [...$('fitSteps').querySelectorAll('input')].forEach((x,i) => {x.checked = keep.includes(i+1)})}
+}
+function replyCard(a) {
+  if (a.stage) return timeCard(a)
+  const t = T(), stop = a.route === 'urgent' || a.route === 'reaction', box = node('div','','card'+(stop ? ' alarm' : ''))
+  const words = a.route === 'yes' ? {title:t.yesT,now:t.yesN} : a.route === 'never' ? {title:t.neverT,now:t.neverN} : wording(named(),a,lang)
+  box.append(node('h3',words.title),node('p',words.now))
+  if (stop) box.insertAdjacentHTML('beforeend',callHtml())
+  if (words.message) {
+    const text = node('p',words.message,'message')
+    box.append(node('b',t.msg),text,button(t.copyMsg,() => copy(words.message,text,$('copied'))))
+  }
+  return box
+}
+function drawAnswers() {
+  $('answers').innerHTML = answers[0]?.route === 'urgent' ? eyeHtml($('said').value) : ''
+  $('answers').append(...answers.map(replyCard))
+}
+$('show').onclick = () => {
+  const t = T(), own = warning(), list = named(), need = (text,at) => {$('status').textContent = text; at.focus()}
+  hideResult()
+  // Emergencies, then reactions, then medicines and special cases. Only then a tip.
+  const flags = [own,live?.stop(),special], stop = ['urgent','reaction'].find(f => flags.includes(f)) || flags.find(Boolean)
+  if (stop) answers = [{route:stop}]
+  else if (step === null) return need(t.needStep,$('shelf').firstChild)
+  else if (!still) return need(t.needStill,$('still').firstChild)
+  else if (!asksWhy()) {
+    const medicine = step ? isMedicine(list[step-1]) : list.some(isMedicine)
+    answers = [still !== 'yes' || !unseen ? {route:still} : medicine ? {route:'medicine'} : stage() ? {route:'yes',...timing()} : reply(list,{step,reason:'noresult'})]
+  }
+  else if (!picked.length) return need(t.needWhy,$('reasons').firstChild)
+  else {
+    answers = picked.map(reason => {
+      const a = reply(list,{step,reason},goBack())
+      return a.route === 'reply' && reason === 'noresult' && stage() ? {...a,...timing()} : a
+    })
+    if (step) counted = answers.filter(a => a.route === 'reply').map(a => a.reason)
+    const smaller = !$('fit').hidden && plan(list,keep)
+    if (smaller) answers.push(smaller)
+    answers = answers.filter((a,i) => a.route === 'reply' || answers.findIndex(b => b.route === a.route) === i)
+  }
+  if (step && counts[steps[step-1].type]) $('type').dataset.v = steps[step-1].type
+  drawAnswers(); $('result').hidden = false; $('resTitle').focus()
+}
+$('whole').onclick = () => {step = 0; resetTime(); if (!still) still = 'no'; drawShelf(); drawChoices(); drawFit(); changed()}
+$('said').oninput = () => {live?.forget(); changed()}
+$('back').onchange = () => {drawFit(); changed()}
+$('add').onclick = () => {steps.push({type:'other',name:'',time:'unsure'}); drawLater(); changed(); $('steps').lastChild.querySelector('select').focus()}
+$('again').onclick = () => {live?.reset(); carried = ''; trip = newTrip(); steps = start(); step = still = special = null; picked = []; resetTime(); $('said').value = $('q').value = ''; $('back').value = 'yes'; hideResult(); early(); location.hash = 'start'}
+
+// What a brand would learn. Made-up numbers, group totals only.
+function drawBrand() {
+  const t = T(), type = $('type').dataset.v || 'moisturizer'
+  $('type').replaceChildren(...Object.keys(counts).map(k => new Option(t.types[k],k))); $('type').value = type
+  const view = brandView(counts,type), most = view.rows[0][1], mine = step && steps[step-1]?.type === type ? counted : []
+  $('chart').replaceChildren(...view.rows.map(([r,n]) => {
+    const own = mine.includes(r), row = node('div','','bar'+(own ? ' mine' : '')), track = node('div','','track'), bar = node('div')
+    bar.style.width = `calc((100% - 44px) * ${n/most})`; track.append(bar,node('span',n))
+    row.append(node('span',reasonText(r)+(own ? ' ('+t.mine+')' : '')),track); return row
+  }))
+  $('chartNote').textContent = [view.rows.some(([r]) => mine.includes(r)) && t.counted,view.hidden && t.hidden].filter(Boolean).join(' ')
+}
+$('type').onchange = () => {$('type').dataset.v = $('type').value; drawBrand()}
+$('buyType').onchange = () => {trip.type = $('buyType').value; trip.goal = goalsFor(trip.type).includes(trip.goal) ? trip.goal : defaultGoal(trip.type); drawBuy()}
+
+// A saved check-in from an earlier visit.
+function readSaved() {
+  try {
+    const s = JSON.parse(store.get(KEY))
+    return s && Object.hasOwn(T().types,s.type) && /^\d{4}-\d\d-\d\d$/.test(s.due) && (s.card === null || Object.hasOwn(byId,s.card)) && ['yes','near','place','unsure'].includes(s.buy) ? {...s,goal:goalsFor(s.type).includes(s.goal) ? s.goal : ''} : null
+  } catch {return null}
+}
+function drawWelcome() {
+  const s = readSaved(), t = T(), box = node('div','','card'), row = node('div','','row')
+  $('welcome').hidden = !s; $('welcome').replaceChildren()
+  if (!s) return
+  row.append(button(t.savedOpen,() => {trip = s; location.hash = 'later'}),button(t.forget,() => {store.del(KEY); drawWelcome(); $('v-start').focus()}))
+  box.append(node('h2',t.savedTitle),node('p',fill(t.savedLine,typeName(s.type),showDate(s.due))),row); $('welcome').append(box)
+}
+
+const VIEWS = ['start','check','buy','later','brand']
+let shownCard = null
+function render(moved) {
+  const t = T(), at = location.hash.slice(1), card = Object.hasOwn(byId,at) ? byId[at] : null, onAnswer = Boolean(card || at === 'no-card')
+  const view = onAnswer ? 'check' : VIEWS.includes(at) ? at : 'start'
+  document.documentElement.lang = lang
+  document.querySelectorAll('[data-t]').forEach(e => {e.textContent = t[e.dataset.t]})
+  for (const l of ['en','hi']) $(l).setAttribute('aria-pressed',l === lang)
+  $('nav').setAttribute('aria-label',t.steps)
+  VIEWS.forEach(v => {$('v-'+v).hidden = v !== view})
+  ;[...$('nav').children].forEach(a => a.hash === '#'+view ? a.setAttribute('aria-current','step') : a.removeAttribute('aria-current'))
+  // A newly opened claim starts a new trip, so an old answer is never shown beside it.
+  if (onAnswer && at !== shownCard) {shownCard = at; trip = {...newTrip(),card:card && card.id in DATA.buy ? at : null,type:card ? DATA.buy[card.id] || '' : ''}; trip.goal = trip.card ? defaultGoal(trip.type,card.id) : ''}
+  if (view === 'start') drawWelcome()
+  if (view === 'check') {
+    $('q').placeholder = t.example
+    const open = new Set([...document.querySelectorAll('#groups details[open]')].map(d => d.dataset.key))
+    $('groups').innerHTML = Object.entries(DATA.groups).map(([k,ids]) => `<details data-key="${k}"${open.has(k) ? ' open' : ''}><summary>${esc(t.groups[k])}<span>${ids.length}</span></summary><ul>${ids.map(claimButton).join('')}</ul></details>`).join('')
+    drawFound(); $('ask').hidden = $('found').hidden = onAnswer
+    if (onAnswer) $('browse').hidden = true
+    $('answer').innerHTML = onAnswer ? answerHtml(card) : ''
+    drawWhen()
+    if (onAnswer) live?.answer(card)
+  }
+  if (view === 'buy') drawBuy()
+  if (view === 'later') {if (moved) carry(); drawLater(); early(); if (answers.length) drawAnswers()}
+  if (view === 'brand') drawBrand()
+  if (moved) {scrollTo(0,0); $('v-'+view).focus({preventScroll:true})}
+}
+$('q').oninput = () => {clearTimeout(timer); timer = setTimeout(drawFound,250)}
+$('q').onkeydown = e => {if (e.key === 'Enter') {clearTimeout(timer); drawFound(); $('q').blur(); $('found').scrollIntoView({block:'start'})}}
+for (const l of ['en','hi']) $(l).onclick = () => {lang = l; store.set('claim-lang',l); render(false)}
+document.addEventListener('click',e => {
+  const go = e.target.closest('[data-go]')?.dataset.go
+  if (go) {if (go === 'check') {$('q').value = ''; live?.clearPost()} location.hash = go}
+})
+addEventListener('hashchange',() => render(true))
+render(false)
+}
+</script>
+</body>
+</html>
