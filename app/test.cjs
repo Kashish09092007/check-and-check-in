@@ -29,13 +29,13 @@ async function start(using, read, find) {
   await new Promise(done => server.listen(0,'127.0.0.1',done))
   const {port} = server.address(), origin = 'http://127.0.0.1:'+port
   const send = (path,body,headers = {},method = 'POST') => new Promise((resolve,reject) => {
-    const req = http.request({host:'127.0.0.1',port,path,method,headers:{origin,'content-type':'application/json',...headers}},res => {
+    const req = http.request({host:'127.0.0.1',port,path,method,agent:false,headers:{origin,'content-type':'application/json',...headers}},res => {
       let text = ''
       res.on('data',chunk => {text += chunk})
       res.on('end',() => resolve({status:res.statusCode,headers:res.headers,text}))
     })
     req.on('error',reject)
-    req.end(JSON.stringify(body))
+    req.end(method === 'POST' ? JSON.stringify(body) : undefined)
   })
   return {server,send,post:async (path,body) => JSON.parse((await send(path,body)).text)}
 }
