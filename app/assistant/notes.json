@@ -1,0 +1,392 @@
+{
+ "note": "Short facts for the assistant that the claim cards do not have. Own words, one exact quote and a link each. Unreviewed. IADVL, WHO and ICMR pages are never read automatically: these were read by hand.",
+ "readOn": "25 December 2026",
+ "notes": [
+  {
+   "id": "N1",
+   "about": "shade clothes clothing cover hat umbrella sun dhoop protect protection chhata kapde छाया छाता कपड़े धूप टोपी",
+   "en": "Shade and clothes that cover you protect better than sunscreen alone. Use sunscreen as well, not instead.",
+   "hi": "छाया और शरीर ढकने वाले कपड़े, सिर्फ सनस्क्रीन से बेहतर बचाव करते हैं। सनस्क्रीन इनके साथ लगाएँ, इनकी जगह नहीं।",
+   "source": {
+    "title": "WHO · Ultraviolet radiation",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation",
+    "quote": "Sun protection is best achieved by seeking shade and wearing clothes rather than applying sunscreens.",
+    "asOf": "21 June 2022"
+   }
+  },
+  {
+   "id": "N2",
+   "about": "uv index uvi weather app mausam यूवी इंडेक्स मौसम",
+   "en": "Check the UV index in a weather app. WHO advises protecting yourself from the sun when it is 3 or more.",
+   "hi": "मौसम वाले ऐप में UV इंडेक्स देखें। WHO की सलाह है कि यह 3 या उससे ज़्यादा हो, तो धूप से बचाव करें।",
+   "source": {
+    "title": "WHO · Ultraviolet radiation",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation",
+    "quote": "Sun protection measures should be used when the UVI reaches 3 or above.",
+    "asOf": "21 June 2022"
+   }
+  },
+  {
+   "id": "N3",
+   "about": "sunscreen reapply again how often kitni baar dobara which spf number choose best sunblock सनस्क्रीन दोबारा कितनी बार कौन एसपीएफ",
+   "en": "Choose a sunscreen that covers both UVA and UVB, with SPF 30 or more. Put it on again every two hours, and after sweating or swimming.",
+   "hi": "ऐसी सनस्क्रीन चुनें जो UVA और UVB दोनों से बचाए और जिसका SPF 30 या ज़्यादा हो। हर दो घंटे में, और पसीना आने या तैरने के बाद, दोबारा लगाएँ।",
+   "source": {
+    "title": "WHO · Protecting against skin cancer",
+    "url": "https://www.who.int/news-room/questions-and-answers/item/radiation-protecting-against-skin-cancer",
+    "quote": "Always use a sunscreen that filters out both UVA and UVB and has an SPF of 30 or higher. … Re-apply every two hours, in particular after sweating, swimming, playing, or exercising outdoors.",
+    "asOf": "16 July 2024"
+   },
+   "by": "skin",
+   "types": {
+    "oily": {
+     "en": "Look for a gel or a light lotion.",
+     "hi": "जेल या हल्का लोशन चुनें।",
+     "source": {
+      "title": "American Academy of Dermatology · Sunscreen FAQs",
+      "url": "https://www.aad.org/media/stats-sunscreen",
+      "quote": "Gels are good for oily or acne-prone skin and hairy areas, such as the scalp or the chest.",
+      "asOf": ""
+     }
+    },
+    "dry": {
+     "en": "Look for a cream.",
+     "hi": "क्रीम चुनें।",
+     "source": {
+      "title": "American Academy of Dermatology · Sunscreen FAQs",
+      "url": "https://www.aad.org/media/stats-sunscreen",
+      "quote": "Creams are rich and best for dry skin and applying on the face.",
+      "asOf": ""
+     }
+    },
+    "sensitive": {
+     "en": "Look for a physical sunscreen, also called mineral. It has zinc oxide or titanium dioxide.",
+     "hi": "फ़िज़िकल सनस्क्रीन चुनें, जिसे मिनरल भी कहते हैं। इसमें ज़िंक ऑक्साइड या टाइटेनियम डाइऑक्साइड होता है।",
+     "source": {
+      "title": "American Academy of Dermatology · Sunscreen FAQs",
+      "url": "https://www.aad.org/media/stats-sunscreen",
+      "quote": "Dermatologists recommend physical sunscreen for people with sensitive skin.",
+      "asOf": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "N4",
+   "about": "mercury para skin lightening whitening bleaching fairness cream gora पारा फेयरनेस गोरा ब्लीच",
+   "en": "Some skin-lightening products contain mercury, which is harmful. Many countries have banned them, but they are still sold, also online.",
+   "hi": "त्वचा गोरी करने वाले कुछ प्रोडक्ट में पारा होता है, जो नुकसान करता है। कई देशों में इन पर रोक है, फिर भी ये बिकते हैं, ऑनलाइन भी।",
+   "source": {
+    "title": "WHO · Mercury",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/mercury-and-health",
+    "quote": "Mercury-containing skin lightening products are hazardous to health and have been banned in many countries.",
+    "asOf": "24 October 2024"
+   }
+  },
+  {
+   "id": "N5",
+   "about": "ringworm fungal fungus tinea daad prevent spread towel share दाद फंगल फैलता तौलिया",
+   "en": "Ringworm can spread. Keep the skin clean and dry, above all where you sweat, and do not share clothes or towels.",
+   "hi": "दाद फैल सकता है। त्वचा को साफ़ और सूखा रखें, खासकर जहाँ पसीना आता है। कपड़े और तौलिए साझा न करें।",
+   "source": {
+    "title": "WHO · Ringworm (tinea)",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/ringworm-(tinea)",
+    "quote": "keep skin clean and dry, especially in areas prone to sweating … do not share clothing, towels, hairbrushes or other personal items",
+    "asOf": "19 June 2025"
+   }
+  },
+  {
+   "id": "N6",
+   "about": "ringworm fungal fungus daad cream medical shop steroid दाद फंगल क्रीम स्टेरॉयड",
+   "en": "For ringworm, Indian dermatologists advise against buying a cream without a prescription. Creams that contain a steroid can thin the skin.",
+   "hi": "दाद के लिए भारतीय त्वचा विशेषज्ञ बिना पर्ची के क्रीम न खरीदने की सलाह देते हैं। स्टेरॉयड वाली क्रीम से त्वचा पतली हो सकती है।",
+   "source": {
+    "title": "IADVL · Fungal skin infection",
+    "url": "https://public.iadvl.org/fungal-skin-infection",
+    "quote": "creams for ringworm should not be purchased over the counter without a valid prescription … steroid related side effects on the skin like thinning, stretch marks and light coloured patches",
+    "asOf": ""
+   }
+  },
+  {
+   "id": "N7",
+   "about": "scabies spread family household mites khujli स्केबीज़ फैलता परिवार",
+   "en": "When one person has scabies, everyone at home and in close contact is treated at the same time. See a doctor.",
+   "hi": "एक व्यक्ति को स्केबीज़ हो, तो घर के सभी लोगों और करीबी संपर्क वालों का इलाज एक साथ होता है। डॉक्टर को दिखाएँ।",
+   "source": {
+    "title": "ICMR, Government of India · Scabies treatment workflow",
+    "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725967365_scabies.pdf",
+    "quote": "All family members and close contacts must be simultaneously treated to prevent re-infestation",
+    "asOf": "July 2022"
+   }
+  },
+  {
+   "id": "N8",
+   "about": "skincare routine basic steps order beginner simple start daily roz शुरुआत रूटीन आसान रोज़ क्रम",
+   "en": "A basic routine has three steps: cleanse, moisturize and protect from the sun. Sunscreen goes on top of moisturizer.",
+   "hi": "बुनियादी रूटीन में तीन काम हैं: चेहरा साफ़ करना, मॉइस्चराइज़र लगाना और धूप से बचाव। सनस्क्रीन, मॉइस्चराइज़र के ऊपर लगाएँ।",
+   "source": {
+    "title": "IADVL · Skin care basics",
+    "url": "https://public.iadvl.org/skin-care-basics",
+    "quote": "Three basic and necessary steps for a skincare routine are - cleansing, moisturizing, and protecting. … Sunscreen should be applied on top of moisturizer",
+    "asOf": ""
+   }
+  },
+  {
+   "id": "N9",
+   "about": "wash face washing cleanser facewash how often times many kitni baar चेहरा धोना फेसवॉश कितनी बार",
+   "en": "Washing your face twice a day is enough to keep it clean.",
+   "hi": "चेहरे को साफ़ रखने के लिए दिन में दो बार धोना काफ़ी है।",
+   "source": {
+    "title": "IADVL · Skin care basics",
+    "url": "https://public.iadvl.org/skin-care-basics",
+    "quote": "washing your face twice a day does the job of keeping it clean.",
+    "asOf": ""
+   }
+  },
+  {
+   "id": "N10",
+   "about": "pimple pimples acne scar scars squeeze pick marks muhase dane मुंहासे पिंपल निशान दबाना",
+   "en": "Do not squeeze or pick pimples. It can leave scars.",
+   "hi": "मुंहासों को न दबाएँ और न नोचें। इससे निशान रह सकते हैं।",
+   "source": {
+    "title": "IADVL · Acne",
+    "url": "https://public.iadvl.org/acne",
+    "quote": "Do not squeeze or pick the pimples. It can cause scarring.",
+    "asOf": ""
+   }
+  },
+  {
+   "id": "N11",
+   "about": "eczema bath bathing shower hot water trigger soap fabric एक्ज़िमा नहाना गरम पानी साबुन",
+   "en": "With eczema, bathe in warm water, not hot. Notice which soaps or fabrics make it worse, and avoid them.",
+   "hi": "एक्ज़िमा हो तो गरम नहीं, गुनगुने पानी से नहाएँ। देखें कि कौन से साबुन या कपड़े इसे बढ़ाते हैं, और उनसे बचें।",
+   "source": {
+    "title": "IADVL · Eczema",
+    "url": "https://public.iadvl.org/eczema",
+    "quote": "Take baths or showers with warm, not hot, water. … Figure out what makes your eczema worse (like certain soaps or fabrics) and try to avoid them.",
+    "asOf": ""
+   }
+  },
+  {
+   "id": "N12",
+   "about": "hair fall falling hairfall loss losing balding bald baal jhadna girna treatment बाल झड़ना झड़ गिरना गंजापन",
+   "en": "Hair loss has many causes. Treatment starts with finding yours, so see a dermatologist first.",
+   "hi": "बाल झड़ने के कई कारण होते हैं। इलाज की शुरुआत कारण पता करने से होती है, इसलिए पहले त्वचा विशेषज्ञ को दिखाएँ।",
+   "source": {
+    "title": "IADVL · Hair loss",
+    "url": "https://public.iadvl.org/hair-loss",
+    "quote": "Effective treatment for hair loss begins with finding the cause.",
+    "asOf": ""
+   }
+  },
+  {
+   "id": "N13",
+   "about": "hair fall falling hairfall shedding shed losing loss normal many strands daily baal girna jhadna jhad tootna kitne बाल झड़ना झड़ झड़ते गिरना गिरते टूटना कितने",
+   "en": "Losing 50 to 100 hairs a day is normal. More can fall after a high fever, childbirth, an operation or fast weight loss, and often grows back in 6 to 9 months.",
+   "hi": "रोज़ 50 से 100 बाल गिरना सामान्य है। तेज़ बुखार, बच्चे के जन्म, ऑपरेशन या तेज़ी से वज़न घटने के बाद ज़्यादा बाल गिर सकते हैं, और अक्सर 6 से 9 महीने में लौट आते हैं।",
+   "source": {
+    "title": "American Academy of Dermatology · Hair loss or hair shedding?",
+    "url": "https://www.aad.org/public/diseases/hair-loss/insider/shedding",
+    "quote": "It's normal to shed between 50 and 100 hairs a day. … Within six to nine months, the hair tends to regains its normal fullness.",
+    "asOf": ""
+   }
+  },
+  {
+   "id": "N14",
+   "about": "dry damaged damage rough frizzy frizz split ends breakage hair heat straightener dryer towel brush baal rookhe rukhe tootna sookhe do muhe बाल रूखे रूखा खराब दोमुंहे टूटना हेयर ड्रायर स्ट्रेटनर",
+   "en": "To protect dry or damaged hair, do not rub it with a towel or brush it while wet. Use the lowest heat setting, and avoid tight hairstyles.",
+   "hi": "रूखे या खराब बालों को बचाने के लिए उन्हें तौलिए से न रगड़ें और गीले बालों में ब्रश न करें। हेयर ड्रायर सबसे कम गर्मी पर चलाएँ, और बाल कसकर न बाँधें।",
+   "source": {
+    "title": "American Academy of Dermatology · Hair care habits that can damage your hair",
+    "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/habits-that-damage-hair",
+    "quote": "Wrap your hair in a towel to absorb the water. … Use the lowest heat setting. … Wear hair loosely pulled back.",
+    "asOf": ""
+   }
+  },
+  {
+   "id": "N15",
+   "about": "shampoo wash washing hair how often oily scalp times baal dhona kitni baar शैंपू बाल धोना कितनी बार तैलीय",
+   "en": "Put shampoo on your scalp, not along all your hair. How often depends on your hair.",
+   "hi": "शैंपू सिर की त्वचा पर लगाएँ, पूरे बालों की लंबाई पर नहीं। कितनी बार, यह आपके बालों पर निर्भर है।",
+   "source": {
+    "title": "American Academy of Dermatology · Tips for healthy hair",
+    "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/healthy-hair-tips",
+    "quote": "Apply shampoo to your scalp, instead of the entire length of your hair.",
+    "asOf": "12 August 2024"
+   },
+   "by": "hair",
+   "types": {
+    "oilyStraight": {
+     "en": "You may want to shampoo every day.",
+     "hi": "आप रोज़ शैंपू करना चाह सकते हैं।",
+     "source": {
+      "title": "American Academy of Dermatology · Tips for healthy hair",
+      "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/healthy-hair-tips",
+      "quote": "If you have straight hair and an oily scalp, you may want to shampoo every day.",
+      "asOf": "12 August 2024"
+     }
+    },
+    "dryCurly": {
+     "en": "Shampoo when your hair needs it, at least once every 2 to 3 weeks.",
+     "hi": "जब बालों को ज़रूरत हो तब शैंपू करें, कम से कम 2 से 3 हफ़्ते में एक बार।",
+     "source": {
+      "title": "American Academy of Dermatology · Tips for healthy hair",
+      "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/healthy-hair-tips",
+      "quote": "If your hair is dry, textured, curly, or thick, shampoo when needed — at least once every 2 to 3 weeks as needed.",
+      "asOf": "12 August 2024"
+     }
+    }
+   }
+  },
+  {
+   "id": "N16",
+   "about": "itchy itch itching scalp head sir khujli flakes सिर खुजली खुजलाहट पपड़ी",
+   "en": "An itchy scalp has many causes, such as dandruff, head lice, psoriasis or ringworm. If you cannot tell which it is, see a dermatologist.",
+   "hi": "सिर में खुजली के कई कारण हो सकते हैं, जैसे डैंड्रफ, जूँ, सोरायसिस या दाद। कारण समझ न आए, तो त्वचा विशेषज्ञ को दिखाएँ।",
+   "source": {
+    "title": "American Academy of Dermatology · Reasons your scalp itches",
+    "url": "https://www.aad.org/public/everyday-care/itchy-skin/itch-relief/relieve-scalp-itch",
+    "quote": "If you're having trouble figuring out what's causing the itch, be sure to see a board-certified dermatologist.",
+    "asOf": ""
+   }
+  },
+  {
+   "id": "N17",
+   "about": "lice louse nits remove comb combing treatment joon joo ju hair जूं जुएं लीख कंघी निकाल",
+   "en": "Lice and nits can be combed out of wet hair with conditioner, using a fine-toothed comb. Do it on days 1, 5, 9 and 13, and check again on day 17.",
+   "hi": "गीले बालों में कंडीशनर लगाकर बारीक कंघी से जूँ और लीख निकाली जा सकती हैं। इसे दिन 1, 5, 9 और 13 को करें, और दिन 17 को फिर देखें।",
+   "source": {
+    "title": "NHS, UK · Head lice and nits",
+    "url": "https://www.nhs.uk/conditions/head-lice-and-nits/",
+    "quote": "Lice and nits can be removed by wet combing.",
+    "asOf": "22 April 2024"
+   }
+  },
+  {
+   "id": "N18",
+   "about": "dandruff shampoo treat treatment remove flakes rusi roosi scalp डैंड्रफ रूसी शैंपू हटा इलाज",
+   "en": "Use an anti-dandruff shampoo. If it is no better after 4 weeks, see a doctor. Dandruff does not come from poor hygiene.",
+   "hi": "एंटी-डैंड्रफ शैंपू इस्तेमाल करें। 4 हफ़्ते बाद भी फ़ायदा न हो, तो डॉक्टर को दिखाएँ। डैंड्रफ गंदगी से नहीं होता।",
+   "source": {
+    "title": "NHS, UK · Dandruff",
+    "url": "https://www.nhs.uk/conditions/dandruff/",
+    "quote": "Use an anti-dandruff shampoo to treat dandruff.",
+    "asOf": "27 July 2026"
+   }
+  },
+  {
+   "id": "N19",
+   "about": "grey gray greying graying white hair early premature young safed baal jaldi pakna सफेद बाल जल्दी पकना कम उम्र",
+   "en": "Early greying mostly runs in families. Low vitamin B12, thyroid problems or smoking can also play a part. No proven treatment brings the colour back, but a doctor can check for a cause.",
+   "hi": "कम उम्र में बाल सफेद होना ज़्यादातर परिवार से आता है। विटामिन B12 की कमी, थायरॉइड की समस्या या धूम्रपान भी वजह हो सकते हैं। रंग वापस लाने का कोई प्रमाणित इलाज नहीं है, पर डॉक्टर कारण जाँच सकते हैं।",
+   "source": {
+    "title": "IADVL · Premature greying of hair",
+    "url": "https://public.iadvl.org/premature-greying-of-hair",
+    "quote": "Asian individuals: Graying before age 25 … there are no proven medical treatments that can restore natural pigment",
+    "asOf": ""
+   }
+  },
+  {
+   "id": "N20",
+   "about": "moisturizer moisturiser which choose cream lotion gel skin type oily dry combination sensitive konsa kaunsa मॉइस्चराइज़र कौन सा चुनें त्वचा तैलीय रूखी",
+   "en": "Put moisturizer on after washing, while your skin is still slightly damp. Which kind to choose depends on your skin.",
+   "hi": "मॉइस्चराइज़र चेहरा धोने के बाद लगाएँ, जब त्वचा हल्की गीली हो। कौन सा चुनें, यह आपकी त्वचा पर निर्भर है।",
+   "source": {
+    "title": "IADVL · Skin care basics",
+    "url": "https://public.iadvl.org/skin-care-basics",
+    "quote": "Applying a moisturizer quickly after patting dry the face, when the skin is slightly moist, helps in locking the hydration",
+    "asOf": ""
+   },
+   "by": "skin",
+   "types": {
+    "oily": {
+     "en": "Look for a gel. It is lighter than other kinds of moisturizer.",
+     "hi": "जेल चुनें। यह दूसरे मॉइस्चराइज़र से हल्का होता है।",
+     "source": {
+      "title": "American Academy of Dermatology · How to pick the right moisturizer",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/dry/pick-moisturizer",
+      "quote": "lighter than other types of moisturizer",
+      "asOf": "25 January 2022"
+     }
+    },
+    "dry": {
+     "en": "Look for a cream. It adds more moisture and keeps more water in.",
+     "hi": "क्रीम चुनें। यह ज़्यादा नमी देती है और पानी को रोकती है।",
+     "source": {
+      "title": "IADVL · Everyday skin care",
+      "url": "https://public.iadvl.org/everyday-skin-care",
+      "quote": "creams are going to add more moisture to the skin and preserve more water",
+      "asOf": ""
+     }
+    },
+    "combination": {
+     "en": "Moisturize the dry spots and skip the oily areas.",
+     "hi": "रूखी जगहों पर लगाएँ और तैलीय हिस्सों को छोड़ दें।",
+     "source": {
+      "title": "IADVL · Everyday skin care",
+      "url": "https://public.iadvl.org/everyday-skin-care",
+      "quote": "moisturize the dry spots and skip the oily areas.",
+      "asOf": ""
+     }
+    },
+    "sensitive": {
+     "en": "Look for one without fragrance.",
+     "hi": "बिना खुशबू वाला चुनें।",
+     "source": {
+      "title": "IADVL · Everyday skin care",
+      "url": "https://public.iadvl.org/everyday-skin-care",
+      "quote": "An ideal moisturizer should have some attributes such as being hypoallergenic, non-sensitizing, fragrance-free",
+      "asOf": ""
+     }
+    }
+   }
+  },
+  {
+   "id": "N21",
+   "about": "conditioner condition hair ends length baal कंडीशनर बाल",
+   "en": "Conditioner moisturizes hair and helps it detangle. Where to put it depends on your hair.",
+   "hi": "कंडीशनर बालों को नमी देता है और उलझन सुलझाने में मदद करता है। इसे कहाँ लगाएँ, यह आपके बालों पर निर्भर है।",
+   "source": {
+    "title": "American Academy of Dermatology · Tips for healthy hair",
+    "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/healthy-hair-tips",
+    "quote": "Conditioner moisturizes and detangles your hair, and makes it easier to manage.",
+    "asOf": "12 August 2024"
+   },
+   "by": "hair",
+   "types": {
+    "fine": {
+     "en": "Put it on the ends of your hair.",
+     "hi": "इसे बालों के सिरों पर लगाएँ।",
+     "source": {
+      "title": "American Academy of Dermatology · Tips for healthy hair",
+      "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/healthy-hair-tips",
+      "quote": "apply conditioner to the ends of your hair.",
+      "asOf": "12 August 2024"
+     }
+    },
+    "dryCurly": {
+     "en": "Put it along the whole length of your hair.",
+     "hi": "इसे बालों की पूरी लंबाई पर लगाएँ।",
+     "source": {
+      "title": "American Academy of Dermatology · Tips for healthy hair",
+      "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/healthy-hair-tips",
+      "quote": "apply conditioner to the entire length of your hair.",
+      "asOf": "12 August 2024"
+     }
+    }
+   }
+  },
+  {
+   "id": "N22",
+   "about": "sunscreen yearround season seasons summer winter garmi garmiyon sardi sardiyon thand सनस्क्रीन गर्मी गर्मियों सर्दी सर्दियों ठंड",
+   "en": "Yes. Put sunscreen on every day you go outside, in all seasons, on the skin your clothes don’t cover. The sun’s UV rays are there all year.",
+   "hi": "हाँ। जिस दिन भी बाहर जाएँ, सनस्क्रीन लगाएँ, हर मौसम में। इसे उस त्वचा पर लगाएँ जो कपड़ों से ढकी न हो। सूरज की UV किरणें पूरे साल रहती हैं।",
+   "source": {
+    "title": "American Academy of Dermatology · Sunscreen FAQs",
+    "url": "https://www.aad.org/media/stats-sunscreen",
+    "quote": "The sun emits harmful UV rays year-round.",
+    "asOf": "14 December 2026"
+   }
+  }
+ ]
+}

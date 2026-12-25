@@ -1,0 +1,1958 @@
+{
+  "previewUntil": "2027-06-01",
+  "jurisdiction": "US and India sources",
+  "audience": "adults",
+  "w1": {
+    "covers": "Water resistant sunscreen is waterproof, or never washes off in water or sweat.",
+    "excludes": "General reapplication through the day, which is card C4; waterproof makeup.",
+    "points": {
+      "en": [
+        "Water resistance is temporary. Sunscreen can wash off.",
+        "The words alone do not give the tested time. The label does."
+      ],
+      "hi": [
+        "पानी में असर सीमित समय तक रहता है। सनस्क्रीन धुल सकता है।",
+        "सिर्फ इन शब्दों से अवधि पता नहीं चलती। वह लेबल पर लिखी होती है।"
+      ]
+    }
+  },
+  "cards": [
+    {
+      "id": "C2",
+      "version": "0.1",
+      "topic": "spf-time",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "SPF tells you how many times longer, or how many hours, you can stay in the sun.",
+        "excludes": "Whether a higher SPF is better in general; which SPF to buy."
+      },
+      "source": {
+        "title": "US FDA · Sun Protection Factor (SPF)",
+        "section": "SPF and time in the sun",
+        "url": "https://www.fda.gov/about-fda/center-drug-evaluation-and-research-cder/sun-protection-factor-spf",
+        "quote": "“SPF is not directly related to time of solar exposure”",
+        "asOf": "2017-07-14"
+      },
+      "variants": {
+        "en": {
+          "claim": "“SPF 30 means I can stay in the sun 30 times longer.”",
+          "question": "Does the SPF number tell you how long you can stay out?",
+          "answer": "No. SPF relates to the amount of sun exposure, not to time.",
+          "limit": "The number alone does not give you a safe number of minutes. The same energy that takes an hour in the early morning can arrive in about 15 minutes at midday.",
+          "points": [
+            "SPF is about the amount of sun exposure, not time.",
+            "The number gives no safe number of minutes, because sun strength changes, for example with the time of day."
+          ]
+        },
+        "hi": {
+          "claim": "“SPF 30 यानी मैं धूप में 30 गुना ज़्यादा देर रह सकता हूँ।”",
+          "question": "क्या SPF से पता चलता है कि धूप में कितनी देर रह सकते हैं?",
+          "answer": "नहीं। SPF का संबंध धूप की मात्रा से है, समय से नहीं।",
+          "limit": "सिर्फ इस नंबर से सुरक्षित मिनट पता नहीं चलते। सुबह एक घंटे में जितनी धूप मिलती है, दोपहर में उतनी लगभग 15 मिनट में मिल सकती है।",
+          "points": [
+            "SPF धूप की मात्रा के बारे में है, समय के बारे में नहीं।",
+            "इस नंबर से सुरक्षित मिनट पता नहीं चलते, क्योंकि धूप की तेज़ी बदलती रहती है, जैसे दिन के समय के साथ।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C3",
+      "version": "0.1",
+      "topic": "broad-spectrum",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Every sunscreen, or any sunscreen with a high SPF, protects against both UVA and UVB.",
+        "excludes": "Comparing named brands; mineral versus chemical filters, which are card C34."
+      },
+      "source": {
+        "title": "US FDA · Sunscreen: How to Help Protect Your Skin from the Sun",
+        "section": "What do SPF and Broad Spectrum mean?",
+        "url": "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/sunscreen-how-help-protect-your-skin-sun",
+        "quote": "“not all sunscreens are broad spectrum”",
+        "asOf": "2026-10-16"
+      },
+      "variants": {
+        "en": {
+          "claim": "“High SPF means it blocks every kind of UV.”",
+          "question": "Does a high SPF show protection against both UVA and UVB?",
+          "answer": "No. SPF mainly measures protection from UVB. “Broad spectrum” on a US label refers to both UVA and UVB.",
+          "limit": "The SPF number alone does not tell you about UVA. You would need to look for “broad spectrum” on the label.",
+          "points": [
+            "SPF is mainly about UVB, not every kind of UV.",
+            "You need to check the label for “broad spectrum” to know about UVA."
+          ]
+        },
+        "hi": {
+          "claim": "“SPF ज़्यादा है, यानी यह हर तरह की UV किरणों को रोकता है।”",
+          "question": "क्या ज़्यादा SPF का मतलब UVA और UVB दोनों से सुरक्षा है?",
+          "answer": "नहीं। SPF मुख्य रूप से UVB से सुरक्षा बताता है। अमेरिकी लेबल पर “ब्रॉड स्पेक्ट्रम” का मतलब UVA और UVB दोनों से है।",
+          "limit": "सिर्फ SPF से UVA के बारे में पता नहीं चलता। इसके लिए लेबल पर “ब्रॉड स्पेक्ट्रम” देखना होगा।",
+          "points": [
+            "SPF मुख्य रूप से UVB के बारे में है, हर तरह की UV के बारे में नहीं।",
+            "UVA के बारे में जानने के लिए लेबल पर “ब्रॉड स्पेक्ट्रम” देखना होगा।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C4",
+      "version": "0.1",
+      "topic": "reapply",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "One application of sunscreen lasts all day or does not need repeating.",
+        "excludes": "How sunscreen behaves in water specifically, which is card W1; applying over makeup."
+      },
+      "source": {
+        "title": "US FDA · Sunscreen: How to Help Protect Your Skin from the Sun",
+        "section": "How do I apply sunscreen?",
+        "url": "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/sunscreen-how-help-protect-your-skin-sun",
+        "quote": "“Reapply at least every two hours”",
+        "asOf": "2026-10-16"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Apply sunscreen once in the morning and you are covered all day.”",
+          "question": "Is one application enough for the whole day?",
+          "answer": "No. The FDA says to reapply at least every two hours.",
+          "limit": "Two hours is not a guarantee. Swimming or sweating means reapplying more often.",
+          "points": [
+            "Sunscreen needs reapplying at least every two hours.",
+            "Swimming or sweating means reapplying more often than that."
+          ]
+        },
+        "hi": {
+          "claim": "“सुबह एक बार सनस्क्रीन लगाओ, पूरे दिन की छुट्टी।”",
+          "question": "क्या एक बार लगाना पूरे दिन के लिए काफ़ी है?",
+          "answer": "नहीं। FDA के अनुसार कम से कम हर दो घंटे में दोबारा लगाना चाहिए।",
+          "limit": "दो घंटे कोई गारंटी नहीं है। तैरने या पसीना आने पर और जल्दी लगाना होता है।",
+          "points": [
+            "कम से कम हर दो घंटे में दोबारा लगाना होता है।",
+            "तैरने या पसीना आने पर इससे भी जल्दी लगाना होता है।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C5",
+      "version": "0.1",
+      "topic": "expiry",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Old sunscreen is still fine, never expires, or can be used after its date.",
+        "excludes": "Expiry of other cosmetics or medicines."
+      },
+      "source": {
+        "title": "US FDA · Sunscreen: How to Help Protect Your Skin from the Sun",
+        "section": "Does sunscreen expire?",
+        "url": "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/sunscreen-how-help-protect-your-skin-sun",
+        "quote": "“should be considered expired three years after purchase”",
+        "asOf": "2026-10-16"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Sunscreen never really expires, so last year’s bottle is always fine.”",
+          "question": "Can sunscreen be used however old it is?",
+          "answer": "No. The FDA says not to use sunscreen after its expiration date.",
+          "limit": "A bottle may have no date. The FDA says to treat it as expired three years after purchase, so you need to know when it was bought.",
+          "points": [
+            "Do not use sunscreen past its expiration date.",
+            "With no date on the bottle, treat it as expired three years after purchase."
+          ]
+        },
+        "hi": {
+          "claim": "“सनस्क्रीन कभी एक्सपायर नहीं होता, पुरानी बोतल भी ठीक है।”",
+          "question": "क्या सनस्क्रीन कितना भी पुराना हो, लगा सकते हैं?",
+          "answer": "नहीं। FDA के अनुसार एक्सपायरी तारीख के बाद सनस्क्रीन इस्तेमाल न करें।",
+          "limit": "हो सकता है बोतल पर तारीख न हो। तब FDA के अनुसार खरीदने के तीन साल बाद उसे एक्सपायर मानें। इसलिए खरीदने का समय पता होना चाहिए।",
+          "points": [
+            "एक्सपायरी तारीख के बाद सनस्क्रीन इस्तेमाल न करें।",
+            "तारीख न हो तो खरीदने के तीन साल बाद उसे एक्सपायर मानें।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C6",
+      "version": "0.1",
+      "topic": "clouds",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "You do not need sun protection when it is cloudy, overcast or raining.",
+        "excludes": "Sun protection indoors, through windows or from screens."
+      },
+      "source": {
+        "title": "US FDA · Tips to Stay Safe in the Sun",
+        "section": "UV and clouds",
+        "url": "https://www.fda.gov/consumers/consumer-updates/tips-stay-safe-sun-sunscreen-sunglasses",
+        "quote": "“up to 80% of the sun’s UV rays can get through the clouds”",
+        "asOf": "2026-09-10"
+      },
+      "variants": {
+        "en": {
+          "claim": "“It is cloudy, so I can skip sunscreen.”",
+          "question": "Do clouds stop the sun’s UV rays?",
+          "answer": "No. The FDA says up to 80% of UV rays can get through clouds.",
+          "limit": "“Up to 80%” is a maximum. It does not tell you how strong the UV is on a particular day.",
+          "points": [
+            "UV rays can still get through clouds.",
+            "“Up to 80%” is a maximum, so it does not tell you the UV on a given day."
+          ]
+        },
+        "hi": {
+          "claim": "“बादल हैं, आज सनस्क्रीन की ज़रूरत नहीं।”",
+          "question": "क्या बादल UV किरणों को रोक देते हैं?",
+          "answer": "नहीं। FDA के अनुसार 80% तक UV किरणें बादलों से निकल सकती हैं।",
+          "limit": "“80% तक” ज़्यादा से ज़्यादा सीमा है। इससे किसी एक दिन की UV का पता नहीं चलता।",
+          "points": [
+            "UV किरणें बादलों से भी निकल सकती हैं।",
+            "“80% तक” अधिकतम सीमा है, इससे किसी एक दिन की UV पता नहीं चलती।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C7",
+      "version": "0.1",
+      "topic": "skin-tone",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "People with dark, brown or dusky skin do not need sun protection, or cannot be harmed by the sun.",
+        "excludes": "Which product suits a skin tone; white cast; making skin lighter."
+      },
+      "source": {
+        "title": "US FDA · Tips to Stay Safe in the Sun",
+        "section": "Who is at risk",
+        "url": "https://www.fda.gov/consumers/consumer-updates/tips-stay-safe-sun-sunscreen-sunglasses",
+        "quote": "“People of all skin colors are at risk for this damage.”",
+        "asOf": "2026-09-10"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Dark skin does not need sunscreen.”",
+          "question": "Is sun damage only a risk for lighter skin?",
+          "answer": "No. The FDA says people of all skin colours are at risk of sun damage.",
+          "limit": "Risk is not identical. The FDA also says fair skin is more likely to burn under the same conditions. This card cannot tell you your own risk.",
+          "points": [
+            "People of all skin colours can be harmed by the sun.",
+            "The risk is not the same for everyone. Fair skin is more likely to burn."
+          ]
+        },
+        "hi": {
+          "claim": "“सांवली त्वचा को सनस्क्रीन की ज़रूरत नहीं होती।”",
+          "question": "क्या धूप से नुकसान का खतरा सिर्फ गोरी त्वचा को है?",
+          "answer": "नहीं। FDA के अनुसार हर रंग की त्वचा को धूप से नुकसान का खतरा है।",
+          "limit": "खतरा सबके लिए बराबर नहीं है। FDA यह भी कहता है कि एक जैसी धूप में गोरी त्वचा के जलने की संभावना ज़्यादा है। यह कार्ड आपका अपना खतरा नहीं बता सकता।",
+          "points": [
+            "हर रंग की त्वचा को धूप से नुकसान हो सकता है।",
+            "खतरा सबके लिए बराबर नहीं है। गोरी त्वचा के जलने की संभावना ज़्यादा है।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C8",
+      "version": "0.1",
+      "topic": "hypoallergenic",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "A product labelled hypoallergenic cannot cause an allergic reaction or is proven safe for sensitive skin.",
+        "excludes": "Whether a named product suits someone; fragrance-free claims; natural or organic claims, which are card C10."
+      },
+      "source": {
+        "title": "US FDA · “Hypoallergenic” Cosmetics",
+        "section": "Meaning of the term",
+        "url": "https://www.fda.gov/cosmetics/cosmetics-labeling-claims/hypoallergenic-cosmetics",
+        "quote": "“The term means whatever a particular company wants it to mean.”",
+        "asOf": "2022-02-25"
+      },
+      "variants": {
+        "en": {
+          "claim": "“It says hypoallergenic, so it cannot cause a reaction.”",
+          "question": "Does “hypoallergenic” promise no allergic reaction?",
+          "answer": "No. The FDA says the term means whatever a particular company wants it to mean.",
+          "limit": "The word does not tell you what is inside. Someone who knows what they react to can check the ingredient list.",
+          "points": [
+            "“Hypoallergenic” does not promise there will be no reaction.",
+            "You need the ingredient list to know what is in the product."
+          ]
+        },
+        "hi": {
+          "claim": "“इस पर हाइपोएलर्जेनिक लिखा है, तो एलर्जी हो ही नहीं सकती।”",
+          "question": "क्या “हाइपोएलर्जेनिक” का मतलब है कि एलर्जी नहीं होगी?",
+          "answer": "नहीं। FDA के अनुसार हर कंपनी इस शब्द का अपना मतलब तय कर सकती है।",
+          "limit": "इस शब्द से पता नहीं चलता कि उत्पाद में क्या है। जिन्हें पता है कि उन्हें किससे एलर्जी है, वे सामग्री की सूची देख सकते हैं।",
+          "points": [
+            "“हाइपोएलर्जेनिक” एलर्जी न होने का वादा नहीं है।",
+            "उत्पाद में क्या है, यह जानने के लिए सामग्री की सूची देखनी होगी।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C9",
+      "version": "0.1",
+      "topic": "lightening",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "A skin lightening, whitening or fairness cream is safe because it can be bought without a prescription.",
+        "excludes": "Glow, brightening or vitamin C claims that do not mention lightening skin; injections, which are card C48; tablets; a person already having a reaction. Steroid creams, which are card C19."
+      },
+      "source": {
+        "title": "US FDA · Skin products containing mercury and/or hydroquinone",
+        "section": "OTC skin lightening products",
+        "url": "https://www.fda.gov/consumers/health-fraud-scams/fda-warns-consumers-skin-products-containing-mercury-andor-hydroquinone",
+        "quote": "“There are no FDA-approved or legally marketed OTC skin lightening products.”",
+        "asOf": "2026-08-24"
+      },
+      "variants": {
+        "en": {
+          "claim": "“This fairness cream is sold without a prescription, so it must be safe.”",
+          "question": "Does being on sale show that a skin lightening cream is safe?",
+          "answer": "No. The FDA says no skin lightening product is approved or legally sold over the counter in the US, and warns that some contain mercury or hydroquinone.",
+          "limit": "This does not show what is in one particular cream, and it does not describe Indian rules. A doctor can advise on dark spots.",
+          "points": [
+            "Being on sale does not make it safe. Some of these products contain mercury or hydroquinone.",
+            "This does not tell you what is in one particular cream."
+          ]
+        },
+        "hi": {
+          "claim": "“यह फेयरनेस क्रीम बिना पर्ची के मिलती है, यानी सुरक्षित है।”",
+          "question": "क्या दुकान पर मिलने से फेयरनेस क्रीम सुरक्षित साबित होती है?",
+          "answer": "नहीं। FDA के अनुसार अमेरिका में बिना पर्ची वाली कोई भी त्वचा गोरी करने की क्रीम स्वीकृत या कानूनी नहीं है। कुछ में पारा या हाइड्रोक्विनोन होने की चेतावनी भी है।",
+          "limit": "इससे किसी एक क्रीम की सामग्री पता नहीं चलती और यह भारत के नियम नहीं बताता। दाग-धब्बों के लिए डॉक्टर से सलाह लें।",
+          "points": [
+            "दुकान पर मिलना सुरक्षित होने का सबूत नहीं है। ऐसी कुछ क्रीमों में पारा या हाइड्रोक्विनोन होता है।",
+            "इससे किसी एक क्रीम की सामग्री पता नहीं चलती।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C10",
+      "version": "0.1",
+      "topic": "natural-safe",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "A natural, organic, herbal, plant-based or kitchen ingredient is safe, harmless or free of side effects because it is natural.",
+        "excludes": "Aloe vera, which is card C12 or C13; whether a natural remedy works, or works better than a product; scrubbing, which is card C14; kajal or surma, which is card C43."
+      },
+      "source": {
+        "title": "US FDA · “Organic” Cosmetics",
+        "section": "Safety of organic ingredients",
+        "url": "https://www.fda.gov/cosmetics/cosmetics-labeling-claims/organic-cosmetics",
+        "quote": "“An ingredient’s source does not determine its safety.”",
+        "asOf": "2022-02-25"
+      },
+      "variants": {
+        "en": {
+          "claim": "“It is natural, so it cannot harm your skin.”",
+          "question": "Does coming from nature make an ingredient safe?",
+          "answer": "No. The FDA says an ingredient’s source does not determine its safety. Many plants contain substances that may be toxic or cause allergies.",
+          "limit": "This does not mean natural ingredients are harmful. The FDA page is about “organic” cosmetics and does not assess any particular home remedy.",
+          "points": [
+            "Being natural does not show that something is safe. Plants can contain toxic or allergy-causing substances.",
+            "This does not show that a particular natural ingredient is harmful either."
+          ]
+        },
+        "hi": {
+          "claim": "“यह प्राकृतिक है, इसलिए त्वचा को नुकसान नहीं हो सकता।”",
+          "question": "क्या प्राकृतिक होने से कोई सामग्री सुरक्षित हो जाती है?",
+          "answer": "नहीं। FDA के अनुसार सामग्री के स्रोत से उसकी सुरक्षा तय नहीं होती। कई पौधों में ऐसे पदार्थ होते हैं जो ज़हरीले हो सकते हैं या एलर्जी कर सकते हैं।",
+          "limit": "इसका मतलब यह नहीं कि प्राकृतिक सामग्री नुकसान करती है। FDA का यह पृष्ठ “ऑर्गेनिक” कॉस्मेटिक्स के बारे में है और किसी एक घरेलू नुस्खे की जाँच नहीं करता।",
+          "points": [
+            "प्राकृतिक होना सुरक्षित होने का सबूत नहीं है। पौधों में ज़हरीले या एलर्जी करने वाले पदार्थ हो सकते हैं।",
+            "इससे यह भी साबित नहीं होता कि कोई एक प्राकृतिक सामग्री नुकसान करती है।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C11",
+      "version": "0.1",
+      "topic": "reviews",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Good reviews, high ratings or many positive comments prove that a skincare product or remedy works or is safe.",
+        "excludes": "“Everyone uses it” with no mention of reviews or ratings; one person describing their own result; asking for reviews or recommendations."
+      },
+      "source": {
+        "title": "US FTC · How To Evaluate Online Reviews",
+        "section": "Real and fake reviews",
+        "url": "https://consumer.ftc.gov/articles/how-evaluate-online-reviews",
+        "quote": "“Don’t assume that, just by looking, you can spot the difference between a real review and a fake one.”",
+        "asOf": "2024-02-28"
+      },
+      "variants": {
+        "en": {
+          "claim": "“It has great reviews, so it must work.”",
+          "question": "Do good reviews prove that a product works?",
+          "answer": "No. The US Federal Trade Commission (FTC) says not to assume you can tell a real review from a fake one just by looking.",
+          "limit": "This does not mean the reviews are fake. The FTC page is about online reviews in general, not skincare. It suggests comparing several sources, including impartial expert reviews.",
+          "points": [
+            "You cannot be sure a review is real just by looking at it.",
+            "Compare several sources, including impartial experts, before relying on reviews."
+          ]
+        },
+        "hi": {
+          "claim": "“इसके रिव्यू बहुत अच्छे हैं, तो यह ज़रूर असर करता है।”",
+          "question": "क्या अच्छे रिव्यू से साबित होता है कि उत्पाद असर करता है?",
+          "answer": "नहीं। अमेरिकी संस्था FTC के अनुसार यह न मानें कि आप सिर्फ देखकर असली और नकली रिव्यू में फर्क कर लेंगे।",
+          "limit": "इसका मतलब यह नहीं कि रिव्यू नकली हैं। FTC का यह पृष्ठ सभी ऑनलाइन रिव्यू के बारे में है, सिर्फ स्किनकेयर के बारे में नहीं। वह कई स्रोतों की तुलना करने की सलाह देता है, जिनमें निष्पक्ष विशेषज्ञों के रिव्यू भी हों।",
+          "points": [
+            "सिर्फ देखकर पक्का नहीं कह सकते कि रिव्यू असली है।",
+            "रिव्यू पर भरोसा करने से पहले कई स्रोतों की तुलना करें, जिनमें निष्पक्ष विशेषज्ञ भी हों।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C12",
+      "version": "0.1",
+      "topic": "aloe-harmless",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Aloe vera gel on the skin is harmless, safe for everyone or cannot cause a reaction, for example because everyone uses it.",
+        "excludes": "Whether aloe vera clears acne, which is card C13; aloe for burns, dark spots or hair; drinking or eating aloe; a person already having a reaction."
+      },
+      "source": {
+        "title": "US NIH · NCCIH · Aloe Vera",
+        "section": "What Do We Know About Safety?",
+        "url": "https://www.nccih.nih.gov/health/aloe-vera",
+        "quote": "“there have been occasional reports of burning, itching, rash, and eczema”",
+        "asOf": "2025-02"
+      },
+      "variants": {
+        "en": {
+          "claim": "“It is just aloe vera gel. What harm could it do?”",
+          "question": "Is aloe vera gel harmless for everyone?",
+          "answer": "No. NCCIH, a US health agency, says aloe gel on the skin is generally well tolerated, but there are occasional reports of burning, itching, rash and eczema.",
+          "limit": "This does not tell you how your skin will react, or what else is in a particular gel.",
+          "points": [
+            "Aloe gel is generally well tolerated on the skin.",
+            "Some people have still had burning, itching, a rash or eczema."
+          ]
+        },
+        "hi": {
+          "claim": "“एलोवेरा जेल ही तो है, इससे क्या नुकसान होगा?”",
+          "question": "क्या एलोवेरा जेल से किसी को नुकसान नहीं हो सकता?",
+          "answer": "हो सकता है। अमेरिकी स्वास्थ्य संस्था NCCIH के अनुसार त्वचा पर एलो जेल आम तौर पर ठीक रहता है, पर कभी-कभी जलन, खुजली, दाने और एक्ज़िमा की खबरें आई हैं।",
+          "limit": "इससे यह पता नहीं चलता कि आपकी त्वचा पर क्या असर होगा या किसी एक जेल में और क्या मिला है।",
+          "points": [
+            "त्वचा पर एलो जेल आम तौर पर ठीक रहता है।",
+            "फिर भी कुछ लोगों को जलन, खुजली, दाने या एक्ज़िमा हुआ है।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C13",
+      "version": "0.1",
+      "topic": "aloe-acne",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "unsure",
+      "matcher": {
+        "covers": "Aloe vera gel on the skin clears, cures or treats pimples or acne.",
+        "excludes": "Whether aloe vera is safe or harmless, which is card C12; aloe for burns, dark spots, scars or glow; drinking or eating aloe; other home remedies for acne, such as toothpaste (card C33) or tea tree oil (card C47)."
+      },
+      "source": {
+        "title": "US NIH · NCCIH · Aloe Vera",
+        "section": "What Have We Learned?",
+        "url": "https://www.nccih.nih.gov/health/aloe-vera",
+        "quote": "“Two small studies suggest that topical application of aloe gel…”",
+        "asOf": "2025-02"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Aloe vera gel clears pimples.”",
+          "question": "Is aloe vera gel proven to clear pimples?",
+          "answer": "Two small studies suggest aloe gel may improve acne when used along with other treatments, says NCCIH, a US health agency. They do not show that it clears pimples by itself.",
+          "limit": "Two small studies cannot settle it, and this does not show that aloe gel does nothing. A doctor can advise on acne that does not clear.",
+          "points": [
+            "The evidence is limited to two small studies, which suggest it may help.",
+            "In those studies aloe gel was used along with other treatments, not alone."
+          ]
+        },
+        "hi": {
+          "claim": "“एलोवेरा जेल से पिंपल ठीक हो जाते हैं।”",
+          "question": "क्या यह साबित है कि एलोवेरा जेल से पिंपल ठीक होते हैं?",
+          "answer": "अमेरिकी स्वास्थ्य संस्था NCCIH के अनुसार दो छोटे अध्ययन बताते हैं कि दूसरे इलाज के साथ एलो जेल लगाने से मुँहासे कम हो सकते हैं। इनसे यह साबित नहीं होता कि अकेले एलो जेल से पिंपल ठीक हो जाते हैं।",
+          "limit": "दो छोटे अध्ययनों से पक्का नहीं कहा जा सकता। इससे यह भी साबित नहीं होता कि एलो जेल बेकार है। मुँहासे ठीक न हों तो डॉक्टर से सलाह लें।",
+          "points": [
+            "प्रमाण सिर्फ दो छोटे अध्ययनों से है, जिनके अनुसार इससे मदद मिल सकती है।",
+            "उन अध्ययनों में एलो जेल अकेले नहीं, दूसरे इलाज के साथ लगाया गया था।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C14",
+      "version": "0.1",
+      "topic": "scrubbing",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Scrubbing or rubbing the face, including with coffee, sugar, gram flour (besan) or a scrub, cleans out pimples or gives better skin.",
+        "excludes": "A pack or mask left on without scrubbing; whether an ingredient hydrates or removes tan; acids and other leave-on exfoliants; scrubbing the body or feet."
+      },
+      "source": {
+        "title": "American Academy of Dermatology · Skin care tips dermatologists use",
+        "section": "Do not scrub your skin",
+        "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-tips-dermatologists-use",
+        "quote": "“Scrubbing irritates your skin, which can worsen any skin condition, including acne.”",
+        "asOf": "2024-10-29"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Scrub your face well and the pimples will go.”",
+          "question": "Does scrubbing your face help clear pimples?",
+          "answer": "No. The American Academy of Dermatology says scrubbing irritates the skin and can worsen any skin condition, including acne.",
+          "limit": "The page is about scrubbing in general. It does not mention coffee or gram flour, or what a pack does when it is left on without rubbing.",
+          "points": [
+            "Scrubbing irritates the skin and can make acne worse.",
+            "This is about scrubbing. It does not tell you what a coffee or gram flour pack does without rubbing."
+          ]
+        },
+        "hi": {
+          "claim": "“चेहरा अच्छे से रगड़ो, पिंपल चले जाएँगे।”",
+          "question": "क्या चेहरा रगड़ने से पिंपल कम होते हैं?",
+          "answer": "नहीं। अमेरिकन एकेडमी ऑफ डर्मेटोलॉजी के अनुसार रगड़ने से त्वचा में जलन होती है और मुँहासे समेत त्वचा की कोई भी समस्या बढ़ सकती है।",
+          "limit": "यह पृष्ठ रगड़ने के बारे में है। इसमें कॉफी या बेसन का ज़िक्र नहीं है और यह नहीं बताता कि बिना रगड़े लगाए गए पैक का क्या असर होता है।",
+          "points": [
+            "रगड़ने से त्वचा में जलन होती है और मुँहासे बढ़ सकते हैं।",
+            "यह जानकारी रगड़ने के बारे में है। बिना रगड़े लगाए गए कॉफी या बेसन के पैक का असर इससे पता नहीं चलता।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C15",
+      "version": "0.1",
+      "topic": "dandruff-oil",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Oiling the scalp or hair cures, removes or treats dandruff.",
+        "excludes": "Oil for hair growth, shine or strength; tea tree oil; lemon, curd or other remedies for dandruff; medicated shampoos."
+      },
+      "source": {
+        "title": "IADVL · Dandruff",
+        "section": "Common triggers",
+        "url": "https://public.iadvl.org/dandruff",
+        "quote": "“Common triggers (factors that may worsen) include oily skin or scalp”",
+        "asOf": null,
+        "readOn": "2026-12-24"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Oil your scalp and the dandruff will go.”",
+          "question": "Does oiling the scalp cure dandruff?",
+          "answer": "This source does not support it. IADVL, the Indian dermatologists’ association, lists an oily scalp among the things that may make dandruff worse. It says treatment helps but there is no permanent cure.",
+          "limit": "The page does not test hair oils, so it does not show that every oil makes dandruff worse. A dermatologist can advise if it does not clear.",
+          "points": [
+            "An oily scalp is listed as something that may make dandruff worse, not as a cure.",
+            "The page does not test hair oils, so it cannot say what one oil will do."
+          ]
+        },
+        "hi": {
+          "claim": "“सिर में तेल लगाओ, रूसी चली जाएगी।”",
+          "question": "क्या तेल लगाने से रूसी ठीक हो जाती है?",
+          "answer": "यह स्रोत इसका समर्थन नहीं करता। भारतीय त्वचा विशेषज्ञों की संस्था IADVL के अनुसार तैलीय सिर से रूसी बढ़ सकती है। इलाज से आराम मिलता है, पर यह हमेशा के लिए ठीक नहीं होती।",
+          "limit": "इस पृष्ठ में बालों के तेल की जाँच नहीं है। इसलिए यह साबित नहीं होता कि हर तेल से रूसी बढ़ती है। आराम न मिले तो त्वचा विशेषज्ञ से सलाह लें।",
+          "points": [
+            "तैलीय सिर को रूसी बढ़ाने वाला कारण बताया गया है, इलाज नहीं।",
+            "इस पृष्ठ में तेल की जाँच नहीं है, इसलिए किसी एक तेल का असर पता नहीं चलता।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C16",
+      "version": "0.1",
+      "topic": "onion-hair",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "unsure",
+      "matcher": {
+        "covers": "Onion juice regrows hair, stops hair fall or cures baldness.",
+        "excludes": "Eating onions; onion for skin or dandruff; rice water, which is card C38; other oils or remedies for hair; onion shampoos of a named brand."
+      },
+      "source": {
+        "title": "International Journal of Trichology · Topical Alternatives for Hair Loss",
+        "section": "Onion juice",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12251978",
+        "quote": "“most of the studies have limited sample size, lack of comparison with standard therapies”",
+        "asOf": "2025-06-23"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Onion juice grows your hair back.”",
+          "question": "Is onion juice proven to regrow hair?",
+          "answer": "Not for hair loss in general. One small 2002 study found more regrowth with onion juice than with water, but only in people with patchy hair loss (alopecia areata).",
+          "limit": "The onion group had 23 people, and many had mild redness. The study does not cover common hair thinning. A dermatologist can find the cause of hair loss.",
+          "points": [
+            "The evidence is one small study of a particular condition, patchy hair loss.",
+            "It does not show that onion juice works for common hair fall or thinning."
+          ]
+        },
+        "hi": {
+          "claim": "“प्याज़ के रस से बाल वापस उग आते हैं।”",
+          "question": "क्या यह साबित है कि प्याज़ के रस से बाल उगते हैं?",
+          "answer": "हर तरह के बाल झड़ने के लिए नहीं। 2002 के एक छोटे अध्ययन में पानी के मुकाबले प्याज़ के रस से ज़्यादा बाल उगे, पर सिर्फ उन लोगों में जिनके बाल गोल चकत्तों में झड़े थे (एलोपेसिया एरीटा)।",
+          "limit": "प्याज़ वाले समूह में सिर्फ 23 लोग थे और कई को हल्की लाली हुई। इस अध्ययन में आम तौर पर बाल पतले होने की जाँच नहीं हुई। बाल झड़ने का कारण त्वचा विशेषज्ञ बता सकते हैं।",
+          "points": [
+            "प्रमाण एक खास समस्या, यानी चकत्तों में बाल झड़ने, पर हुए एक छोटे अध्ययन से है।",
+            "इससे साबित नहीं होता कि आम तौर पर बाल झड़ने या पतले होने में प्याज़ का रस काम करता है।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C17",
+      "version": "0.1",
+      "topic": "lemon-spots",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Lemon juice, turmeric or toothpaste on the skin lightens dark spots, removes tan or brightens the face.",
+        "excludes": "Toothpaste for pimples, which is card C33; lemon for pimples; lemon on the scalp or for dandruff; eating or drinking them; vitamin C serums."
+      },
+      "source": {
+        "title": "IADVL · Facial Pigmentation",
+        "section": "Quick tips, and myths and facts",
+        "url": "https://public.iadvl.org/facial-pigmentation",
+        "quote": "“Avoid DIYs like lemon juice or turmeric — they can irritate or burn”",
+        "asOf": null,
+        "readOn": "2026-12-24"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Rub lemon on dark spots to lighten them.”",
+          "question": "Is lemon juice a good way to lighten dark spots?",
+          "answer": "No. IADVL, the Indian dermatologists’ association, calls this a myth and says lemon juice or turmeric can irritate or burn the skin.",
+          "limit": "The page is about dark patches on the face. It does not say how often a reaction happens. A dermatologist can advise on spots that stay.",
+          "points": [
+            "Lemon juice and turmeric can irritate or burn the skin.",
+            "IADVL says it is a myth that remedies such as lemon juice lighten dark spots."
+          ]
+        },
+        "hi": {
+          "claim": "“दाग-धब्बों पर नींबू लगाओ, हल्के हो जाएँगे।”",
+          "question": "क्या दाग हल्के करने के लिए नींबू लगाना ठीक है?",
+          "answer": "नहीं। भारतीय त्वचा विशेषज्ञों की संस्था IADVL इसे मिथक बताती है। उसके अनुसार नींबू का रस या हल्दी त्वचा में जलन कर सकती है या उसे जला सकती है।",
+          "limit": "यह पृष्ठ चेहरे के दाग-धब्बों के बारे में है। इससे पता नहीं चलता कि ऐसी प्रतिक्रिया कितनी बार होती है। दाग बने रहें तो त्वचा विशेषज्ञ से सलाह लें।",
+          "points": [
+            "नींबू का रस और हल्दी त्वचा में जलन कर सकते हैं या उसे जला सकते हैं।",
+            "IADVL के अनुसार यह मिथक है कि नींबू जैसे नुस्खों से दाग हल्के होते हैं।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C18",
+      "version": "0.1",
+      "topic": "ringworm-steroid",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "A steroid cream, or an itch or combination cream from the shop, cures ringworm (daad) or a fungal rash.",
+        "excludes": "Antifungal creams without steroid; steroid creams for fairness or pimples, which are card C19; home remedies for ringworm; how to treat one person."
+      },
+      "source": {
+        "title": "US CDC · Treatment of Ringworm",
+        "section": "Steroid creams",
+        "url": "https://www.cdc.gov/ringworm/treatment/index.html",
+        "quote": "“Steroids can make ringworm worse.”",
+        "asOf": "2026-10-21"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Any steroid cream from the shop will clear ringworm.”",
+          "question": "Do steroid creams clear ringworm?",
+          "answer": "No. The US CDC says steroids can make ringworm worse, because they weaken the skin’s ability to fight the fungus.",
+          "limit": "This does not tell you whether a rash is ringworm or what is in one cream. A doctor or pharmacist can check both.",
+          "points": [
+            "Steroid creams can make ringworm worse.",
+            "This cannot tell you whether a rash is ringworm. A doctor or pharmacist needs to check."
+          ]
+        },
+        "hi": {
+          "claim": "“दुकान की कोई भी स्टेरॉयड क्रीम दाद ठीक कर देगी।”",
+          "question": "क्या स्टेरॉयड क्रीम से दाद ठीक होता है?",
+          "answer": "नहीं। अमेरिकी संस्था CDC के अनुसार स्टेरॉयड से दाद बढ़ सकता है, क्योंकि इससे फंगस से लड़ने की त्वचा की क्षमता कम हो जाती है।",
+          "limit": "इससे यह पता नहीं चलता कि कोई चकत्ता दाद है या नहीं, या किसी क्रीम में क्या है। डॉक्टर या फार्मासिस्ट दोनों जाँच सकते हैं।",
+          "points": [
+            "स्टेरॉयड क्रीम से दाद बढ़ सकता है।",
+            "इससे पता नहीं चलता कि चकत्ता दाद है या नहीं। डॉक्टर या फार्मासिस्ट को दिखाना होगा।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C19",
+      "version": "0.1",
+      "topic": "steroid-face",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "A steroid cream (for example betamethasone, clobetasol or mometasone) is a safe or good way to get fair skin or clear pimples, or is fine to use on the face without a doctor.",
+        "excludes": "Fairness creams with no mention of steroids, which are card C9; steroid creams for ringworm, which are card C18; steroids a doctor prescribed; a person already having a reaction."
+      },
+      "source": {
+        "title": "IJDVL · Topical corticosteroid abuse on the face",
+        "section": "Study of patients at 12 skin clinics in India",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21393945/",
+        "quote": "“TC misuse in patients with facial dermatoses is quite common, and most of this use is unwarranted.”",
+        "asOf": "2011-03"
+      },
+      "variants": {
+        "en": {
+          "claim": "“This steroid cream makes you fair and clears pimples.”",
+          "question": "Is a steroid cream safe on the face for fairness or pimples?",
+          "answer": "Not without a doctor’s advice. In a study of patients at 12 skin clinics in India, 433 were using steroid creams on the face and about 9 in 10 of them had side effects. New or worse acne was the most common.",
+          "limit": "These people were already at a skin clinic, so this does not show how many of all users have problems. Anyone already using one should ask a doctor before changing it.",
+          "points": [
+            "Steroid creams on the face often caused side effects in this study, including acne.",
+            "The people studied were already at skin clinics, so the figure may not fit everyone."
+          ]
+        },
+        "hi": {
+          "claim": "“इस स्टेरॉयड क्रीम से रंग साफ होता है और पिंपल जाते हैं।”",
+          "question": "क्या गोरेपन या पिंपल के लिए चेहरे पर स्टेरॉयड क्रीम सुरक्षित है?",
+          "answer": "डॉक्टर की सलाह के बिना नहीं। भारत के 12 त्वचा केंद्रों के मरीज़ों पर हुए अध्ययन में 433 लोग चेहरे पर स्टेरॉयड क्रीम लगा रहे थे। उनमें 10 में से लगभग 9 को दुष्प्रभाव हुए। सबसे आम था मुँहासे होना या बढ़ना।",
+          "limit": "ये लोग पहले से त्वचा केंद्र में आए थे, इसलिए इससे पता नहीं चलता कि सभी इस्तेमाल करने वालों में कितनों को दिक्कत होती है। जो पहले से लगा रहे हैं, वे बदलाव से पहले डॉक्टर से पूछें।",
+          "points": [
+            "इस अध्ययन में चेहरे पर स्टेरॉयड क्रीम से अक्सर दुष्प्रभाव हुए, जिनमें मुँहासे भी थे।",
+            "ये लोग पहले से त्वचा केंद्र में आए थे, इसलिए यह आँकड़ा सब पर लागू नहीं हो सकता।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C20",
+      "version": "0.1",
+      "topic": "eczema-contagious",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Eczema is contagious, or spreads by touching or sharing things with someone who has it.",
+        "excludes": "Whether ringworm, scabies or other rashes spread; what causes or cures eczema."
+      },
+      "source": {
+        "title": "MedlinePlus, US National Library of Medicine · Eczema",
+        "section": "What eczema is",
+        "url": "https://medlineplus.gov/eczema.html",
+        "quote": "“Eczema is not contagious.”",
+        "asOf": "2025-06-15"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Do not touch someone with eczema. You will catch it.”",
+          "question": "Can you catch eczema from another person?",
+          "answer": "No. The US National Library of Medicine says eczema is not contagious.",
+          "limit": "Some other itchy rashes, such as ringworm, can spread. This cannot tell you which rash someone has.",
+          "points": [
+            "Eczema does not spread from person to person.",
+            "Some other rashes can spread, and this cannot tell you which rash someone has."
+          ]
+        },
+        "hi": {
+          "claim": "“एक्ज़िमा वाले को मत छुओ, तुम्हें भी हो जाएगा।”",
+          "question": "क्या एक्ज़िमा एक से दूसरे को फैलता है?",
+          "answer": "नहीं। अमेरिका की नेशनल लाइब्रेरी ऑफ मेडिसिन के अनुसार एक्ज़िमा छूने से नहीं फैलता।",
+          "limit": "खुजली वाले कुछ दूसरे चकत्ते, जैसे दाद, फैल सकते हैं। इससे पता नहीं चलता कि किसी को कौन सा चकत्ता है।",
+          "points": [
+            "एक्ज़िमा एक से दूसरे को नहीं फैलता।",
+            "कुछ दूसरे चकत्ते फैल सकते हैं, और इससे पता नहीं चलता कि किसी को कौन सा चकत्ता है।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C21",
+      "version": "0.1",
+      "topic": "acne-dirt",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Acne or pimples are caused by dirt, a dirty face or not washing enough.",
+        "excludes": "Scrubbing to remove pimples, which is card C14; which face wash to use; dirty pillow covers or phones."
+      },
+      "source": {
+        "title": "MedlinePlus, US National Library of Medicine · Acne",
+        "section": "Myths about causes",
+        "url": "https://medlineplus.gov/acne.html",
+        "quote": "“blackheads and pimples are not caused by dirt”",
+        "asOf": "2024-10-12"
+      },
+      "variants": {
+        "en": {
+          "claim": "“You get pimples because your face is dirty.”",
+          "question": "Does dirt cause pimples?",
+          "answer": "No. The US National Library of Medicine calls this a common myth and says blackheads and pimples are not caused by dirt.",
+          "limit": "No one knows exactly what causes acne. This does not mean you should stop washing. The same page says to clean your skin gently.",
+          "points": [
+            "Pimples and blackheads are not caused by dirt.",
+            "This does not mean you should stop washing. Gentle cleaning is still advised."
+          ]
+        },
+        "hi": {
+          "claim": "“चेहरा गंदा रहता है, इसलिए पिंपल होते हैं।”",
+          "question": "क्या गंदगी से पिंपल होते हैं?",
+          "answer": "नहीं। अमेरिका की नेशनल लाइब्रेरी ऑफ मेडिसिन इसे आम मिथक बताती है। उसके अनुसार ब्लैकहेड और पिंपल गंदगी से नहीं होते।",
+          "limit": "मुँहासों का सही कारण किसी को ठीक से पता नहीं है। इसका मतलब यह नहीं कि चेहरा धोना छोड़ दें। वही पृष्ठ त्वचा को हल्के से साफ करने को कहता है।",
+          "points": [
+            "पिंपल और ब्लैकहेड गंदगी से नहीं होते।",
+            "इसका मतलब यह नहीं कि चेहरा धोना छोड़ दें। हल्के से साफ करने की सलाह फिर भी है।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C22",
+      "version": "0.1",
+      "topic": "acne-food",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Oily food, fried food or chocolate causes pimples, or avoiding them clears acne.",
+        "excludes": "Milk, whey protein or sugar and acne; drinking water; diets for weight or general health."
+      },
+      "source": {
+        "title": "MedlinePlus, US National Library of Medicine · Acne",
+        "section": "Myths about causes",
+        "url": "https://medlineplus.gov/acne.html",
+        "quote": "“there is little evidence that foods have much effect on acne in most people”",
+        "asOf": "2024-10-12"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Stop oily food and chocolate and your pimples will go.”",
+          "question": "Do chocolate and oily food cause pimples?",
+          "answer": "Probably not for most people. The US National Library of Medicine says there is little evidence that foods have much effect on acne in most people.",
+          "limit": "“Most people” is not everyone, and little evidence is not proof of no effect. This says nothing about whether these foods are healthy.",
+          "points": [
+            "There is little evidence that foods have much effect on acne in most people.",
+            "It does not rule out an effect for some people."
+          ]
+        },
+        "hi": {
+          "claim": "“तला हुआ खाना और चॉकलेट छोड़ो, पिंपल चले जाएँगे।”",
+          "question": "क्या चॉकलेट और तले हुए खाने से पिंपल होते हैं?",
+          "answer": "ज़्यादातर लोगों में शायद नहीं। अमेरिका की नेशनल लाइब्रेरी ऑफ मेडिसिन के अनुसार इस बात के बहुत कम प्रमाण हैं कि ज़्यादातर लोगों में खाने से मुँहासों पर खास असर पड़ता है।",
+          "limit": "“ज़्यादातर लोग” का मतलब सब लोग नहीं है, और कम प्रमाण होने से यह साबित नहीं होता कि कोई असर नहीं है। इससे पता नहीं चलता कि यह खाना सेहत के लिए अच्छा है या नहीं।",
+          "points": [
+            "इस बात के बहुत कम प्रमाण हैं कि ज़्यादातर लोगों में खाने से मुँहासों पर खास असर पड़ता है।",
+            "कुछ लोगों पर असर हो सकता है, इससे यह बात खारिज नहीं होती।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C23",
+      "version": "0.1",
+      "topic": "sunscreen-ageing",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "supported",
+      "matcher": {
+        "covers": "Whether sunscreen helps prevent sunburn, wrinkles or early skin ageing.",
+        "excludes": "Skin cancer; dark spots, which are card C24; whether sunscreen itself is harmful; which sunscreen to buy."
+      },
+      "source": {
+        "title": "US FDA · Sunscreen: How to Help Protect Your Skin from the Sun",
+        "section": "What about sunscreens from other countries?",
+        "url": "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/sunscreen-how-help-protect-your-skin-sun",
+        "quote": "“help to prevent sunburn and/or to reduce the risks of skin cancer and early skin aging caused by the sun”",
+        "asOf": "2026-10-16"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Sunscreen helps prevent sunburn and early skin ageing.”",
+          "question": "Does sunscreen help prevent sunburn and early skin ageing?",
+          "answer": "Yes, when it is used as directed with other sun protection, says the FDA. For early skin ageing, look for “broad spectrum” and SPF 15 or higher.",
+          "limit": "It lowers the risk but does not remove it, and it does not undo ageing that has already happened. US labels must warn that other sunscreens have been shown only to help prevent sunburn.",
+          "points": [
+            "Sunscreen helps prevent sunburn and early ageing when used as directed with other sun protection.",
+            "For early ageing it has to be broad spectrum with SPF 15 or higher."
+          ]
+        },
+        "hi": {
+          "claim": "“सनस्क्रीन सनबर्न और समय से पहले त्वचा की उम्र बढ़ने से बचाने में मदद करता है।”",
+          "question": "क्या सनस्क्रीन सनबर्न और समय से पहले उम्र के असर से बचाने में मदद करता है?",
+          "answer": "हाँ, अगर इसे निर्देश के अनुसार और धूप से बचाव के दूसरे तरीकों के साथ लगाएँ, FDA के अनुसार। उम्र के असर से बचाव के लिए “broad spectrum” और SPF 15 या ज़्यादा देखें।",
+          "limit": "इससे खतरा कम होता है, खत्म नहीं होता। जो असर हो चुका है, वह इससे वापस नहीं जाता। अमेरिकी लेबल पर बाकी सनस्क्रीन के लिए चेतावनी होती है कि वे सिर्फ सनबर्न से बचाने में मदद करते पाए गए हैं।",
+          "points": [
+            "निर्देश के अनुसार और दूसरे बचाव के साथ लगाने पर सनस्क्रीन सनबर्न और समय से पहले उम्र के असर से बचाने में मदद करता है।",
+            "उम्र के असर से बचाव के लिए broad spectrum और SPF 15 या ज़्यादा होना चाहिए।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C24",
+      "version": "0.1",
+      "topic": "sunscreen-spots",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "supported",
+      "matcher": {
+        "covers": "Whether dark spots, melasma or uneven tone need sunscreen to fade or stay away.",
+        "excludes": "Lemon, turmeric or toothpaste for dark spots, which are card C17; fairness creams, which are card C9; vitamin C or other serums; whether dark skin needs sunscreen, which is card C7."
+      },
+      "source": {
+        "title": "IADVL · Facial Pigmentation",
+        "section": "Morning routine",
+        "url": "https://public.iadvl.org/facial-pigmentation",
+        "quote": "“without sunscreen, spots won’t fade”",
+        "asOf": null,
+        "readOn": "2026-12-24"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Dark spots will not fade without sunscreen.”",
+          "question": "Do you need sunscreen for dark spots to fade?",
+          "answer": "Yes. IADVL, the Indian dermatologists’ association, says spots won’t fade without sunscreen. It suggests SPF 30 or higher, broad spectrum and PA+++ or more.",
+          "limit": "This does not mean sunscreen alone will clear dark spots, and they can come back. A dermatologist can check what is causing them.",
+          "points": [
+            "Sunscreen is needed for dark spots to fade.",
+            "Sunscreen alone may not clear them, and they can come back."
+          ]
+        },
+        "hi": {
+          "claim": "“सनस्क्रीन के बिना काले धब्बे हल्के नहीं होंगे।”",
+          "question": "क्या काले धब्बे हल्के होने के लिए सनस्क्रीन ज़रूरी है?",
+          "answer": "हाँ। भारतीय त्वचा विशेषज्ञों की संस्था IADVL के अनुसार सनस्क्रीन के बिना धब्बे हल्के नहीं होंगे। उसकी सलाह है SPF 30 या ज़्यादा, broad spectrum और PA+++ या ज़्यादा।",
+          "limit": "इसका मतलब यह नहीं कि सिर्फ सनस्क्रीन से धब्बे चले जाएँगे। वे वापस भी आ सकते हैं। त्वचा विशेषज्ञ कारण की जाँच कर सकते हैं।",
+          "points": [
+            "धब्बे हल्के होने के लिए सनस्क्रीन ज़रूरी है।",
+            "सिर्फ सनस्क्रीन से धब्बे शायद न जाएँ, और वे वापस आ सकते हैं।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C25",
+      "version": "0.2",
+      "topic": "tan-damage",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "supported",
+      "matcher": {
+        "covers": "Whether a tan from the sun or a tanning bed is healthy, or is a sign of skin damage.",
+        "excludes": "Home remedies that remove a tan, which are card C17; dark skin and sunscreen, which is card C7; self-tanning lotions."
+      },
+      "source": {
+        "title": "MedlinePlus, US National Library of Medicine · Tanning",
+        "section": "What are UV rays, and how do they affect the skin?",
+        "url": "https://medlineplus.gov/tanning.html",
+        "quote": "“This means that your tan is a sign of skin damage.” About UV rays: “It exposes you to harmful rays and puts you at risk for health problems such as melanoma and other skin cancers.”",
+        "asOf": "2026-09-26"
+      },
+      "variants": {
+        "en": {
+          "claim": "“A suntan is a sign of skin damage.”",
+          "question": "Is a suntan a sign of skin damage?",
+          "answer": "Yes. The US National Library of Medicine says skin makes more pigment to protect itself from further damage, so a tan is a sign of damage. It also says exposure to UV rays puts you at risk of melanoma and other skin cancers.",
+          "limit": "This is about skin that darkens from the sun or a tanning bed, not about your natural skin colour. It cannot tell you how much damage one person has.",
+          "points": [
+            "A tan is a sign of damage from UV rays, which also raise the risk of skin cancer.",
+            "This is about tanning, not natural skin colour."
+          ]
+        },
+        "hi": {
+          "claim": "“धूप से त्वचा का टैन होना नुकसान की निशानी है।”",
+          "question": "क्या धूप से टैन होना त्वचा के नुकसान की निशानी है?",
+          "answer": "हाँ। अमेरिका की नेशनल लाइब्रेरी ऑफ़ मेडिसिन के अनुसार त्वचा खुद को और नुकसान से बचाने के लिए ज़्यादा रंग बनाती है, इसलिए टैन नुकसान की निशानी है। उसके अनुसार UV किरणों से मेलानोमा और दूसरे त्वचा कैंसर का खतरा भी होता है।",
+          "limit": "यह बात धूप या टैनिंग बेड से गहरी हुई त्वचा की है, आपके प्राकृतिक रंग की नहीं। इससे पता नहीं चलता कि किसी एक व्यक्ति को कितना नुकसान हुआ है।",
+          "points": [
+            "टैन UV किरणों से हुए नुकसान की निशानी है, और इन किरणों से त्वचा कैंसर का खतरा भी बढ़ता है।",
+            "यह बात टैन की है, त्वचा के प्राकृतिक रंग की नहीं।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C26",
+      "version": "0.1",
+      "topic": "damp-moisturiser",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "supported",
+      "matcher": {
+        "covers": "Whether moisturiser works better on damp skin, for example straight after a bath.",
+        "excludes": "Which moisturiser to buy; oils; whether oily skin needs moisturiser, which is card C36; damp hair or scalp."
+      },
+      "source": {
+        "title": "MedlinePlus, US National Library of Medicine · Dry skin, self-care",
+        "section": "Home Care",
+        "url": "https://medlineplus.gov/ency/patientinstructions/000751.htm",
+        "quote": "“Moisturizers help lock in moisture, so they work best on damp skin.”",
+        "asOf": "2025-07-03"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Moisturiser works best on damp skin.”",
+          "question": "Should you put moisturiser on while your skin is still damp?",
+          "answer": "Yes. MedlinePlus, from the US National Library of Medicine, says moisturisers help lock in moisture, so they work best on damp skin. Pat dry after a bath, then apply.",
+          "limit": "The page is about caring for dry skin. It does not compare products or say which one suits you. See a doctor if dryness does not get better.",
+          "points": [
+            "Moisturiser helps lock in moisture, so it works best on damp skin.",
+            "After a bath, pat the skin dry and then apply it."
+          ]
+        },
+        "hi": {
+          "claim": "“मॉइस्चराइज़र हल्की गीली त्वचा पर सबसे अच्छा काम करता है।”",
+          "question": "क्या मॉइस्चराइज़र हल्की गीली त्वचा पर लगाना चाहिए?",
+          "answer": "हाँ। अमेरिका की नेशनल लाइब्रेरी ऑफ़ मेडिसिन की साइट MedlinePlus के अनुसार मॉइस्चराइज़र नमी को रोककर रखता है, इसलिए हल्की गीली त्वचा पर सबसे अच्छा काम करता है। नहाने के बाद त्वचा थपथपाकर सुखाएँ, फिर लगाएँ।",
+          "limit": "यह पेज रूखी त्वचा की देखभाल के बारे में है। यह नहीं बताता कि आपके लिए कौन सा मॉइस्चराइज़र सही है। रूखापन ठीक न हो तो डॉक्टर को दिखाएँ।",
+          "points": [
+            "मॉइस्चराइज़र नमी को रोककर रखता है, इसलिए हल्की गीली त्वचा पर सबसे अच्छा काम करता है।",
+            "नहाने के बाद त्वचा थपथपाकर सुखाएँ, फिर लगाएँ।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C27",
+      "version": "0.1",
+      "topic": "psoriasis-contagious",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Psoriasis is contagious, or spreads by touch or by sharing clothes or food.",
+        "excludes": "Whether eczema spreads, which is card C20; whether vitiligo spreads, which is card C45; what causes, treats or cures psoriasis."
+      },
+      "source": {
+        "title": "IADVL · Psoriasis",
+        "section": "Can family members or contacts develop Psoriasis?",
+        "url": "https://public.iadvl.org/psoriasis",
+        "quote": "“Psoriasis is not an infectious disease”",
+        "asOf": null,
+        "readOn": "2026-12-24"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Psoriasis spreads if you touch someone who has it.”",
+          "question": "Can you catch psoriasis by touch?",
+          "answer": "No. IADVL, the Indian dermatologists’ association, says psoriasis is not an infectious disease and does not spread by touch or by sharing clothes or food.",
+          "limit": "This is about psoriasis only. Some other scaly rashes, such as ringworm, do spread, and you cannot tell them apart from a post. A doctor can.",
+          "points": [
+            "Psoriasis does not spread by touch or by sharing clothes or food.",
+            "Some other rashes do spread, so a doctor needs to say which one it is."
+          ]
+        },
+        "hi": {
+          "claim": "“सोरायसिस वाले को छूने से सोरायसिस फैलता है।”",
+          "question": "क्या छूने से सोरायसिस हो सकता है?",
+          "answer": "नहीं। भारतीय त्वचा विशेषज्ञों की संस्था IADVL के अनुसार सोरायसिस संक्रामक बीमारी नहीं है। यह छूने से या कपड़े और खाना साझा करने से नहीं फैलता।",
+          "limit": "यह बात सिर्फ सोरायसिस की है। दाद जैसे कुछ दूसरे चकत्ते फैलते हैं, और पोस्ट देखकर फ़र्क नहीं बताया जा सकता। डॉक्टर बता सकते हैं।",
+          "points": [
+            "सोरायसिस छूने से या कपड़े और खाना साझा करने से नहीं फैलता।",
+            "कुछ दूसरे चकत्ते फैलते हैं, इसलिए कौन सा चकत्ता है यह डॉक्टर बताएँगे।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C28",
+      "version": "0.1",
+      "topic": "vitiligo-food",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Vitiligo or white patches are caused by food, such as drinking milk after eating fish.",
+        "excludes": "Whether vitiligo spreads by touch or is linked to leprosy, which is card C45; treatments or diets that cure vitiligo; other causes of light patches; food and acne, which is card C22."
+      },
+      "source": {
+        "title": "IADVL · Vitiligo",
+        "section": "Myths",
+        "url": "https://public.iadvl.org/vitiligo",
+        "quote": "“There is no scientific proof that eating certain foods, or combinations of foods, causes vitiligo.”",
+        "asOf": null,
+        "readOn": "2026-12-24"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Drinking milk after fish causes white patches.”",
+          "question": "Does eating milk and fish together cause vitiligo?",
+          "answer": "No. IADVL, the Indian dermatologists’ association, lists this as a myth and says there is no scientific proof that any food or mix of foods causes vitiligo.",
+          "limit": "White patches can have other causes, and this cannot tell you what one patch is. A dermatologist can check it.",
+          "points": [
+            "There is no scientific proof that milk with fish, or any food, causes vitiligo.",
+            "White patches can have other causes, so a dermatologist should check them."
+          ]
+        },
+        "hi": {
+          "claim": "“मछली के बाद दूध पीने से सफ़ेद दाग हो जाते हैं।”",
+          "question": "क्या मछली और दूध साथ लेने से विटिलिगो (सफ़ेद दाग) होता है?",
+          "answer": "नहीं। भारतीय त्वचा विशेषज्ञों की संस्था IADVL इसे मिथक बताती है। उसके अनुसार इसका कोई वैज्ञानिक प्रमाण नहीं है कि किसी खाने या खाने के मेल से विटिलिगो होता है।",
+          "limit": "सफ़ेद दाग के दूसरे कारण भी हो सकते हैं। इससे पता नहीं चलता कि कोई एक दाग क्या है। त्वचा विशेषज्ञ जाँच सकते हैं।",
+          "points": [
+            "इसका वैज्ञानिक प्रमाण नहीं है कि मछली के साथ दूध या किसी और खाने से विटिलिगो होता है।",
+            "सफ़ेद दाग के दूसरे कारण भी हो सकते हैं, इसलिए त्वचा विशेषज्ञ को दिखाएँ।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C29",
+      "version": "0.1",
+      "topic": "hives-allergy",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Hives (urticaria, pitti) are always caused by a food or another allergy.",
+        "excludes": "Whether hives spread; which medicine or remedy to use for hives; one person’s own hives or allergy."
+      },
+      "source": {
+        "title": "IADVL · Urticaria",
+        "section": "Chronic Urticaria",
+        "url": "https://public.iadvl.org/urticaria",
+        "quote": "“In most cases of chronic hives, the cause is unknown.”",
+        "asOf": null,
+        "readOn": "2026-12-24"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Hives always mean you are allergic to some food.”",
+          "question": "Are hives always caused by a food allergy?",
+          "answer": "No. IADVL, the Indian dermatologists’ association, says a food allergy is only one possible trigger of short-term hives. When hives keep coming back for a long time, the cause is usually unknown and rarely an allergy.",
+          "limit": "It cannot tell you what caused one person’s hives. Hives with swelling of the face or throat, trouble breathing or giddiness are an emergency. In India, call 112.",
+          "points": [
+            "Food allergy is only one possible trigger. Long-lasting hives often have no known cause.",
+            "Hives with swelling of the face or throat, or trouble breathing, need emergency help."
+          ]
+        },
+        "hi": {
+          "claim": "“पित्ती निकलने का मतलब हमेशा किसी खाने से एलर्जी है।”",
+          "question": "क्या पित्ती हमेशा खाने की एलर्जी से होती है?",
+          "answer": "नहीं। भारतीय त्वचा विशेषज्ञों की संस्था IADVL के अनुसार कम समय की पित्ती के कई कारणों में खाने की एलर्जी सिर्फ एक है। लंबे समय तक बार-बार होने वाली पित्ती का कारण अक्सर पता नहीं चलता और वह एलर्जी से कम ही होती है।",
+          "limit": "इससे पता नहीं चलता कि किसी एक व्यक्ति की पित्ती का कारण क्या है। पित्ती के साथ चेहरे या गले में सूजन, साँस में तकलीफ़ या चक्कर आना आपात स्थिति है। भारत में 112 पर कॉल करें।",
+          "points": [
+            "खाने की एलर्जी सिर्फ एक संभावित कारण है। लंबी चलने वाली पित्ती का कारण अक्सर पता नहीं चलता।",
+            "पित्ती के साथ चेहरे या गले में सूजन या साँस में तकलीफ़ हो, तो तुरंत आपात मदद चाहिए।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C30",
+      "version": "0.1",
+      "topic": "scabies-dirty",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Only dirty people get scabies (khujli from mites), or scabies means poor hygiene.",
+        "excludes": "Which remedy or medicine clears scabies; whether washing cures it; head lice, which are card C42; other causes of itching; one person’s itching."
+      },
+      "source": {
+        "title": "IADVL · Scabies",
+        "section": "Scabies: Myths vs. Facts",
+        "url": "https://public.iadvl.org/scabies",
+        "quote": "“Scabies can happen to anyone, no matter how clean they are.”",
+        "asOf": null,
+        "readOn": "2026-12-24"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Only dirty people get scabies.”",
+          "question": "Does scabies mean someone is not clean?",
+          "answer": "No. IADVL, the Indian dermatologists’ association, says scabies can happen to anyone, however clean they are. It usually spreads through long skin-to-skin contact.",
+          "limit": "Itching has many causes, so this cannot tell you if someone has scabies. It needs proper treatment from a doctor, and close family members often need it too.",
+          "points": [
+            "Anyone can get scabies, however clean they are.",
+            "It usually spreads through long skin-to-skin contact, not through dirt."
+          ]
+        },
+        "hi": {
+          "claim": "“स्केबीज़ सिर्फ गंदे रहने वालों को होती है।”",
+          "question": "क्या स्केबीज़ (कीड़ों से होने वाली खुजली) का मतलब सफ़ाई की कमी है?",
+          "answer": "नहीं। भारतीय त्वचा विशेषज्ञों की संस्था IADVL के अनुसार स्केबीज़ किसी को भी हो सकती है, चाहे वह कितना भी साफ़ रहे। यह आम तौर पर देर तक त्वचा से त्वचा छूने पर फैलती है।",
+          "limit": "खुजली के कई कारण होते हैं, इसलिए इससे पता नहीं चलता कि किसी को स्केबीज़ है या नहीं। इसका सही इलाज डॉक्टर से लें। अक्सर साथ रहने वाले परिवार का इलाज भी ज़रूरी होता है।",
+          "points": [
+            "स्केबीज़ किसी को भी हो सकती है, चाहे वह कितना भी साफ़ रहे।",
+            "यह आम तौर पर देर तक त्वचा छूने से फैलती है, गंदगी से नहीं।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C31",
+      "version": "0.1",
+      "topic": "warts-cutting",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "You can remove a wart (massa) yourself by cutting, burning, tying, tearing or picking it off.",
+        "excludes": "Wart medicines from a shop; garlic, lime (chuna) or other remedies put on a wart; removal by a doctor; moles and skin tags; what causes warts."
+      },
+      "source": {
+        "title": "MedlinePlus, US National Library of Medicine · Warts",
+        "section": "Treatment",
+        "url": "https://medlineplus.gov/ency/article/000885.htm",
+        "quote": "“Do not attempt to remove a wart yourself by burning, cutting, tearing, picking, or by any other method.”",
+        "asOf": "2024-10-13"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Just cut or burn the wart off at home.”",
+          "question": "Is it fine to cut or burn off a wart yourself?",
+          "answer": "No. MedlinePlus, from the US National Library of Medicine, says not to remove a wart yourself by burning, cutting, tearing or picking. Most warts go away on their own within 2 years.",
+          "limit": "It cannot tell you whether a bump is a wart. Show a doctor any growth that bleeds, changes or is on the face or genitals, or any wart if you have diabetes or weak immunity.",
+          "points": [
+            "Do not cut, burn, tear or pick off a wart yourself.",
+            "Most warts go away on their own within 2 years, and a doctor can check a growth that worries you."
+          ]
+        },
+        "hi": {
+          "claim": "“मस्से को घर पर ही काट दो या जला दो।”",
+          "question": "क्या मस्सा खुद काटना या जलाना ठीक है?",
+          "answer": "नहीं। अमेरिका की नेशनल लाइब्रेरी ऑफ़ मेडिसिन की साइट MedlinePlus के अनुसार मस्से को खुद जलाकर, काटकर, खींचकर या नोचकर न हटाएँ। ज़्यादातर मस्से 2 साल के अंदर अपने आप चले जाते हैं।",
+          "limit": "इससे पता नहीं चलता कि कोई उभार मस्सा ही है। जिससे खून आए, जो बदल रहा हो या चेहरे या जननांग पर हो, उसे डॉक्टर को दिखाएँ। डायबिटीज़ या कमज़ोर इम्यूनिटी हो तो हर मस्सा दिखाएँ।",
+          "points": [
+            "मस्से को खुद काटें, जलाएँ, खींचें या नोचें नहीं।",
+            "ज़्यादातर मस्से 2 साल के अंदर अपने आप चले जाते हैं। चिंता वाला उभार डॉक्टर को दिखाएँ।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C32",
+      "version": "0.1",
+      "topic": "prickly-heat-cream",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Putting a cream or ointment on prickly heat (heat rash, ghamori) heals or soothes it.",
+        "excludes": "Powder, ice, neem, sandalwood (chandan), multani mitti or baths for prickly heat; babies; heat stroke; steroid creams."
+      },
+      "source": {
+        "title": "US CDC · NIOSH · Heat-related Illnesses",
+        "section": "Heat rash, first aid",
+        "url": "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html",
+        "quote": "“Don’t use ointments and cream.”",
+        "asOf": "2026-03-03"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Put a thick cream on prickly heat and it will heal.”",
+          "question": "Should you put cream on prickly heat?",
+          "answer": "No. The US CDC’s first aid advice for workers with heat rash says not to use ointments and cream. It says to move somewhere cooler and less humid if possible and keep the rash dry.",
+          "limit": "This advice is for adult workers in hot places. It is not for babies, and it does not cover a cream a doctor has given you. See a doctor if the rash is painful, has pus or does not settle.",
+          "points": [
+            "For heat rash, the advice is not to use creams or ointments.",
+            "Staying cooler and keeping the rash dry is what it suggests instead."
+          ]
+        },
+        "hi": {
+          "claim": "“घमौरियों पर गाढ़ी क्रीम लगाओ, ठीक हो जाएँगी।”",
+          "question": "क्या घमौरियों पर क्रीम लगानी चाहिए?",
+          "answer": "नहीं। गर्मी से होने वाले चकत्तों पर अमेरिकी संस्था CDC की कामगारों के लिए प्राथमिक सलाह है कि क्रीम या मरहम न लगाएँ। हो सके तो ठंडी और कम उमस वाली जगह जाएँ और चकत्ते को सूखा रखें।",
+          "limit": "यह सलाह गर्म जगहों पर काम करने वाले वयस्कों के लिए है, बच्चों के लिए नहीं। डॉक्टर की दी हुई क्रीम इसमें शामिल नहीं है। दर्द या मवाद हो या आराम न मिले, तो डॉक्टर को दिखाएँ।",
+          "points": [
+            "घमौरियों पर क्रीम या मरहम न लगाने की सलाह है।",
+            "इसकी जगह ठंडी जगह पर रहें और चकत्ते को सूखा रखें।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C33",
+      "version": "0.1",
+      "topic": "toothpaste-acne",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Toothpaste dries up, clears or treats pimples.",
+        "excludes": "Toothpaste for dark spots or tan, which is card C17; toothpaste on burns, which is card C41; other acne remedies."
+      },
+      "source": {
+        "title": "American Academy of Dermatology · Adult acne treatment dermatologists recommend",
+        "section": "Is toothpaste an effective at-home treatment for adult acne?",
+        "url": "https://www.aad.org/public/diseases/acne/diy/adult-acne-treatment",
+        "quote": "“None of these ingredients fight acne, but they can irritate or harm your skin.”",
+        "asOf": "2023-01-10"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Put toothpaste on a pimple and it will be gone by morning.”",
+          "question": "Does toothpaste clear pimples?",
+          "answer": "No. Dermatologists quoted by the American Academy of Dermatology say toothpaste does not fight acne and can irritate or harm your skin.",
+          "limit": "The page is about toothpaste in general, not one brand. It suggests acne ingredients tested for the skin instead. A pharmacist or dermatologist can say which suits you.",
+          "points": [
+            "Toothpaste does not fight acne and can irritate the skin.",
+            "Use something made and tested for acne instead, and ask a pharmacist or dermatologist which one suits you."
+          ]
+        },
+        "hi": {
+          "claim": "“पिंपल पर टूथपेस्ट लगाओ, सुबह तक गायब।”",
+          "question": "क्या टूथपेस्ट से पिंपल ठीक होते हैं?",
+          "answer": "नहीं। अमेरिकन एकेडमी ऑफ़ डर्मेटोलॉजी के पेज पर त्वचा विशेषज्ञ कहते हैं कि टूथपेस्ट पिंपल पर असर नहीं करता और त्वचा में जलन या नुकसान कर सकता है।",
+          "limit": "यह बात आम टूथपेस्ट की है, किसी एक ब्रांड की नहीं। पेज इसकी जगह त्वचा के लिए जाँची गई पिंपल की चीज़ें सुझाता है। आपके लिए क्या ठीक है, यह फ़ार्मासिस्ट या त्वचा विशेषज्ञ बता सकते हैं।",
+          "points": [
+            "टूथपेस्ट पिंपल पर असर नहीं करता और त्वचा में जलन कर सकता है।",
+            "इसकी जगह पिंपल के लिए बनी और जाँची गई चीज़ लें, और फ़ार्मासिस्ट या त्वचा विशेषज्ञ से पूछें कि कौन सी ठीक है।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C34",
+      "version": "0.1",
+      "topic": "mineral-chemical",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Mineral (physical) sunscreen is always better or safer than chemical sunscreen, or the other way round.",
+        "excludes": "Whether SPF covers UVA, which is card C3; homemade or natural-oil sunscreens, which are card C37; comparing named brands."
+      },
+      "source": {
+        "title": "American Academy of Dermatology · Sunscreen FAQs",
+        "section": "Types of sunscreen",
+        "url": "https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/sunscreen-faqs",
+        "quote": "“Dermatologists recommend physical sunscreen for people with sensitive skin.” “The best type of sunscreen is the one you will use consistently.”",
+        "asOf": "2026-12-14"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Mineral sunscreen is always better than chemical sunscreen.”",
+          "question": "Is mineral sunscreen always better?",
+          "answer": "Not always. The American Academy of Dermatology says both types can protect you if they are broad spectrum, water resistant and SPF 30 or higher. It recommends mineral (physical) sunscreen for sensitive skin.",
+          "limit": "The Academy also says some sunscreen ingredients can be absorbed into the body and need more research, and that this alone does not mean they are harmful. This cannot say which one suits your skin.",
+          "points": [
+            "Both mineral and chemical sunscreens can protect well, so neither is always better.",
+            "Mineral sunscreen is recommended for sensitive skin."
+          ]
+        },
+        "hi": {
+          "claim": "“मिनरल सनस्क्रीन हमेशा केमिकल सनस्क्रीन से बेहतर होता है।”",
+          "question": "क्या मिनरल सनस्क्रीन हमेशा बेहतर होता है?",
+          "answer": "हमेशा नहीं। अमेरिकन एकेडमी ऑफ़ डर्मेटोलॉजी के अनुसार दोनों तरह के सनस्क्रीन बचाव कर सकते हैं, अगर वे ब्रॉड स्पेक्ट्रम, वॉटर रेज़िस्टेंट और SPF 30 या ज़्यादा हों। संवेदनशील त्वचा के लिए वह मिनरल (फ़िज़िकल) सनस्क्रीन की सलाह देती है।",
+          "limit": "एकेडमी यह भी कहती है कि सनस्क्रीन की कुछ चीज़ें शरीर में जा सकती हैं और इस पर और शोध चाहिए, पर सिर्फ इससे वे नुकसानदेह साबित नहीं होतीं। आपकी त्वचा के लिए कौन सा ठीक है, यह इससे पता नहीं चलता।",
+          "points": [
+            "मिनरल और केमिकल दोनों सनस्क्रीन अच्छा बचाव कर सकते हैं, इसलिए कोई एक हमेशा बेहतर नहीं है।",
+            "संवेदनशील त्वचा के लिए मिनरल सनस्क्रीन की सलाह दी जाती है।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C35",
+      "version": "0.1",
+      "topic": "popping-pimples",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Popping, squeezing or picking pimples at home is a good or harmless way to clear them.",
+        "excludes": "Scrubbing pimples, which is card C14; blackhead strips; removal by a dermatologist."
+      },
+      "source": {
+        "title": "American Academy of Dermatology · Pimple popping: Why only a dermatologist should do it",
+        "section": "Side effects of popping",
+        "url": "https://www.aad.org/public/diseases/acne/skin-care/popping",
+        "quote": "“When you pop pimples yourself, you also run the risk of getting an infection from the bacteria on your hands.”",
+        "asOf": "2023-10-17"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Just pop the pimple and it will heal faster.”",
+          "question": "Should you pop a pimple yourself?",
+          "answer": "No. The American Academy of Dermatology says popping can push some of the contents deeper and increase inflammation. It can lead to infection, more painful acne and permanent scars.",
+          "limit": "It does not say that every popped pimple will leave a scar. A dermatologist can remove one safely if it needs it.",
+          "points": [
+            "Popping a pimple can cause infection, more inflammation and permanent scars.",
+            "A dermatologist can remove a pimple safely if it needs it."
+          ]
+        },
+        "hi": {
+          "claim": "“पिंपल को दबाकर फोड़ दो, जल्दी ठीक हो जाएगा।”",
+          "question": "क्या पिंपल खुद फोड़ना चाहिए?",
+          "answer": "नहीं। अमेरिकन एकेडमी ऑफ़ डर्मेटोलॉजी के अनुसार फोड़ने से अंदर की चीज़ें और गहराई में जा सकती हैं और सूजन बढ़ सकती है। इससे संक्रमण, ज़्यादा दर्द वाले पिंपल और हमेशा रहने वाले दाग हो सकते हैं।",
+          "limit": "इसका मतलब यह नहीं कि हर फोड़ा हुआ पिंपल दाग छोड़ेगा। ज़रूरत हो तो त्वचा विशेषज्ञ उसे सुरक्षित तरीके से निकाल सकते हैं।",
+          "points": [
+            "पिंपल फोड़ने से संक्रमण, ज़्यादा सूजन और हमेशा रहने वाले दाग हो सकते हैं।",
+            "ज़रूरत हो तो त्वचा विशेषज्ञ उसे सुरक्षित तरीके से निकाल सकते हैं।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C36",
+      "version": "0.1",
+      "topic": "oily-skin-moisturiser",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Oily or acne-prone skin does not need moisturiser, or moisturiser makes it worse.",
+        "excludes": "Damp skin and moisturiser, which is card C26; which moisturiser to buy; oils used as moisturiser."
+      },
+      "source": {
+        "title": "American Academy of Dermatology · How to control oily skin",
+        "section": "Tips for oily skin",
+        "url": "https://www.aad.org/public/everyday-care/skin-care-basics/dry/oily-skin",
+        "quote": "“Although you have oily skin, it is still important to apply moisturizer to keep your skin hydrated.”",
+        "asOf": "2024-09-03"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Oily skin does not need moisturiser.”",
+          "question": "Can you skip moisturiser if your skin is oily?",
+          "answer": "No. The American Academy of Dermatology says moisturiser is still important for oily skin, to keep it hydrated.",
+          "limit": "It does not say every moisturiser suits oily skin. IADVL, the Indian dermatologists’ association, suggests a light gel type. A dermatologist can advise if your skin breaks out.",
+          "points": [
+            "Oily skin still needs moisturiser to stay hydrated.",
+            "Not every moisturiser suits oily skin. A light gel type is suggested."
+          ]
+        },
+        "hi": {
+          "claim": "“ऑयली त्वचा को मॉइस्चराइज़र की ज़रूरत नहीं होती।”",
+          "question": "त्वचा ऑयली हो तो क्या मॉइस्चराइज़र छोड़ सकते हैं?",
+          "answer": "नहीं। अमेरिकन एकेडमी ऑफ़ डर्मेटोलॉजी के अनुसार ऑयली त्वचा में नमी बनाए रखने के लिए भी मॉइस्चराइज़र ज़रूरी है।",
+          "limit": "इसका मतलब यह नहीं कि हर मॉइस्चराइज़र ऑयली त्वचा के लिए ठीक है। भारतीय त्वचा विशेषज्ञों की संस्था IADVL हल्के जेल जैसे मॉइस्चराइज़र का सुझाव देती है। पिंपल बढ़ें तो त्वचा विशेषज्ञ से पूछें।",
+          "points": [
+            "ऑयली त्वचा को भी नमी के लिए मॉइस्चराइज़र चाहिए।",
+            "हर मॉइस्चराइज़र ऑयली त्वचा के लिए ठीक नहीं होता। हल्के जेल जैसे का सुझाव दिया जाता है।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C37",
+      "version": "0.1",
+      "topic": "homemade-sunscreen",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Homemade sunscreen, or a natural oil such as coconut oil, protects from the sun as well as a tested sunscreen.",
+        "excludes": "Mineral versus chemical sunscreen, which is card C34; oils for hair or dry skin."
+      },
+      "source": {
+        "title": "American Academy of Dermatology · Homemade sunscreens are not proven to be effective",
+        "section": "Press release",
+        "url": "https://www.aad.org/news/homemade-sunscreens-not-effective",
+        "quote": "“research shows that most homemade sunscreens lack effective sun protection”",
+        "asOf": "2024-07-02"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Coconut oil is a natural sunscreen, so you can skip the bought one.”",
+          "question": "Can a homemade or natural oil sunscreen replace a tested one?",
+          "answer": "No. The American Academy of Dermatology says most homemade sunscreens lack effective sun protection, and that their SPF cannot be guaranteed because they are not tested like products you buy.",
+          "limit": "The page is about homemade sunscreens and does not name coconut oil. It does not say that oils harm the skin in other uses.",
+          "points": [
+            "Most homemade sunscreens do not protect well, and nobody can guarantee their SPF.",
+            "The source is about homemade sunscreens and does not test coconut oil by name."
+          ]
+        },
+        "hi": {
+          "claim": "“नारियल तेल कुदरती सनस्क्रीन है, बाज़ार वाला छोड़ दो।”",
+          "question": "क्या घर का बना या कुदरती तेल वाला सनस्क्रीन, जाँचे हुए सनस्क्रीन की जगह ले सकता है?",
+          "answer": "नहीं। अमेरिकन एकेडमी ऑफ़ डर्मेटोलॉजी के अनुसार ज़्यादातर घर के बने सनस्क्रीन धूप से अच्छा बचाव नहीं करते। उनके SPF की गारंटी नहीं दी जा सकती, क्योंकि उनकी जाँच बाज़ार के सनस्क्रीन जैसी नहीं होती।",
+          "limit": "यह पेज घर के बने सनस्क्रीन के बारे में है और नारियल तेल का नाम नहीं लेता। यह नहीं कहता कि तेल दूसरे इस्तेमाल में त्वचा को नुकसान करते हैं।",
+          "points": [
+            "ज़्यादातर घर के बने सनस्क्रीन अच्छा बचाव नहीं करते, और उनके SPF की गारंटी नहीं होती।",
+            "स्रोत घर के बने सनस्क्रीन के बारे में है, उसने नारियल तेल की अलग से जाँच नहीं की है।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C38",
+      "version": "0.1",
+      "topic": "rice-water-hair",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "unsure",
+      "matcher": {
+        "covers": "Rice water makes hair grow, or grow faster or thicker.",
+        "excludes": "Rice water or rice flour on the skin; onion juice, which is card C16; rice water only for shine or softness."
+      },
+      "source": {
+        "title": "Journal of Cosmetic Dermatology · Hairfluencer social media trends",
+        "section": "Rice water",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10083897",
+        "quote": "“there is no scientific evidence that rice water leads to hair growth.”",
+        "asOf": "2022-06-21"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Rice water makes your hair grow faster.”",
+          "question": "Does rice water make hair grow?",
+          "answer": "It has not been shown to. A 2022 letter by dermatology researchers found no scientific evidence that rice water leads to hair growth.",
+          "limit": "No evidence is not proof that it does nothing. The letter mentions one report of smoother, more flexible hair, and says heavy starch may damage hair. A dermatologist can find the cause of hair loss.",
+          "points": [
+            "No scientific evidence was found that rice water makes hair grow.",
+            "That does not prove it does nothing. One report found smoother hair, which is not the same as growth."
+          ]
+        },
+        "hi": {
+          "claim": "“चावल के पानी से बाल तेज़ी से बढ़ते हैं।”",
+          "question": "क्या चावल के पानी से बाल बढ़ते हैं?",
+          "answer": "यह साबित नहीं हुआ है। 2022 में त्वचा विज्ञान के शोधकर्ताओं के एक पत्र के अनुसार, चावल के पानी से बाल बढ़ने का कोई वैज्ञानिक प्रमाण नहीं है।",
+          "limit": "प्रमाण न होने का मतलब यह नहीं कि कोई असर नहीं होता। पत्र में एक रिपोर्ट का ज़िक्र है जिसमें बाल ज़्यादा मुलायम और लचीले हुए, और यह भी कि ज़्यादा स्टार्च बालों को नुकसान कर सकता है। बाल झड़ने का कारण त्वचा विशेषज्ञ बता सकते हैं।",
+          "points": [
+            "चावल के पानी से बाल बढ़ने का कोई वैज्ञानिक प्रमाण नहीं मिला।",
+            "इससे यह साबित नहीं होता कि कोई असर नहीं होता। एक रिपोर्ट में बाल मुलायम हुए, पर यह बाल बढ़ना नहीं है।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C39",
+      "version": "0.1",
+      "topic": "biotin",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "unsure",
+      "matcher": {
+        "covers": "Biotin tablets, gummies or supplements improve or grow hair, skin or nails.",
+        "excludes": "Biotin shampoo or serum; other vitamins or collagen; one person’s own deficiency or hair loss."
+      },
+      "source": {
+        "title": "US NIH · Office of Dietary Supplements · Biotin",
+        "section": "Hair, nail and skin health",
+        "url": "https://ods.od.nih.gov/factsheets/Biotin-HealthProfessional/",
+        "quote": "“However, these claims are supported, at best, by only a few case reports and small studies.”",
+        "asOf": null,
+        "readOn": "2026-12-25"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Biotin tablets give you thick hair and strong nails.”",
+          "question": "Do biotin tablets improve hair and nails?",
+          "answer": "It is not proven. The US National Institutes of Health says these claims are supported, at best, by a few case reports and small studies.",
+          "limit": "This does not cover people who lack biotin. High doses can make some blood tests wrong, including thyroid tests, so tell your doctor if you take it.",
+          "points": [
+            "Only a few case reports and small studies support biotin for hair, skin or nails.",
+            "High doses can make some blood tests wrong, so tell your doctor if you take it."
+          ]
+        },
+        "hi": {
+          "claim": "“बायोटिन की गोलियों से बाल घने और नाखून मज़बूत होते हैं।”",
+          "question": "क्या बायोटिन की गोलियों से बाल और नाखून बेहतर होते हैं?",
+          "answer": "यह साबित नहीं हुआ है। अमेरिका के नेशनल इंस्टीट्यूट्स ऑफ़ हेल्थ के अनुसार, इन दावों के पीछे ज़्यादा से ज़्यादा कुछ मरीज़ों की रिपोर्ट और छोटे अध्ययन हैं।",
+          "limit": "यह बात उन लोगों के लिए नहीं है जिनमें बायोटिन की कमी है। ज़्यादा मात्रा से खून की कुछ जाँचें गलत आ सकती हैं, जैसे थायरॉयड की, इसलिए लेते हों तो डॉक्टर को बताएँ।",
+          "points": [
+            "बाल, त्वचा या नाखून के लिए बायोटिन के पीछे बस कुछ मरीज़ों की रिपोर्ट और छोटे अध्ययन हैं।",
+            "ज़्यादा मात्रा से खून की कुछ जाँचें गलत आ सकती हैं, इसलिए डॉक्टर को बताएँ।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C40",
+      "version": "0.1",
+      "topic": "shaving-thicker",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Shaving makes hair grow back thicker, darker or faster.",
+        "excludes": "Waxing, threading or laser; shaving a baby’s head; shaving to cure hair loss; ingrown hairs or razor bumps."
+      },
+      "source": {
+        "title": "Mayo Clinic · Does shaved hair grow back thicker?",
+        "section": "Answer",
+        "url": "https://www.mayoclinic.org/healthy-lifestyle/adult-health/expert-answers/hair-removal/faq-20058427",
+        "quote": "“No — shaving hair doesn’t change its thickness, color or rate of growth.”",
+        "asOf": "2024-06-14"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Shave once and the hair grows back thicker and darker.”",
+          "question": "Does shaving make hair grow back thicker?",
+          "answer": "No. Mayo Clinic says shaving does not change the thickness, colour or growth rate of hair.",
+          "limit": "This is about shaving only. Hair that becomes thicker or appears in new places for no clear reason is worth showing to a doctor.",
+          "points": [
+            "Shaving does not change how thick, dark or fast hair grows.",
+            "If hair really is thicker or growing in new places, a doctor can check why."
+          ]
+        },
+        "hi": {
+          "claim": "“एक बार शेव करो तो बाल मोटे और काले उगते हैं।”",
+          "question": "क्या शेव करने से बाल मोटे उगते हैं?",
+          "answer": "नहीं। मेयो क्लिनिक के अनुसार शेव करने से बालों की मोटाई, रंग या बढ़ने की रफ़्तार नहीं बदलती।",
+          "limit": "यह बात सिर्फ शेव करने की है। अगर बिना साफ वजह के बाल मोटे हो रहे हों या नई जगह उग रहे हों, तो डॉक्टर को दिखाना अच्छा है।",
+          "points": [
+            "शेव करने से बालों की मोटाई, रंग या रफ़्तार नहीं बदलती।",
+            "बाल सच में मोटे हो रहे हों या नई जगह उग रहे हों, तो डॉक्टर कारण देख सकते हैं।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C41",
+      "version": "0.1",
+      "topic": "burn-remedies",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Putting toothpaste, butter, ghee, oil, ice or cream on a burn heals or soothes it.",
+        "excludes": "Aloe vera on burns; sunburn; scars from old burns; one person’s own burn."
+      },
+      "source": {
+        "title": "NHS, UK · Burns and scalds",
+        "section": "Treating burns and scalds",
+        "url": "https://www.nhs.uk/conditions/burns-and-scalds/treatment/",
+        "quote": "“Hold the burn or scald under cool running water for 20 minutes.” “do not put any creams, oils or butter on burns or scalds”",
+        "asOf": "2026-03-31"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Put toothpaste or ghee on a burn straight away.”",
+          "question": "Should you put toothpaste, butter or oil on a burn?",
+          "answer": "No. The UK’s NHS says to hold the burn under cool running water for 20 minutes, as soon as possible, and not to put creams, oils or butter on it. An NHS burns network also says no toothpaste or ice.",
+          "limit": "Go to hospital for a burn that is large or deep, on the face or genitals, or from a chemical or electricity. In India, call 112 in an emergency.",
+          "points": [
+            "Cool the burn under cool running water for 20 minutes, as soon as possible.",
+            "Do not put toothpaste, butter, oil, cream or ice on it."
+          ]
+        },
+        "hi": {
+          "claim": "“जलने पर तुरंत टूथपेस्ट या घी लगाओ।”",
+          "question": "क्या जलने पर टूथपेस्ट, मक्खन या तेल लगाना चाहिए?",
+          "answer": "नहीं। ब्रिटेन की स्वास्थ्य सेवा NHS के अनुसार जली हुई जगह को जल्दी से जल्दी 20 मिनट तक ठंडे बहते पानी के नीचे रखें, और उस पर क्रीम, तेल या मक्खन न लगाएँ। NHS का एक बर्न नेटवर्क टूथपेस्ट और बर्फ़ के लिए भी मना करता है।",
+          "limit": "अगर जला हुआ हिस्सा बड़ा या गहरा हो, चेहरे या गुप्तांग पर हो, या केमिकल या बिजली से जला हो, तो अस्पताल जाएँ। भारत में आपात स्थिति में 112 पर कॉल करें।",
+          "points": [
+            "जली हुई जगह को जल्दी से जल्दी 20 मिनट तक ठंडे बहते पानी के नीचे रखें।",
+            "उस पर टूथपेस्ट, मक्खन, तेल, क्रीम या बर्फ़ न लगाएँ।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C42",
+      "version": "0.1",
+      "topic": "lice-hygiene",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Only dirty people or dirty hair get head lice (joon).",
+        "excludes": "How to remove lice; scabies, which is card C30; dandruff; one person’s own lice."
+      },
+      "source": {
+        "title": "US CDC · About Head Lice",
+        "section": "How it spreads",
+        "url": "https://www.cdc.gov/lice/about/head-lice.html",
+        "quote": "“Getting head lice is not related to cleanliness of you or your environment.”",
+        "asOf": "2024-06-04"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Only people who do not wash their hair get lice.”",
+          "question": "Do lice mean someone is dirty?",
+          "answer": "No. The US CDC says getting head lice is not related to how clean you or your surroundings are. They spread mainly by direct contact with the hair of someone who has them.",
+          "limit": "This does not say how to treat lice. A pharmacist or doctor can advise, especially for a child.",
+          "points": [
+            "Head lice are not related to cleanliness.",
+            "They spread mainly through direct hair-to-hair contact."
+          ]
+        },
+        "hi": {
+          "claim": "“जूँ उन्हीं को होती हैं जो बाल नहीं धोते।”",
+          "question": "क्या जूँ होने का मतलब गंदगी है?",
+          "answer": "नहीं। अमेरिकी संस्था CDC के अनुसार जूँ होने का आपकी या आपके आसपास की सफ़ाई से संबंध नहीं है। ये मुख्य रूप से उस व्यक्ति के बालों से सीधे संपर्क से फैलती हैं जिसे जूँ हैं।",
+          "limit": "इससे यह पता नहीं चलता कि जूँ का इलाज कैसे करें। फ़ार्मासिस्ट या डॉक्टर सलाह दे सकते हैं, खासकर बच्चे के लिए।",
+          "points": [
+            "जूँ का सफ़ाई से संबंध नहीं है।",
+            "ये मुख्य रूप से बालों के सीधे संपर्क से फैलती हैं।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C43",
+      "version": "0.1",
+      "topic": "kajal-lead",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Kajal, kohl or surma is safe, or good for the eyes, because it is natural, traditional or homemade.",
+        "excludes": "Kajal looks, shades or smudging; using it on a baby; other natural products, which are card C10."
+      },
+      "source": {
+        "title": "US FDA · Kohl, Kajal, Al-Kahal, Surma, Tiro, Tozali, or Kwalli",
+        "section": "Beware of Lead Poisoning",
+        "url": "https://www.fda.gov/cosmetics/cosmetic-products/kohl-kajal-al-kahal-surma-tiro-tozali-or-kwalli-any-name-beware-lead-poisoning",
+        "quote": "“Kohl, kajal, al-Kahal, surma, tiro, tozali, and kwalli often contain high levels of lead.”",
+        "asOf": "2022-02-28"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Kajal and surma are traditional, so they are good for your eyes.”",
+          "question": "Are traditional kajal and surma safe?",
+          "answer": "You cannot assume so. The US FDA says kohl, kajal and surma often contain high levels of lead. High lead exposure is linked to anaemia, kidney problems and brain damage.",
+          "limit": "“Often” is not always, and this cannot tell you what is in one product. It describes US rules, not Indian ones. Lead is a special danger for children, so ask a doctor if a child has used it.",
+          "points": [
+            "Kajal and surma often contain high levels of lead, so “traditional” does not mean safe.",
+            "This cannot tell you whether one particular product contains lead."
+          ]
+        },
+        "hi": {
+          "claim": "“काजल और सुरमा पुराने ज़माने से हैं, आँखों के लिए अच्छे हैं।”",
+          "question": "क्या पारंपरिक काजल और सुरमा सुरक्षित हैं?",
+          "answer": "ऐसा मान नहीं सकते। अमेरिकी संस्था FDA के अनुसार काजल और सुरमा में अक्सर सीसा (लेड) की मात्रा ज़्यादा होती है। ज़्यादा सीसे का संबंध खून की कमी, गुर्दे की परेशानी और दिमाग को नुकसान से है।",
+          "limit": "“अक्सर” का मतलब हमेशा नहीं है, और इससे किसी एक प्रोडक्ट के बारे में पता नहीं चलता। यह अमेरिका के नियम बताता है, भारत के नहीं। सीसा बच्चों के लिए खास तौर पर खतरनाक है, इसलिए बच्चे को लगाया हो तो डॉक्टर से पूछें।",
+          "points": [
+            "काजल और सुरमा में अक्सर सीसा ज़्यादा होता है, इसलिए पारंपरिक होने का मतलब सुरक्षित होना नहीं है।",
+            "इससे पता नहीं चलता कि किसी एक प्रोडक्ट में सीसा है या नहीं।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C44",
+      "version": "0.1",
+      "topic": "black-henna",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Black henna (kali mehndi) or instant dark mehndi on the skin is safe or just natural.",
+        "excludes": "Ordinary brown mehndi; henna or dye for hair; tattoos; a person already having a reaction."
+      },
+      "source": {
+        "title": "US FDA · Temporary Tattoos, Henna/Mehndi, and “Black Henna”",
+        "section": "Black henna",
+        "url": "https://www.fda.gov/cosmetics/cosmetic-products/temporary-tattoos-hennamehndi-and-black-henna-fact-sheet",
+        "quote": "PPD is “an ingredient that can cause dangerous skin reactions in some people.”",
+        "asOf": "2024-10-15"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Black mehndi is only henna, so it is safe on skin.”",
+          "question": "Is black henna safe on skin?",
+          "answer": "No. The US FDA says henna is normally brown to reddish-brown. Black henna often has a hair dye with PPD added, which can cause dangerous skin reactions in some people.",
+          "limit": "Not everyone reacts, and this cannot tell you what is in one cone. It describes US rules, not Indian ones. See a doctor if the skin blisters or swells after mehndi.",
+          "points": [
+            "Black henna often contains a hair dye with PPD, which can cause dangerous skin reactions.",
+            "Natural henna is brown or reddish-brown, not black."
+          ]
+        },
+        "hi": {
+          "claim": "“काली मेहंदी भी मेहंदी ही है, त्वचा के लिए सुरक्षित है।”",
+          "question": "क्या काली मेहंदी त्वचा के लिए सुरक्षित है?",
+          "answer": "नहीं। अमेरिकी संस्था FDA के अनुसार मेहंदी का रंग आम तौर पर भूरा या लाल-भूरा होता है। काली मेहंदी में अक्सर PPD वाली हेयर डाई मिलाई जाती है, जिससे कुछ लोगों की त्वचा पर खतरनाक रिएक्शन हो सकता है।",
+          "limit": "हर किसी को रिएक्शन नहीं होता, और इससे पता नहीं चलता कि किसी एक कोन में क्या है। यह अमेरिका के नियम बताता है, भारत के नहीं। मेहंदी के बाद छाले या सूजन हो तो डॉक्टर को दिखाएँ।",
+          "points": [
+            "काली मेहंदी में अक्सर PPD वाली हेयर डाई होती है, जिससे खतरनाक रिएक्शन हो सकता है।",
+            "असली मेहंदी का रंग भूरा या लाल-भूरा होता है, काला नहीं।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C45",
+      "version": "0.1",
+      "topic": "vitiligo-contagious",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Vitiligo or white patches (safed daag) spread by touch or sharing, or are a form of leprosy.",
+        "excludes": "Fish and milk or other food as a cause, which is card C28; psoriasis, which is card C27; treatments for vitiligo."
+      },
+      "source": {
+        "title": "IADVL · Vitiligo",
+        "section": "Myths and facts",
+        "url": "https://public.iadvl.org/vitiligo",
+        "quote": "“Vitiligo is not contagious, which means it does not spread by touch.”",
+        "asOf": null,
+        "readOn": "2026-12-25"
+      },
+      "variants": {
+        "en": {
+          "claim": "“White patches spread, so do not touch or eat with them.”",
+          "question": "Does vitiligo spread by touch?",
+          "answer": "No. IADVL, the Indian dermatologists’ association, says vitiligo is not contagious and does not spread by touching, hugging or sharing food. It says it is not related to leprosy.",
+          "limit": "White patches can have other causes, so this cannot tell you what one patch is. A dermatologist can check it.",
+          "points": [
+            "Vitiligo does not spread by touch or by sharing food.",
+            "It is not related to leprosy, but a dermatologist should check any new white patch."
+          ]
+        },
+        "hi": {
+          "claim": "“सफ़ेद दाग फैलता है, उनको मत छुओ, साथ मत खाओ।”",
+          "question": "क्या सफ़ेद दाग (विटिलिगो) छूने से फैलता है?",
+          "answer": "नहीं। भारतीय त्वचा विशेषज्ञों की संस्था IADVL के अनुसार विटिलिगो छूने, गले मिलने या साथ खाने से नहीं फैलता। उसके अनुसार इसका कुष्ठ रोग से कोई संबंध नहीं है।",
+          "limit": "सफ़ेद दाग के और भी कारण हो सकते हैं, इसलिए इससे पता नहीं चलता कि कोई एक दाग क्या है। त्वचा विशेषज्ञ देख सकते हैं।",
+          "points": [
+            "विटिलिगो छूने या साथ खाने से नहीं फैलता।",
+            "इसका कुष्ठ रोग से संबंध नहीं है, पर नया सफ़ेद दाग त्वचा विशेषज्ञ को दिखाएँ।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C46",
+      "version": "0.1",
+      "topic": "stretch-mark-oils",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Almond oil, olive oil, cocoa butter or vitamin E prevents stretch marks.",
+        "excludes": "Removing or fading stretch marks that are already there; other creams, laser or clinic treatments; oils for dry skin or hair; pregnancy questions about one person."
+      },
+      "source": {
+        "title": "American Academy of Dermatology · Stretch marks: Why they appear and how to get rid of them",
+        "section": "Home remedies",
+        "url": "https://www.aad.org/public/cosmetic/scars-stretch-marks/stretch-marks-why-appear",
+        "quote": "“In studies, neither almond oil, cocoa butter, olive oil, nor vitamin E prevented stretch marks.”",
+        "asOf": null,
+        "readOn": "2026-12-25"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Rub almond oil every day and you will not get stretch marks.”",
+          "question": "Do oils prevent stretch marks?",
+          "answer": "No. The American Academy of Dermatology says that in studies, almond oil, cocoa butter, olive oil and vitamin E did not prevent stretch marks.",
+          "limit": "This is about preventing them with these four. The page says no single treatment works for everyone. A dermatologist can explain what may make them less noticeable.",
+          "points": [
+            "In studies, almond oil, cocoa butter, olive oil and vitamin E did not prevent stretch marks.",
+            "No single treatment works for everyone, and a dermatologist can explain the options."
+          ]
+        },
+        "hi": {
+          "claim": "“रोज़ बादाम तेल लगाओ, स्ट्रेच मार्क्स नहीं होंगे।”",
+          "question": "क्या तेल लगाने से स्ट्रेच मार्क्स रुकते हैं?",
+          "answer": "नहीं। अमेरिकन एकेडमी ऑफ़ डर्मेटोलॉजी के अनुसार अध्ययनों में बादाम तेल, कोको बटर, जैतून तेल और विटामिन E से स्ट्रेच मार्क्स नहीं रुके।",
+          "limit": "यह बात इन चार चीज़ों से रोकथाम की है। पेज के अनुसार कोई एक इलाज सब पर काम नहीं करता। इन्हें हल्का करने के तरीके त्वचा विशेषज्ञ बता सकते हैं।",
+          "points": [
+            "अध्ययनों में बादाम तेल, कोको बटर, जैतून तेल और विटामिन E से स्ट्रेच मार्क्स नहीं रुके।",
+            "कोई एक इलाज सब पर काम नहीं करता, विकल्प त्वचा विशेषज्ञ बता सकते हैं।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C47",
+      "version": "0.1",
+      "topic": "tea-tree-acne",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "unsure",
+      "matcher": {
+        "covers": "Tea tree oil clears, cures or treats pimples or acne.",
+        "excludes": "Tea tree oil for dandruff, fungus or lice; swallowing it; other home remedies for acne; a person already having a reaction."
+      },
+      "source": {
+        "title": "US NIH · NCCIH · Tea Tree Oil",
+        "section": "What have we learned?",
+        "url": "https://www.nccih.nih.gov/health/tea-tree-oil",
+        "quote": "“A small amount of research suggests that tea tree oil might be helpful for acne”",
+        "asOf": "2025-04"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Tea tree oil clears pimples.”",
+          "question": "Does tea tree oil clear pimples?",
+          "answer": "It might help, but this is not proven. NCCIH, a US health agency, says only a small amount of research suggests tea tree oil might be helpful for acne.",
+          "limit": "Some people get redness or irritation from it. Never swallow it, because it can cause serious symptoms, even coma. A doctor can advise on acne that does not clear.",
+          "points": [
+            "Only a small amount of research suggests it might help acne.",
+            "It can irritate the skin and must never be swallowed."
+          ]
+        },
+        "hi": {
+          "claim": "“टी ट्री ऑयल से पिंपल ठीक हो जाते हैं।”",
+          "question": "क्या टी ट्री ऑयल से पिंपल ठीक होते हैं?",
+          "answer": "इससे मदद मिल सकती है, पर यह साबित नहीं हुआ है। अमेरिकी संस्था NCCIH के अनुसार थोड़े से शोध से ही लगता है कि टी ट्री ऑयल पिंपल में मदद कर सकता है।",
+          "limit": "कुछ लोगों को इससे लाली या जलन होती है। इसे कभी न निगलें, इससे गंभीर लक्षण और कोमा तक हो सकता है। पिंपल ठीक न हों तो डॉक्टर सलाह दे सकते हैं।",
+          "points": [
+            "थोड़े से शोध से ही लगता है कि यह पिंपल में मदद कर सकता है।",
+            "इससे त्वचा में जलन हो सकती है, और इसे कभी निगलना नहीं चाहिए।"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C48",
+      "version": "0.1",
+      "topic": "glutathione-drip",
+      "status": "internal-draft",
+      "review": "pending",
+      "verdict": "not",
+      "matcher": {
+        "covers": "Glutathione injections or drips are a proven or safe way to get fair or glowing skin.",
+        "excludes": "Glutathione tablets, creams or soap; fairness creams, which are card C9; other injections such as fillers."
+      },
+      "source": {
+        "title": "Dermatology Practical & Conceptual · Glutathione for skin lightening",
+        "section": "Conclusion",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5808366",
+        "quote": "The evidence on glutathione by injection is “minimal and contradictory”.",
+        "asOf": "2018"
+      },
+      "variants": {
+        "en": {
+          "claim": "“Glutathione drips are a safe, proven way to get fair skin.”",
+          "question": "Are glutathione drips proven and safe for fair skin?",
+          "answer": "No. A 2018 review in a dermatology journal found the evidence for glutathione injections “minimal and contradictory”, and raised concern about possible harm.",
+          "limit": "The review is from 2018, so newer studies may exist, and it does not describe Indian rules. Ask a dermatologist before any injection for skin colour.",
+          "points": [
+            "The evidence that these injections lighten skin is minimal and contradictory.",
+            "There is concern about possible harm, so ask a dermatologist before any such injection."
+          ]
+        },
+        "hi": {
+          "claim": "“ग्लूटाथायोन ड्रिप गोरा होने का सुरक्षित और पक्का तरीका है।”",
+          "question": "क्या गोरेपन के लिए ग्लूटाथायोन ड्रिप पक्का और सुरक्षित तरीका है?",
+          "answer": "नहीं। त्वचा विज्ञान की एक पत्रिका की 2018 की समीक्षा के अनुसार ग्लूटाथायोन इंजेक्शन के प्रमाण बहुत कम और एक-दूसरे से उलट हैं। उसने संभावित नुकसान को लेकर चिंता भी जताई।",
+          "limit": "यह समीक्षा 2018 की है, इसलिए नए अध्ययन हो सकते हैं, और यह भारत के नियम नहीं बताती। त्वचा के रंग के लिए कोई भी इंजेक्शन लेने से पहले त्वचा विशेषज्ञ से पूछें।",
+          "points": [
+            "इन इंजेक्शन से रंग साफ होने के प्रमाण बहुत कम और एक-दूसरे से उलट हैं।",
+            "संभावित नुकसान की चिंता है, इसलिए पहले त्वचा विशेषज्ञ से पूछें।"
+          ]
+        }
+      }
+    }
+  ]
+}

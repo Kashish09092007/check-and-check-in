@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check &amp; Check-in demo</title>
+<!--HEAD-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--day:light-dark(#fff0b8,#4d3d0c);--mid:light-dark(#ffdccf,#5a2a1c);--late:light-dark(#e3dafb,#3b2d66);--ink:light-dark(#2b1238,#f6eefb);--bg:light-dark(#edf7fd,#12182b);--card:light-dark(#fff,#1f2742);--soft:light-dark(#574a63,#c5c6dd);--line:light-dark(#c4dcea,#3b4768);--tint:light-dark(#fff,#1f2742);--pick:light-dark(#1b6aa0,#9bd8f8);--onpick:light-dark(#fff,#10203a);--alarm:#ad1c1c;--shade:0 3px 12px light-dark(#1b6aa01f,#0006);
+--yes:light-dark(#ddf5e1,#173f29);--no:light-dark(#ffe6dc,#4e281d);--maybe:light-dark(#fff2c4,#463a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.word{font-family:"Baloo 2",Mukta,"Noto Sans Devanagari",sans-serif;line-height:1.15;margin:0;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(30px,8vw,46px)}h2{font-size:24px}h3{font-size:20px}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{cursor:pointer;min-height:48px;border-radius:24px;border:2px solid var(--line);background:var(--card);padding:8px 18px;font-weight:700;text-align:start;transition:border-color .15s}
+button:hover,.btn:hover{border-color:var(--pick)}
+.btn{display:inline-flex;align-items:center;text-decoration:none}
+input,select,textarea{width:100%;min-height:48px;border-radius:18px;border:2px solid var(--line);background:var(--card);padding:9px 16px}
+textarea{min-height:84px;resize:vertical}
+label,legend{display:block;font-weight:700;padding:0;margin:0 0 6px}
+fieldset{border:0;margin:0;padding:0}
+:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+[tabindex="-1"]:focus{outline:0}
+.go,[aria-pressed=true]{background:var(--pick);color:var(--onpick);border-color:var(--pick)}
+.wide{max-width:760px;margin:auto;padding-inline:max(16px,3vw)}
+.stack{display:grid;gap:14px}
+#banner{background:var(--pick);color:var(--onpick);font-weight:500;font-size:15px;line-height:1.35;padding:8px 16px;text-align:center}
+#bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:8px}
+#bar>a{font-weight:700;text-decoration:none;font-size:18px;padding-block:10px}
+#langs{display:flex;gap:4px}#langs button{border-color:transparent;min-height:44px;padding:4px 12px}
+#langs [aria-pressed=true]{border-color:var(--pick)}
+#nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:760px;margin:auto;padding:0 max(16px,3vw)}
+#nav a{text-decoration:none;text-align:center;font-weight:700;font-size:15px;line-height:1.2;padding:8px 6px;min-height:48px;display:grid;place-items:center;border-radius:24px;border:3px solid transparent}
+#nav a:nth-child(1){background:var(--day)}#nav a:nth-child(2){background:var(--mid)}#nav a:nth-child(3){background:var(--late)}
+#nav [aria-current]{border-color:var(--pick)}
+.view{padding-block:22px 28px}
+section>.wide{display:grid;gap:14px}
+.host{display:flex;align-items:flex-start;gap:14px}.host .boond{width:72px;margin-top:4px}
+.talk{position:relative;flex:1;background:var(--card);border-radius:22px;padding:16px 18px;display:grid;gap:8px;justify-items:start;box-shadow:var(--shade)}.talk>*{max-width:100%}
+.host .talk::before{content:"";position:absolute;inset-inline-start:-9px;top:26px;width:20px;height:20px;background:inherit;border-radius:4px;transform:rotate(45deg)}.host .talk>*{position:relative}
+.talk h1{font-size:clamp(23px,6.4vw,32px);line-height:1.2}.talk h2{font-size:21px;line-height:1.25}
+.big .boond{width:clamp(92px,27vw,150px);margin:0}.big{align-items:center}.big .talk::before{top:calc(50% - 10px)}.big h1 span{display:block}.big h1 span:first-child{color:var(--pick)}
+.talk.not{background:var(--no)}.talk.supported{background:var(--yes)}.talk.unsure{background:var(--maybe)}.say{font-family:"Baloo 2",Mukta,"Noto Sans Devanagari",sans-serif;font-weight:600;text-wrap:pretty}.card p.say{font-size:clamp(21px,5.8vw,27px);line-height:1.28}
+.askForm{background:var(--card);border:2px solid var(--pick);border-radius:26px;box-shadow:var(--shade);padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.askForm label{grid-column:1/-1;margin:0 4px}.askForm input{font-size:18px;min-height:56px;border-radius:20px;background:var(--bg)}.askForm button{border-radius:20px}@media(max-width:359px){.askForm{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tiles a{background:var(--card);border-radius:22px;padding:14px 6px 12px;text-decoration:none;text-align:center;font-weight:700;font-size:15px;line-height:1.2;display:grid;justify-items:center;align-content:start;gap:8px;box-shadow:var(--shade);border:2px solid transparent;overflow-wrap:break-word}
+.tiles a:hover{border-color:var(--pick)}.tiles svg{width:58px;height:58px;padding:6px;border-radius:50%;background:var(--tile)}
+.new{border:2px dashed var(--pick);display:flex;align-items:center;gap:10px;justify-content:center;width:100%}.new b{font-size:24px;line-height:1;color:var(--pick)}.tiles .new{grid-column:1/-1;order:1}
+.soon{background:var(--late)}
+.asks{display:grid;gap:8px}.asks details{background:var(--card);border:0;border-radius:22px;box-shadow:var(--shade)}.asks summary{list-style:none;padding:12px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;border-radius:22px}.asks summary::-webkit-details-marker{display:none}.asks summary::after{content:"+";font-size:24px;line-height:1;color:var(--pick)}.asks [open]>summary::after{content:"−"}.asks details>.stack{padding:0 18px 16px}
+#answer>.said.me{font-size:18px;font-weight:500;border-radius:22px 22px 5px 22px;padding:12px 16px}
+.shelfBox{background:var(--late);border-radius:22px;padding:16px;display:grid;gap:14px}
+.help{background:var(--no);border-radius:18px;padding:12px 16px;font-weight:700}
+#q{font-size:18px}
+.small{font-size:15px;line-height:1.4}.soft{color:var(--soft)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.claim{width:100%;background:var(--card);border-color:transparent;box-shadow:var(--shade);border-radius:20px 20px 20px 6px;font-weight:400;padding:11px 14px;line-height:1.4}
+.claim:hover{border-color:var(--pick)}
+details{border-top:1px solid var(--line)}details ul{padding-bottom:16px}
+summary{cursor:pointer;padding:12px 0;font-weight:700;min-height:48px}
+summary span{float:inline-end;font-weight:400;color:var(--soft)}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--shade);padding:18px;display:grid;gap:8px;justify-items:start}
+.card>*{max-width:100%}.card p{white-space:pre-line;overflow-wrap:anywhere;font-size:18px}.card .small{font-size:15px}
+.card .word{font-size:clamp(22px,6.6vw,34px);overflow-wrap:anywhere}
+.tag{font-size:16px;line-height:1.3}
+.supported{background:var(--yes)}.not{background:var(--no)}.unsure{background:var(--maybe)}
+.alarm{background:var(--alarm);color:#fff}
+.call{display:block;width:100%;justify-self:stretch;background:#fff;color:#ad1c1c;text-align:center;font-weight:700;font-size:21px;border-radius:12px;padding:11px;text-decoration:none}
+.message{background:var(--bg);border-radius:10px;padding:12px;width:100%}
+.part{background:var(--card);border-radius:22px;box-shadow:var(--shade);padding:16px 18px;display:grid;gap:6px}
+.find a{display:block;padding:9px 0}
+.points li{list-style:disc;margin-inline-start:20px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.go{justify-content:center;text-align:center}
+#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));row-gap:14px}
+#shelf button{border:0;border-radius:0;border-bottom:9px solid var(--ink);background:none;color:var(--ink);padding:0 4px;display:grid;justify-items:center;align-content:end}
+#shelf svg{height:88px;width:66px;display:block;transform-origin:50% 100%;transition:transform .2s}
+#shelf [aria-pressed=true] svg{transform:rotate(-12deg)}
+#shelf span{order:-1;font-size:15px;line-height:1.2;text-align:center;padding:4px 7px;margin-bottom:9px;border-radius:7px;overflow-wrap:anywhere}
+#shelf [aria-pressed=true] span{background:var(--pick);color:var(--onpick)}
+.step{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0;border-top:1px solid var(--ink)}
+.step input,.step button{grid-column:1/-1}
+#fitSteps label{display:flex;gap:12px;align-items:center;min-height:44px;margin:0;font-weight:400}
+#fitSteps input{width:22px;height:22px;min-height:22px;flex:none;accent-color:var(--pick)}
+.bar{margin-block:10px}.track{display:flex;gap:8px;align-items:center;line-height:1.2}
+.track div{height:18px;background:var(--late);border-radius:0 4px 4px 0;flex:none}.mine .track div{background:var(--pick)}.mine{font-weight:700}
+.learn{display:grid;gap:8px;padding-inline-start:0}.learn li{padding:12px 14px;border-radius:12px;font-weight:700}
+.learn li:nth-child(1){background:var(--day)}.learn li:nth-child(2){background:var(--mid)}.learn li:nth-child(3){background:var(--late)}
+.tap{display:inline-block;padding:12px 14px;margin:-12px -12px}
+input[type=file]{padding:9px}button:disabled{opacity:.55;cursor:default}q{font-weight:700}
+footer{padding-block:18px 96px;color:var(--soft);font-size:16px;margin-top:10px}
+footer .wide{display:grid;gap:8px}
+.boond{display:block;height:auto;flex:none}.boond .eyes{transform-origin:50px 66px;animation:blink 5s infinite}
+.boond:not([data-mood=happy]) .m-happy,.boond:not([data-mood=think]) .m-think,.boond:not([data-mood=serious]) .m-serious,.boond[data-mood=serious] .cheeks{display:none}
+.boond[data-mood=think]{animation:sway 1.4s ease-in-out infinite}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}@keyframes sway{50%{transform:translateY(-4px) rotate(5deg)}}
+@media(max-width:759px){#boondOpen span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#boondOpen{padding:4px 10px!important}}
+#boondOpen{position:fixed;inset-block-end:14px;inset-inline-end:14px;z-index:5;display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:999px;padding:4px 16px 4px 10px;box-shadow:0 4px 14px #0004}
+#boondOpen svg{width:42px}
+#boond{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:none;height:min(92dvh,720px);max-height:none;z-index:6;border:0;border-radius:20px 20px 0 0;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 0 30px #0006}
+#boond[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#boond::backdrop{background:#2b123899}
+#boond header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--late);border-radius:20px 20px 0 0}
+#boond header svg{width:54px}#boond header div{flex:1}#boond header p{font-size:15px;line-height:1.3}#boondShut{min-width:48px;text-align:center;border-color:transparent}
+#boondLog{overflow-y:auto;padding:14px;display:grid;gap:12px;align-content:start}
+.said{background:var(--tint);border-radius:4px 16px 16px 16px;padding:12px 14px;display:grid;gap:10px;justify-items:start;max-width:94%;overflow-wrap:anywhere}.said>*{max-width:100%}
+.said.me{background:var(--pick);color:var(--onpick);border-radius:16px 16px 4px 16px;justify-self:end;display:block}
+.said .card{padding:14px}.said .card p{font-size:17px}
+.found{display:grid;gap:6px;justify-items:start;background:var(--bg);border-radius:12px;padding:12px}.found>*{max-width:100%}.found.supported{background:var(--yes)}.found.not{background:var(--no)}.found.unsure{background:var(--maybe)}.found a{padding-block:8px}
+.ask{display:grid;gap:8px;justify-items:start;width:100%;background:var(--tint);border-radius:10px;padding:12px}.ask button{min-height:44px;padding:5px 12px}
+.mini{min-height:44px;padding:5px 14px;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;font-weight:500;font-size:16px;line-height:1.25;padding:5px 12px;background:var(--bg)}
+#buyType button,#reasons button{background:var(--card);font-weight:700}.chips [aria-pressed=true],#buyType [aria-pressed=true],#reasons [aria-pressed=true]{background:var(--pick);border-color:var(--pick)}
+#boondFoot{border-top:1px solid var(--line);padding:10px 14px 14px;display:grid;gap:8px}#boondFoot label{margin-bottom:4px}
+#boondForm>div{display:flex;gap:8px}#boondSend{flex:none}
+#boondChips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding:4px 14px 6px;scrollbar-width:thin}#boondChips button{flex:none;white-space:nowrap}
+.away{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:760px){#boond{inset:auto 16px 16px auto;margin:0;width:400px;height:min(86dvh,680px);border-radius:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<p id="banner" role="note" data-t="banner"></p>
+<div class="wide" id="bar"><a href="#start" data-t="name"></a><div id="langs"><button id="en" lang="en" type="button">English</button><button id="hi" lang="hi" type="button">हिन्दी</button></div></div>
+<nav id="nav"><a href="#check" data-t="s1"></a><a href="#buy" data-t="s2"></a><a href="#later" data-t="s3"></a></nav>
+<main>
+<section id="v-start" tabindex="-1">
+<div class="wide view"><div id="welcome" hidden></div>
+<div class="host big"><i data-boond></i><div class="talk"><h1><span data-t="hostHi"></span> <span data-t="hostAsk"></span></h1></div></div>
+<form id="hostForm" class="askForm"><label for="hostQ" data-t="hostType"></label><input id="hostQ" maxlength="400" autocomplete="off" enterkeyhint="send"><button class="go" data-t="hostGo"></button></form>
+<p class="small soft" id="hostNote"></p>
+<h2 data-t="topicsTitle"></h2><div class="tiles" data-tiles></div>
+<div class="talk soon"><h2 data-t="soonTitle"></h2><p data-t="soonText"></p><a class="btn" href="#later" data-t="soonGo"></a></div>
+<p class="small soft" data-t="homeTitle"></p>
+<details id="home" hidden><summary data-t="homeAdd"></summary><div class="stack"><p data-t="homeAddText"></p><div><button id="add2home" type="button" data-t="homeAddGo" hidden></button></div><div id="howTo" class="stack"><p data-t="homeAndroid"></p><p data-t="homeIphone"></p></div></div></details>
+<p><a href="#brand" data-t="brandGo"></a></p></div>
+</section>
+
+<section id="v-check" tabindex="-1" hidden>
+<div class="wide view"><div id="ask" class="stack"><div class="host"><i data-boond></i><div class="talk"><h1 data-t="checkTitle"></h1></div></div>
+<div><label for="q" data-t="ask"></label><input id="q" type="text" maxlength="600" autocomplete="off" enterkeyhint="search"></div>
+<p class="small soft"><span data-t="private"></span></p></div>
+<div id="found" class="stack" aria-live="polite"></div><div id="answer" class="stack"></div>
+<div id="browse" class="stack"><h2 data-t="browse"></h2><div class="tiles" data-tiles></div></div></div>
+</section>
+
+<section id="v-buy" tabindex="-1" hidden>
+<div class="wide view"><div class="host"><i data-boond></i><div class="talk"><h1 data-t="buyHost"></h1><p id="buyClaim" class="small soft"></p></div></div>
+<fieldset><legend data-t="buyWhat"></legend><div id="buyType" class="chips"></div></fieldset>
+<fieldset id="buyAsk"><legend data-t="buyTitle"></legend><p class="small soft" data-t="buyText"></p><div id="buyOpts" class="opts"></div></fieldset>
+<div id="buyOut" class="stack" aria-live="polite"></div></div>
+</section>
+
+<section id="v-later" tabindex="-1" hidden>
+<div class="wide view"><div class="host"><i data-boond></i><div class="talk"><h1 data-t="fuTitle"></h1><p data-t="fuText"></p><p id="fuFrom" class="small soft"></p></div></div>
+<div class="shelfBox"><div id="shelf" role="group"></div><div><button id="whole" type="button" data-t="whole"></button></div>
+<details id="edit"><summary data-t="edit"></summary><p class="small" data-t="editText"></p><div id="steps"></div><button id="add" type="button" data-t="add"></button></details></div>
+<div class="stack">
+<fieldset id="stillBox"><legend data-t="still"></legend><div id="still" class="two"></div></fieldset>
+<fieldset id="whyBox"><legend data-t="why"></legend><div id="reasons" class="chips"></div></fieldset>
+<div id="timeAsk" class="opts"></div>
+<div id="timeBox" class="stack"></div>
+<div id="backBox"><label for="back" data-t="backQ"></label><select id="back"><option value="yes"></option><option value="no"></option></select></div>
+<fieldset id="fit"><legend data-t="fit"></legend><div id="fitSteps"></div></fieldset>
+<fieldset><legend data-t="alsoTitle"></legend><div id="first" class="opts"></div></fieldset>
+<p class="help"><a href="tel:112" data-t="danger"></a></p>
+<details id="ownBox"><summary data-t="ownWords"></summary><div><label for="said" data-t="said"></label><textarea id="said" maxlength="600" aria-describedby="saidNote"></textarea><p id="saidNote" class="small soft" data-t="saidNote"></p></div></details>
+<div id="early" class="stack" role="alert"></div>
+<button id="show" class="go" type="button" data-t="show"></button><p id="status" role="status"></p>
+<div id="result" class="stack" hidden><div class="host"><i data-boond></i><div class="talk"><h2 id="resTitle" tabindex="-1" data-t="resTitle"></h2></div></div><div id="answers" class="stack"></div><p id="copied" class="small" role="status"></p>
+<div class="row"><button id="again" type="button" data-t="again"></button><a class="btn" href="#brand" data-t="brandGo"></a></div></div>
+</div></div>
+</section>
+
+<section id="v-brand" tabindex="-1" hidden>
+<div class="wide view"><h1 data-t="brandTitle"></h1><p data-t="brandText"></p>
+<ul class="learn"><li data-t="b1"></li><li data-t="b2"></li><li data-t="b3"></li></ul>
+<p><b data-t="made"></b></p><div><label for="type" data-t="chartType"></label><select id="type"></select></div>
+<div id="chart"></div><p id="chartNote" class="small soft"></p></div>
+</section>
+</main>
+<footer><div class="wide"><p><span data-t="emergency"></span> <a class="tap" href="tel:112"><b>112</b></a></p><p data-t="urgentNote"></p><details><summary data-t="about"></summary><p data-t="aboutText"></p></details></div></footer>
+<button id="boondOpen" type="button"><svg class="boond" data-mood="happy" viewBox="0 0 100 112" aria-hidden="true"><path d="M20 78C8 74 5 64 8 57M80 78c12-4 15-14 12-21" fill="none" stroke="#2f9bd6" stroke-width="7" stroke-linecap="round"/><path d="M50 4c3 0 5 3 7 7 9 18 29 34 29 58a36 36 0 0 1-72 0C14 45 34 29 43 11c2-4 4-7 7-7z" fill="#6cc8f2"/><path d="M27 62c1-11 8-20 14-28" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/><g class="eyes" fill="#2b1238"><ellipse cx="37" cy="66" rx="5.5" ry="7"/><ellipse cx="63" cy="66" rx="5.5" ry="7"/><circle cx="39" cy="63" r="2" fill="#fff"/><circle cx="65" cy="63" r="2" fill="#fff"/></g><g class="cheeks" fill="#ff8fa6"><ellipse cx="26" cy="78" rx="6" ry="4"/><ellipse cx="74" cy="78" rx="6" ry="4"/></g><path class="m-happy" d="M41 78c3 9 15 9 18 0z" fill="#8f1d3f"/><circle class="m-think" cx="50" cy="82" r="4" fill="#2b1238"/><path class="m-serious" d="M43 82h14" stroke="#2b1238" stroke-width="4" stroke-linecap="round"/></svg><span></span></button>
+<dialog id="boond" aria-labelledby="boondTitle"><header><svg class="boond" data-mood="happy" viewBox="0 0 100 112" aria-hidden="true"><path d="M20 78C8 74 5 64 8 57M80 78c12-4 15-14 12-21" fill="none" stroke="#2f9bd6" stroke-width="7" stroke-linecap="round"/><path d="M50 4c3 0 5 3 7 7 9 18 29 34 29 58a36 36 0 0 1-72 0C14 45 34 29 43 11c2-4 4-7 7-7z" fill="#6cc8f2"/><path d="M27 62c1-11 8-20 14-28" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/><g class="eyes" fill="#2b1238"><ellipse cx="37" cy="66" rx="5.5" ry="7"/><ellipse cx="63" cy="66" rx="5.5" ry="7"/><circle cx="39" cy="63" r="2" fill="#fff"/><circle cx="65" cy="63" r="2" fill="#fff"/></g><g class="cheeks" fill="#ff8fa6"><ellipse cx="26" cy="78" rx="6" ry="4"/><ellipse cx="74" cy="78" rx="6" ry="4"/></g><path class="m-happy" d="M41 78c3 9 15 9 18 0z" fill="#8f1d3f"/><circle class="m-think" cx="50" cy="82" r="4" fill="#2b1238"/><path class="m-serious" d="M43 82h14" stroke="#2b1238" stroke-width="4" stroke-linecap="round"/></svg><div><h2 id="boondTitle"></h2><p id="boondSub"></p></div><button id="boondShut" type="button">✕</button></header>
+<div id="boondLog" role="log" tabindex="0" aria-labelledby="boondTitle"></div>
+<div id="boondFoot"><p id="boondWait" class="small" role="status" hidden></p><div id="boondChips" class="chips"></div>
+<form id="boondForm"><label for="boondQ" id="boondAsk"></label><div><input id="boondQ" maxlength="400" autocomplete="off" enterkeyhint="send"><button id="boondSend" class="go"></button></div></form>
+<p id="boondNote" class="small soft"></p></div></dialog>
+<script>
+/*BUNDLE*/
+{
+const $ = id => document.getElementById(id)
+document.querySelectorAll('[data-boond]').forEach(e => e.replaceWith($('boondOpen').querySelector('svg').cloneNode(true)))
+const byId = Object.fromEntries(DATA.cards.map(c => [c.id.toLowerCase(),c])), search = searchIndex(DATA.cards)
+const esc = s => String(s).replace(/[&<>"']/g,c => '&#'+c.charCodeAt(0)+';')
+const day = d => [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+const expired = day(new Date()) >= DATA.until, KEY = 'claim-follow-up'
+const start = () => [{type:'cleanser',name:'',time:'both'},{type:'moisturizer',name:'',time:'evening'},{type:'sunscreen',name:'',time:'morning'}]
+const newTrip = () => ({card:null,type:'',buy:null,due:null,goal:''})
+let lang = 'en', timer, trip = newTrip(), steps = start(), step = null, still = null, picked = [], special = null, keep = [], answers = [], counted = [], carried = '', goal = '', used = '', unseen = false
+let live = null // Filled in only by the PC version, live.js.
+const store = {get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}}
+if (store.get('claim-lang') === 'hi') lang = 'hi'
+
+const T = () => DATA.words[lang]
+const reasonText = r => lang === 'hi' ? T().reasons[r] : REASONS[r]
+const fill = (s,p,d,w) => s.replace(/\{p\}/g,() => p).replace(/\{d\}/g,() => d).replace(/\{w\}/g,() => w)
+const typeName = type => lang === 'hi' ? T().types[type] : T().types[type].toLowerCase()
+const showDate = iso => {const [y,m,d] = iso.split('-').map(Number); return new Date(y,m-1,d).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN',{day:'numeric',month:'long',year:'numeric'})}
+const link = (url,text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`
+const node = (tag,text = '',cls = '') => {const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e}
+const button = (text,act,on) => {const e = node('button',text); e.type = 'button'; e.onclick = act; if (on !== undefined) e.setAttribute('aria-pressed',on); return e}
+async function copy(text,box,out) {
+  try {await navigator.clipboard.writeText(text); out.textContent = T().copied}
+  catch {getSelection().selectAllChildren(box); out.textContent = T().copyFail}
+}
+
+// 1. Check a claim
+const claimButton = id => `<li><button type="button" class="claim" data-go="${id.toLowerCase()}">${esc(byId[id.toLowerCase()].claim[lang])}</button></li>`
+const eyeHtml = text => productInEye(text) ? `<div class="card alarm"><p>${esc(T().eye)}</p>${link('https://www.mayoclinic.org/first-aid/first-aid-eye-emergency/basics/art-20056647',T().eyeSource)}</div>` : ''
+const callHtml = () => `<a class="call" href="tel:112">${esc(T().call)}</a>`
+function findHtml() {
+  const f = T().find
+  return `<div class="part find"><h2>${esc(f.open)}</h2>
+<div><b>${esc(f.govTitle)}</b><p>${esc(f.gov)}</p>${link('https://www.google.com/maps/search/?api=1&query=government+hospital+dermatology+department',f.govMap)}${link('https://ors.gov.in/orsportal/',f.govBook)}</div>
+<div><b>${esc(f.teleTitle)}</b><p>${esc(f.tele)}</p>${link('https://esanjeevani.mohfw.gov.in/',f.teleLink)}</div>
+<div><b>${esc(f.nearTitle)}</b><p>${esc(f.near)}</p>${link('https://www.google.com/maps/search/?api=1&query=dermatologist',f.nearMap)}${link('https://www.nmc.org.in/information-desk/indian-medical-register/',f.nearCheck)}</div>
+<p class="small soft">${esc(f.note)}</p></div>`
+}
+// When to expect a change. Every time shown comes from a named source, in timing.json.
+const goalsFor = type => DATA.time.allowed[type] || []
+const defaultGoal = (type,id) => DATA.time.defaults.cards[id] || DATA.time.defaults.types[type] || ''
+const timeOf = g => DATA.time.goals[expired ? 'none' : g] || DATA.time.goals.none
+function goalPicker(type,value,change) {
+  const w = T().time, s = node('select')
+  s.append(new Option(w.pickGoal,''),...goalsFor(type).map(g => new Option(w.goal[g],g)))
+  s.value = value; s.onchange = () => change(s.value); return s
+}
+function field(id,text,select) {const box = node('div'), label = node('label',text); label.htmlFor = select.id = id; box.append(label,select); return box}
+const sourceHtml = s => `<p lang="en" class="small">${esc(s.quote)}</p>`+link(s.url,s.title+' ↗')+`<span class="small soft">${esc(s.asOf ? T().asOf+' '+s.asOf : T().noDate+' '+s.readOn)}</span>`
+// When not to wait. It has its own source where the page about the time does not say it.
+function addSooner(box,g) {
+  const text = T().time.sooner[g], from = DATA.time.goals[g].soonerSource
+  if (text) box.append(node('b',text))
+  if (from) box.insertAdjacentHTML('beforeend',sourceHtml(from))
+}
+function timePart(id,type,value,change) {
+  const w = T().time, box = node('div','','part'), g = value && (expired ? 'none' : value), {source} = timeOf(g)
+  box.append(node('h3',w.title),field(id,w.goalLabel,goalPicker(type,value,change)))
+  if (!g) return box
+  box.append(node('p',w.about[g]))
+  addSooner(box,g)
+  box.append(node('p',w.stop))
+  if (source) {box.insertAdjacentHTML('beforeend',sourceHtml(source)); box.append(node('p',w.general,'small soft'))}
+  return box
+}
+// The emergency check comes before anything else, on this device.
+function drawFound() {
+  if (live) return live.found()
+  const t = T(), text = $('q').value.trim(), urgent = text && looksUrgent(text), personal = text && !urgent && looksPersonal(text)
+  $('browse').hidden = Boolean(urgent || personal || expired)
+  let html = ''
+  if (urgent) html = eyeHtml(text)+`<div class="card alarm"><p>${esc(t.urgentText)}</p>${callHtml()}</div>`
+  else if (personal) html = hostHtml(`<p>${esc(t.personal)}</p>`,'card')+findHtml()
+  else if (expired) html = `<div class="card"><p>${esc(t.expired)}</p></div>`
+  else if (text.length > 1) {
+    const ids = search(text)
+    html = ids.length ? `<h2>${esc(t.pick)}</h2><ul>${ids.map(claimButton).join('')}</ul><div><button type="button" data-go="new">${esc(t.none)}</button></div>`
+      : hostHtml(`<p>${esc(t.nothing)}</p><button type="button" class="go" data-heard>${esc(t.nothingGo)}</button>`)
+  }
+  $('found').innerHTML = html
+}
+// One question that opens its answer. Only one is open at a time, so the page never turns into a report.
+const tapAsk = (id,ask,html) => `<details name="more" id="${id}"><summary>${esc(ask)}</summary><div class="stack">${html}</div></details>`
+const BOOND = $('boondOpen').querySelector('svg').outerHTML
+const hostHtml = (html,cls = '') => `<div class="host">${BOOND}<div class="talk ${cls}">${html}</div></div>`
+let topic = '' // The last topic tapped.
+const topicOf = id => DATA.topics[topic]?.includes(id) ? topic : Object.keys(DATA.topics).find(k => DATA.topics[k].includes(id))
+function answerHtml(card) {
+  const t = T(), back = `<button type="button" data-go="check">${esc(t.back)}</button>`
+  if (expired) return hostHtml(`<p>${esc(t.expired)}</p>`,'card')+`<div class="row">${back}</div>`
+  // Something we have no answer for gets a thank you first, then the advice.
+  const thanks = location.hash === '#new' ? `<p class="say">${esc(B().newThanks)}</p>` : ''
+  if (!card) return hostHtml(thanks+`<div class="word">${esc(t.verdict.nocard)}</div><p>${esc(t.nocard)}</p>`,'card')+findHtml()+`<div class="row">${back}</div>`
+  const s = card.source, seen = DATA.show[card.id] || [], from = topicOf(card.id)
+  return `<div class="said me"><span class="away">${esc(t.heard)}: </span>${esc(card.claim[lang])}</div>
+${hostHtml(`<b class="tag">${{supported:'✓',not:'✕',unsure:'?'}[card.verdict]} ${esc(t.verdict[card.verdict])}</b><p class="say">${esc(DATA.lead[card.id][lang])}</p>${seen.map(k => `<p>${esc(card[k][lang])}</p>`).join('')}<b class="small">${esc(t.draft)}</b>`,'card '+card.verdict)}
+<div class="asks">${seen.includes('answer') ? '' : tapAsk('why',t.q_why,`<p>${esc(card.answer[lang])}</p>`)}
+${seen.includes('limit') ? '' : tapAsk('mind',t.q_limit,`<p>${esc(card.limit[lang])}</p>`)}
+${tapAsk('from',t.q_source,`<p lang="en">${esc(s.quote)}</p>${link(s.url,s.title+' · '+s.section+' ↗')}<span class="small soft">${esc(s.asOf ? t.asOf+' '+s.asOf : t.noDate+' '+s.readOn)}</span><p class="small soft">${esc(t.scope)}</p>`)}
+${card.id in DATA.buy ? tapAsk('change',t.time.title,'<div id="when"></div>') : ''}
+${tapAsk('tell',t.q_tell,`<p>${esc(t.explainHow)}</p><ul class="points">${card.points[lang].map(p => `<li>${esc(p)}</li>`).join('')}</ul>`)}</div>
+<div class="row">${card.id in DATA.buy ? `<a class="btn go" href="#buy">${esc(t.buyGo)}</a><a class="btn" href="#later">${esc(t.buyLater)}</a>` : ''}<button type="button" data-go="t-${from}">${esc(fill(t.topicBack,t.topics[from]))}</button>${back}</div>`
+}
+const newHtml = () => `<button type="button" class="new" data-new><b aria-hidden="true">+</b> ${esc(T().newGo)}</button>`
+// A topic: what people hear about it, then questions for Boond.
+function topicHtml(k) {
+  const t = T(), ids = DATA.topics[k], claims = ids.filter(id => !DATA.ask[id]), asks = ids.filter(id => DATA.ask[id]), list = some => `<ul>${some.map(claimButton).join('')}</ul>`
+  return hostHtml(`<h1>${esc(t.topicSay[k])}</h1>`)+`<form class="askForm"><label for="topicQ">${esc(t.hostType)}</label><input id="topicQ" maxlength="400" autocomplete="off" enterkeyhint="send"><button class="go">${esc(t.hostGo)}</button></form><p class="small soft">${esc(askAI ? B().live.privacy : B().privacy)}</p><h2>${esc(t.topicPick)}</h2>`+list(claims.slice(0,5))+newHtml()
+    +(claims.length > 5 ? `<details><summary>${esc(t.topicMore)}</summary>${list(claims.slice(5))}</details>` : '')
+    +(asks.length ? `<h2>${esc(t.topicQ)}</h2><div class="chips">${asks.map(id => `<button type="button" data-ask="${id}">${esc(DATA.ask[id][lang])}</button>`).join('')}</div>` : '')
+    +`<div class="row"><button type="button" data-go="check">${esc(t.back)}</button></div>`
+}
+// Small fixed drawings for the topics.
+const ink = 'fill="none" stroke="#2b1238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"', face = '<circle cx="24" cy="25" r="17" fill="#f3b88d"/><path d="M17 23v1M31 23v1M19 32c3 3 7 3 10 0" '+ink+'/>'
+const TILE = {
+  pimples:['#ffd9d2',face+'<g fill="#e5484d"><circle cx="13" cy="30" r="2.6"/><circle cx="35" cy="30" r="2.6"/><circle cx="26" cy="13" r="2.6"/></g>'],
+  spots:['#ffe3b8',face+'<g fill="#a3673f"><ellipse cx="13.500" cy="29" rx="3.500" ry="2.500"/><ellipse cx="34" cy="31" rx="4" ry="2.700"/><ellipse cx="22" cy="13" rx="3" ry="2"/></g>'],
+  dry:['#fbe6c6','<path d="M24 5c8 11 14 17 14 25a14 14 0 0 1-28 0C10 22 16 16 24 5z" fill="#fff"/><path d="M24 12l-4 8 6 4-5 7 4 5M15 28l5 1M33 28l-6 3" '+ink+'/>'],
+  hair:['#e3dafb','<path d="M8 12h32v8H8z" fill="#7a5cc4"/><path d="M11 20v14M17 20v14M23 20v14M29 20v14M35 20v14" stroke="#7a5cc4" stroke-width="3.500" stroke-linecap="round"/><path d="M14 42c4-6 8 2 13-4s8-1 9-5" '+ink+'/>'],
+  dandruff:['#d6e8ff','<path d="M7 34a17 17 0 0 1 34 0z" fill="#4b3a57"/><g fill="#fff"><circle cx="17" cy="27" r="2.200"/><circle cx="26" cy="23" r="2.200"/><circle cx="33" cy="30" r="2.200"/></g><g fill="#8fb4de"><circle cx="11" cy="41" r="2"/><circle cx="24" cy="42" r="2"/><circle cx="37" cy="40" r="2"/></g>'],
+  sun:['#fff0a8','<circle cx="24" cy="24" r="10" fill="#ff9d2e"/><path d="M24 4v5M24 39v5M4 24h5M39 24h5M10 10l3.500 3.500M34.500 34.500L38 38M38 10l-3.500 3.500M13.500 34.500L10 38" stroke="#ff9d2e" stroke-width="4" stroke-linecap="round"/>'],
+  itch:['#ffd6e4','<path d="M4 30c8-6 32-6 40 0v12H4z" fill="#f3b88d"/><g fill="#e5484d"><circle cx="16" cy="34" r="2.500"/><circle cx="24" cy="32" r="2.500"/><circle cx="31" cy="36" r="2.500"/></g><path d="M16 8v12M24 6v13M32 8v12" '+ink+'/>'],
+  home:['#d6f1d2','<path d="M8 40C8 18 22 8 41 8c0 20-10 32-27 32" fill="#4fae5b"/><path d="M8 42c4-12 11-19 21-24" '+ink+'/>'],
+  labels:['#cdeff0','<rect x="11" y="6" width="26" height="36" rx="5" fill="#fff"/><path d="M24 13l2.200 4.500 5 .7-3.600 3.500.9 4.900-4.500-2.400-4.500 2.400.9-4.900-3.600-3.500 5-.7z" fill="#ff9d2e"/><path d="M17 33h14M17 37.500h8" '+ink+'/>']
+}
+const tilesHtml = () => newHtml()+Object.entries(TILE).map(([k,[color,art]]) => `<a href="#t-${k}" style="--tile:${color}"><svg viewBox="0 0 48 48" aria-hidden="true">${art}</svg><span>${esc(T().topics[k])}</span></a>`).join('')
+
+function drawWhen(focus) {
+  if (!$('when')) return
+  $('when').replaceChildren(timePart('whenGoal',trip.type || 'other',trip.goal,g => {trip.goal = g; drawWhen(true)}))
+  if (focus) $('whenGoal').focus()
+}
+
+// 2. One question before buying
+function drawBuy() {
+  const t = T(), card = trip.card && byId[trip.card]
+  $('buyClaim').textContent = card ? t.heard+': '+card.claim[lang] : ''; $('buyClaim').hidden = !card
+  // A medicine is not something this page asks about buying.
+  const redraw = (box,act) => () => {act(); drawBuy(); $(box).querySelector('[aria-pressed=true]').focus()}
+  $('buyType').replaceChildren(...Object.keys(t.types).filter(k => k !== 'medicine').map(k => button(t.types[k],redraw('buyType',() => {trip.type = k; trip.goal = goalsFor(k).includes(trip.goal) ? trip.goal : defaultGoal(k)}),trip.type === k)))
+  $('buyAsk').hidden = !trip.type
+  $('buyOpts').replaceChildren(...['yes','near','place','unsure'].map(k => button(t['a_'+k],redraw('buyOpts',() => {trip.buy = k}),trip.buy === k)))
+  $('buyOut').replaceChildren()
+  if (!trip.type) return
+  if (!trip.buy) return
+  const [title,now] = t['r_'+trip.buy], host = node('div'), when = timePart('buyGoal',trip.type,trip.goal,g => {trip.goal = g; drawBuy(); $('buyGoal').focus()}), next = node('div','','part')
+  host.innerHTML = hostHtml(`<h2>${esc(title)}</h2><p>${esc(now)}</p>`)
+  const d = new Date(); const weeks = timeOf(trip.goal).checkIn, after = t.time.after[weeks]; d.setDate(d.getDate()+weeks*7)
+  const due = day(d), p = typeName(trip.type), rem = fill(t.remText,p,showDate(due)), remBox = node('p',rem,'message'), out = node('p','','small'), row = node('div','','row')
+  out.setAttribute('role','status'); remBox.id = 'rem'
+  row.append(button(t.save,() => {
+    trip.due = due
+    // Only the claim's number, the kind of product, the button tapped and the date are kept. Never typed words.
+    out.textContent = store.set(KEY,JSON.stringify(trip)) ? fill(t.saved,p,showDate(due)) : t.saveFail
+  }),button(t.copyRem,() => copy(rem,remBox,out)))
+  const skip = node('a',fill(t.skip,'','',after),'btn go'); skip.href = '#later'
+  next.append(node('h2',fill(t.laterTitle,'','',after)),node('p',t.laterText+' '+(timeOf(trip.goal).early ? t.time.timed : t.time.ours)),remBox,row,out)
+  $('buyOut').append(host,when,next,skip)
+}
+
+// 3. Weeks later
+const named = () => steps.map(s => ({...s,name:s.name.trim() || T().types[s.type]}))
+const goBack = () => still === 'some' || $('back').value === 'yes'
+const asksWhy = () => still === 'no' || still === 'some'
+const warning = () => steps.some(s => looksUrgent(s.name)) ? 'urgent' : safety(named(),$('said').value)
+// Puts the product from the claim or the buying question on the shelf, already picked.
+function carry() {
+  const now = [trip.card,trip.type,trip.buy].join()
+  if (!trip.type || now === carried) return
+  carried = now
+  if (step && steps[step-1]?.type === trip.type) {goal = trip.goal || goal; return}
+  let i = steps.findIndex(s => s.type === trip.type)
+  if (i < 0) i = steps.push({type:trip.type,name:'',time:'unsure'})-1
+  step = i+1; still = null; picked = []; special = null; resetTime(); goal = trip.goal || goal; hideResult()
+}
+// These answers belong to one product, so another product starts without them.
+function resetTime() {used = ''; unseen = false; goal = step ? defaultGoal(steps[step-1].type) : ''}
+function hideResult() {$('result').hidden = true; answers = []; counted = []; $('status').textContent = $('copied').textContent = ''}
+function changed() {hideResult(); early(); canShow()}
+// The next question appears when the one before it has an answer. Warning signs can be told at any time.
+function canShow() {$('show').hidden = !live && !still && !special && !$('said').value.trim() && !warning()}
+function early() {
+  const urgent = warning() === 'urgent'
+  $('early').innerHTML = urgent ? eyeHtml($('said').value) : ''
+  if (urgent) $('early').append(replyCard({route:'urgent'}))
+}
+function drawShelf() {
+  $('shelf').setAttribute('aria-label',T().fuText)
+  $('shelf').replaceChildren(...named().map((s,i) => {
+    const e = button('',() => {if (step !== i+1) {step = i+1; resetTime()} drawShelf(); drawChoices(); drawFit(); changed(); $('shelf').children[i].focus()},step === i+1)
+    e.innerHTML = '<svg viewBox="0 0 76 104" aria-hidden="true">'+ART[s.type]+'</svg>' // Fixed drawings only.
+    e.append(node('span',s.name)); return e
+  }))
+  $('whole').setAttribute('aria-pressed',step === 0)
+}
+function choose(options,value,label,change) {
+  const s = node('select'); s.append(...Object.entries(options).map(([k,v]) => new Option(v,k)))
+  s.value = value; s.setAttribute('aria-label',label); s.onchange = () => change(s.value); return s
+}
+function drawSteps() {
+  const t = T()
+  $('steps').replaceChildren(...steps.map((s,i) => {
+    const row = node('div','','step'), name = node('input'), label = t.product+' '+(i+1)
+    name.maxLength = 80; name.value = s.name; name.placeholder = t.pname; name.setAttribute('aria-label',label+' '+t.nameWord)
+    name.oninput = () => {s.name = name.value; live?.steps(); drawShelf(); drawFit(); drawTime(); changed()}
+    const gone = button(t.remove,() => {steps.splice(i,1); step = null; resetTime(); live?.steps(); drawLater(); changed(); $('add').focus()})
+    gone.setAttribute('aria-label',t.remove+': '+named()[i].name); gone.disabled = steps.length === 1
+    row.append(choose(t.types,s.type,label+' '+t.type,v => {s.type = v; if (step === i+1) resetTime(); live?.steps(); drawLater(); changed()}),choose(t.times,s.time,label+' '+t.time,v => {s.time = v; changed()}),name,gone)
+    return row
+  }))
+  $('add').hidden = steps.length >= 8
+}
+function drawChoices() {
+  const t = T(), set = (box,keys,text,on,act) => $(box).replaceChildren(...keys.map((k,i) => button(text(k),() => {if (act(k) === false) return; drawChoices(); drawFit(); changed(); $(box).children[i].focus()},on(k))))
+  set('still',['yes','some','no','never'],k => t['u_'+k],k => still === k,k => {still = k})
+  set('first',['reaction','sensitive'],k => t[k],k => special === k,k => {special = special === k ? null : k})
+  set('reasons',Object.keys(REASONS),reasonText,k => picked.includes(k),k => {
+    if (picked.includes(k)) picked = picked.filter(r => r !== k)
+    else if (picked.length === 3) {$('status').textContent = t.three; return false}
+    else picked.push(k)
+  })
+  $('stillBox').hidden = step === null && !still; $('whyBox').hidden = !asksWhy(); $('backBox').hidden = still !== 'no'
+  $('ownBox').hidden = Boolean(live); canShow()
+  drawTime()
+}
+// Asked only when no change is the problem. Not asked for a medicine, or for the whole routine.
+const asksTime = () => Boolean(step) && !isMedicine(named()[step-1]) && (still === 'yes' ? unseen : asksWhy() && picked.includes('noresult'))
+function drawTime() {
+  const w = T().time, options = {'':w.pickGoal,...w.used}
+  $('timeAsk').hidden = still !== 'yes'
+  $('timeAsk').replaceChildren(button(w.noChange,() => {unseen = !unseen; drawTime(); changed(); $('timeAsk').firstChild.focus()},unseen))
+  $('timeBox').hidden = !asksTime()
+  if ($('timeBox').hidden) return
+  const again = id => {drawTime(); changed(); $(id).focus()}
+  $('timeBox').replaceChildren(node('h3',w.askTitle),field('goalFor',w.goalLabel,goalPicker(steps[step-1].type,goal,g => {goal = g; again('goalFor')})),
+    ...(goal === 'sun' ? [] : [field('usedFor',w.usedLabel,choose(options,used,w.usedLabel,v => {used = v; again('usedFor')}))]))
+}
+// Where the person is in the time that the source gives. '' means there is no time to compare with.
+function stage() {
+  const g = timeOf(goal), weeks = DATA.time.used[used]
+  if (!asksTime() || expired) return ''
+  if (goal === 'sun') return 'sun'
+  if (!g.early || !weeks) return ''
+  return weeks[1] <= g.early ? 'early' : weeks[0] >= g.late ? 'late' : 'between'
+}
+const timing = () => ({stage:stage(),goal,used,still})
+function timeCard(a) {
+  const w = T().time, box = node('div','','card'), [title,now] = w['r_'+a.stage], product = '“'+named()[step-1].name+'”'
+  box.append(node('h3',title),node('p',now),node('p',w.about[a.goal]))
+  addSooner(box,a.goal)
+  if (a.still === 'some' && a.stage !== 'sun') box.append(node('p',w.some))
+  if (a.still === 'no') box.append(node('p',w.stopped))
+  box.append(node('p',w.stop)); box.insertAdjacentHTML('beforeend',sourceHtml(timeOf(a.goal).source))
+  const words = (a.stage === 'sun' ? w.messageSun : w.message).replace('{u}',() => w.used[a.used]).replace('{g}',() => w.goal[a.goal]).replace('{p}',() => product), text = node('p',words,'message')
+  box.append(node('b',T().msg),text,button(T().copyMsg,() => copy(words,text,$('copied')))); return box
+}
+function drawFit() {
+  const list = named()
+  keep = list.map((_,i) => i+1).filter(n => n !== step || isMedicine(list[n-1]))
+  $('fit').hidden = !(asksWhy() && step !== null && goBack() && picked.some(r => FITS.includes(r)))
+  $('fitSteps').replaceChildren(...list.map((s,i) => {
+    const label = node('label'), box = node('input'), locked = isMedicine(s)
+    box.type = 'checkbox'; box.checked = keep.includes(i+1); box.disabled = locked
+    box.onchange = () => {keep = keep.filter(n => n !== i+1); if (box.checked) keep.push(i+1); changed()}
+    label.append(box,node('span',s.name+(locked ? ' ('+T().locked+')' : ''))); return label
+  }))
+}
+function drawLater() {
+  const t = T(), card = trip.card && byId[trip.card], b = $('back').value || 'yes'
+  $('fuFrom').textContent = [card && t.fuFrom+' '+card.claim[lang],trip.buy && t.fuPlan+' '+t['a_'+trip.buy]+'.'].filter(Boolean).join(' ')
+  $('fuFrom').hidden = !$('fuFrom').textContent
+  $('back').options[0].text = t.backYes; $('back').options[1].text = t.backNo; $('back').value = b
+  $('said').placeholder = t.saidHint
+  drawShelf(); drawSteps(); drawChoices()
+  const k = keep; drawFit()
+  live?.later()
+  if (answers.length) {keep = k; [...$('fitSteps').querySelectorAll('input')].forEach((x,i) => {x.checked = keep.includes(i+1)})}
+}
+function replyCard(a) {
+  if (a.stage) return timeCard(a)
+  const t = T(), stop = a.route === 'urgent' || a.route === 'reaction', box = node('div','','card'+(stop ? ' alarm' : ''))
+  const words = a.route === 'yes' ? {title:t.yesT,now:t.yesN} : a.route === 'never' ? {title:t.neverT,now:t.neverN} : wording(named(),a,lang)
+  box.append(node('h3',words.title),node('p',words.now))
+  if (stop) box.insertAdjacentHTML('beforeend',callHtml())
+  if (words.message) {
+    const text = node('p',words.message,'message')
+    box.append(node('b',t.msg),text,button(t.copyMsg,() => copy(words.message,text,$('copied'))))
+  }
+  return box
+}
+function drawAnswers() {
+  $('answers').innerHTML = answers[0]?.route === 'urgent' ? eyeHtml($('said').value) : ''
+  $('answers').append(...answers.map(replyCard))
+  $('result').querySelector('.boond').dataset.mood = ['urgent','reaction'].includes(answers[0]?.route) ? 'serious' : 'happy'
+}
+$('show').onclick = () => {
+  const t = T(), own = warning(), list = named(), need = (text,at) => {$('status').textContent = text; at.focus()}
+  hideResult()
+  // Emergencies, then reactions, then medicines and special cases. Only then a tip.
+  const flags = [own,live?.stop(),special], stop = ['urgent','reaction'].find(f => flags.includes(f)) || flags.find(Boolean)
+  if (stop) answers = [{route:stop}]
+  else if (step === null) return need(t.needStep,$('shelf').firstChild)
+  else if (!still) return need(t.needStill,$('still').firstChild)
+  else if (!asksWhy()) {
+    const medicine = step ? isMedicine(list[step-1]) : list.some(isMedicine)
+    answers = [still !== 'yes' || !unseen ? {route:still} : medicine ? {route:'medicine'} : stage() ? {route:'yes',...timing()} : reply(list,{step,reason:'noresult'})]
+  }
+  else if (!picked.length) return need(t.needWhy,$('reasons').firstChild)
+  else {
+    answers = picked.map(reason => {
+      const a = reply(list,{step,reason},goBack())
+      return a.route === 'reply' && reason === 'noresult' && stage() ? {...a,...timing()} : a
+    })
+    if (step) counted = answers.filter(a => a.route === 'reply').map(a => a.reason)
+    const smaller = !$('fit').hidden && plan(list,keep)
+    if (smaller) answers.push(smaller)
+    answers = answers.filter((a,i) => a.route === 'reply' || answers.findIndex(b => b.route === a.route) === i)
+  }
+  if (step && counts[steps[step-1].type]) $('type').dataset.v = steps[step-1].type
+  drawAnswers(); $('result').hidden = false; $('resTitle').focus()
+}
+$('whole').onclick = () => {step = 0; resetTime(); drawShelf(); drawChoices(); drawFit(); changed()}
+$('said').oninput = () => {live?.forget(); changed()}
+$('back').onchange = () => {drawFit(); changed()}
+$('add').onclick = () => {steps.push({type:'other',name:'',time:'unsure'}); drawLater(); changed(); $('steps').lastChild.querySelector('select').focus()}
+$('again').onclick = () => {live?.reset(); carried = ''; trip = newTrip(); steps = start(); step = still = special = null; picked = []; resetTime(); $('said').value = $('q').value = ''; $('back').value = 'yes'; hideResult(); early(); location.hash = 'start'}
+
+// What a brand would learn. Made-up numbers, group totals only.
+function drawBrand() {
+  const t = T(), type = $('type').dataset.v || 'moisturizer'
+  $('type').replaceChildren(...Object.keys(counts).map(k => new Option(t.types[k],k))); $('type').value = type
+  const view = brandView(counts,type), most = view.rows[0][1], mine = step && steps[step-1]?.type === type ? counted : []
+  $('chart').replaceChildren(...view.rows.map(([r,n]) => {
+    const own = mine.includes(r), row = node('div','','bar'+(own ? ' mine' : '')), track = node('div','','track'), bar = node('div')
+    bar.style.width = `calc((100% - 44px) * ${n/most})`; track.append(bar,node('span',n))
+    row.append(node('span',reasonText(r)+(own ? ' ('+t.mine+')' : '')),track); return row
+  }))
+  $('chartNote').textContent = [view.rows.some(([r]) => mine.includes(r)) && t.counted,view.hidden && t.hidden].filter(Boolean).join(' ')
+}
+$('type').onchange = () => {$('type').dataset.v = $('type').value; drawBrand()}
+
+// Only the public website can be added to a home screen. It has a manifest, the other copies do not.
+if (document.querySelector('link[rel=manifest]') && !matchMedia('(display-mode: standalone)').matches && !navigator.standalone) {
+  let ask = null
+  $('home').hidden = false
+  addEventListener('beforeinstallprompt',e => {e.preventDefault(); ask = e; $('add2home').hidden = false; $('howTo').hidden = true})
+  addEventListener('appinstalled',() => {$('home').hidden = true})
+  $('add2home').onclick = async () => {
+    ask.prompt(); await ask.userChoice
+    // The browser allows one use of its own box, so the written steps come back.
+    ask = null; $('add2home').hidden = true; $('howTo').hidden = false
+  }
+}
+
+// A saved check-in from an earlier visit.
+function readSaved() {
+  try {
+    const s = JSON.parse(store.get(KEY))
+    return s && Object.hasOwn(T().types,s.type) && /^\d{4}-\d\d-\d\d$/.test(s.due) && (s.card === null || Object.hasOwn(byId,s.card)) && ['yes','near','place','unsure'].includes(s.buy) ? {...s,goal:goalsFor(s.type).includes(s.goal) ? s.goal : ''} : null
+  } catch {return null}
+}
+function drawWelcome() {
+  const s = readSaved(), t = T(), box = node('div','','card'), row = node('div','','row')
+  $('welcome').hidden = !s; $('welcome').replaceChildren()
+  if (!s) return
+  row.append(button(t.savedOpen,() => {trip = s; location.hash = 'later'}),button(t.forget,() => {store.del(KEY); drawWelcome(); $('v-start').focus()}))
+  box.append(node('h2',t.savedTitle),node('p',fill(t.savedLine,typeName(s.type),showDate(s.due))),row); $('welcome').append(box)
+}
+
+const VIEWS = ['start','check','buy','later','brand']
+let shownCard = null
+function render(moved) {
+  const t = T(), at = location.hash.slice(1), card = Object.hasOwn(byId,at) ? byId[at] : null, onAnswer = Boolean(card || at === 'no-card' || at === 'new')
+  const about = at.startsWith('t-') && Object.hasOwn(DATA.topics,at.slice(2)) ? at.slice(2) : ''
+  const view = onAnswer || about ? 'check' : VIEWS.includes(at) ? at : 'start'
+  document.documentElement.lang = lang
+  document.querySelectorAll('[data-t]').forEach(e => {e.textContent = t[e.dataset.t]})
+  for (const l of ['en','hi']) $(l).setAttribute('aria-pressed',l === lang)
+  $('nav').setAttribute('aria-label',t.steps)
+  VIEWS.forEach(v => {$('v-'+v).hidden = v !== view})
+  ;[...$('nav').children].forEach(a => a.hash === '#'+view ? a.setAttribute('aria-current','step') : a.removeAttribute('aria-current'))
+  // A newly opened claim starts a new trip, so an old answer is never shown beside it.
+  if (onAnswer && at !== shownCard) {shownCard = at; trip = {...newTrip(),card:card && card.id in DATA.buy ? at : null,type:card ? DATA.buy[card.id] || '' : ''}; trip.goal = trip.card ? defaultGoal(trip.type,card.id) : ''}
+  document.querySelectorAll('[data-tiles]').forEach(e => {e.innerHTML = tilesHtml()})
+  if (about) topic = about
+  if (view === 'start') {drawWelcome(); $('hostQ').placeholder = t.hostEx; $('hostNote').textContent = askAI ? B().live.privacy : B().privacy}
+  if (view === 'check') {
+    $('q').placeholder = t.example
+    drawFound(); $('ask').hidden = $('found').hidden = Boolean(onAnswer || about)
+    if (onAnswer || about) $('browse').hidden = true
+    $('answer').innerHTML = onAnswer ? answerHtml(card) : about ? topicHtml(about) : ''
+    drawWhen()
+    if (onAnswer) live?.answer(card)
+  }
+  if (view === 'buy') drawBuy()
+  if (view === 'later') {if (moved) carry(); drawLater(); early(); if (answers.length) drawAnswers()}
+  if (view === 'brand') drawBrand()
+  drawBoond(lang !== boondLang); boondLang = lang
+  if (moved) {scrollTo(0,0); $('v-'+view).focus({preventScroll:true}); readyToType()}
+}
+$('q').oninput = () => {clearTimeout(timer); timer = setTimeout(drawFound,250)}
+$('q').onkeydown = e => {if (e.key === 'Enter') {clearTimeout(timer); drawFound(); $('q').blur(); $('found').scrollIntoView({block:'start'})}}
+for (const l of ['en','hi']) $(l).onclick = () => {lang = l; store.set('claim-lang',l); render(false)}
+document.addEventListener('click',e => {
+  const go = e.target.closest('[data-go]')?.dataset.go
+  if (e.target.closest('[data-new]')) return hearNew()
+  if (e.target.closest('[data-heard]')) {openBoond(true); return askBoond($('q').value)}
+  if (go) {if (go === 'check') {$('q').value = ''; live?.clearPost()} location.hash = go}
+})
+// Typing on the first screen, or tapping a question, talks to Boond.
+document.addEventListener('submit',e => {
+  if (!e.target.matches('.askForm')) return
+  e.preventDefault()
+  const box = e.target.querySelector('input'), text = box.value.trim()
+  if (!text) return box.focus()
+  box.value = ''; openBoond(true); askBoond(text)
+})
+// Ready to type at once where there is a keyboard. On a phone this would push the screen up, so there the person taps the box.
+function readyToType() {if (matchMedia('(hover:hover) and (pointer:fine)').matches && !$('v-start').hidden) $('hostQ').focus({preventScroll:true})}
+$('answer').addEventListener('click',e => {const id = e.target.closest('[data-ask]')?.dataset.ask; if (id) {openBoond(true); tell(DATA.ask[id][lang],{draw:() => sayPicks([id])})}})
+addEventListener('hashchange',() => render(true))
+/*BOOND*/
+/*LIVE*/
+render(false); readyToType()
+}
+</script>
+</body>
+</html>

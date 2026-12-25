@@ -1,0 +1,16 @@
+{
+  "acne": {"medline": "acne", "pubmed": ["acne"], "iadvl": "acne"},
+  "dark spots": {"medline": "skin pigmentation disorders", "pubmed": ["melasma", "hyperpigmentation", "pigmentation"], "iadvl": "facial-pigmentation"},
+  "eczema": {"medline": "eczema", "pubmed": ["eczema", "atopic dermatitis"], "iadvl": "eczema"},
+  "dandruff": {"medline": "dandruff", "pubmed": ["dandruff", "seborrhoeic dermatitis", "seborrheic dermatitis"], "iadvl": "dandruff"},
+  "ringworm": {"medline": "tinea infections", "pubmed": ["ringworm", "tinea corporis", "tinea cruris", "dermatophytosis"], "iadvl": "fungal-skin-infection"},
+  "hair loss": {"medline": "hair loss", "pubmed": ["hair loss", "alopecia"], "iadvl": "hair-loss"},
+  "sun protection": {"medline": "sun exposure", "pubmed": ["sunscreen", "sunscreens", "sun protection"], "iadvl": "all-about-sunscreens"},
+  "psoriasis": {"medline": "psoriasis", "pubmed": ["psoriasis"], "iadvl": "psoriasis"},
+  "vitiligo": {"medline": "vitiligo", "pubmed": ["vitiligo"], "iadvl": "vitiligo"},
+  "hives": {"medline": "hives", "pubmed": ["urticaria"], "iadvl": "urticaria"},
+  "scabies": {"medline": "scabies", "pubmed": ["scabies"], "iadvl": "scabies"},
+  "warts": {"medline": "warts", "pubmed": ["warts"], "iadvl": "warts"},
+  "wrinkles": {"medline": "skin aging", "pubmed": ["photoaging", "wrinkles", "photodamaged skin"], "iadvl": "wrinkles"},
+  "general skin care": {"medline": "skin conditions", "pubmed": [], "iadvl": "skin-care-basics"}
+}

@@ -1,0 +1,617 @@
+{
+ "about": "The caring voice of this page. The facts, sources and limits stay in claim/, follow/, timing.json and assistant/notes.json. A line here may never say more than they do.",
+ "lead": {
+  "W1": {
+   "en": "Enjoy your swim, but please put your sunscreen on again. Water resistant only lasts for a while.",
+   "hi": "तैरने का मज़ा लें, पर सनस्क्रीन दोबारा ज़रूर लगाएँ। वॉटर रेज़िस्टेंट होने का असर कुछ ही देर रहता है।"
+  },
+  "C2": {
+   "en": "Please don’t count on extra hours in the sun. A higher number does not mean more time.",
+   "hi": "इसके भरोसे धूप में ज़्यादा देर न रुकें। बड़ा नंबर ज़्यादा समय नहीं देता।"
+  },
+  "C3": {
+   "en": "A high SPF is good, but look for one more thing on the pack: “broad spectrum”.",
+   "hi": "SPF ज़्यादा होना अच्छा है, पर पैक पर एक चीज़ और देखें: “broad spectrum”।"
+  },
+  "C4": {
+   "en": "A good start to the day! Just keep the tube with you, because your skin needs it again later.",
+   "hi": "सुबह लगाना अच्छी शुरुआत है! बस ट्यूब साथ रखें, क्योंकि इसे दिन में दोबारा लगाना होता है।"
+  },
+  "C5": {
+   "en": "Before you use that old bottle, please turn it over and check the date.",
+   "hi": "पुरानी बोतल इस्तेमाल करने से पहले, एक बार उसकी तारीख ज़रूर देख लें।"
+  },
+  "C6": {
+   "en": "Clouds feel safe, but please put your sunscreen on anyway.",
+   "hi": "बादल देखकर बेफ़िक्र न हों। सनस्क्रीन फिर भी लगा लें।"
+  },
+  "C7": {
+   "en": "Your skin deserves protection too, whatever its colour.",
+   "hi": "आपकी त्वचा का रंग जो भी हो, उसे भी धूप से बचाव चाहिए।"
+  },
+  "C8": {
+   "en": "That word sounds comforting, but please don’t rely on it alone.",
+   "hi": "यह शब्द सुनकर तसल्ली होती है, पर सिर्फ इसी पर भरोसा न करें।"
+  },
+  "C9": {
+   "en": "Please be careful with this one. Easy to buy does not mean safe for you.",
+   "hi": "इससे ज़रा सावधान रहें। आसानी से मिल जाना सुरक्षित होने की निशानी नहीं है।"
+  },
+  "C10": {
+   "en": "Natural things can be lovely, but your skin can still react to them. Take care.",
+   "hi": "कुदरती चीज़ें अच्छी लग सकती हैं, पर त्वचा पर उनसे भी रिएक्शन हो सकता है। ध्यान रखें।"
+  },
+  "C11": {
+   "en": "It’s easy to be won over by good reviews. Take a moment before you spend your money.",
+   "hi": "अच्छे रिव्यू देखकर मन बन ही जाता है। पैसे खर्च करने से पहले थोड़ा रुककर सोच लें।"
+  },
+  "C12": {
+   "en": "Aloe suits most people, but not everyone. Watch how your skin feels.",
+   "hi": "एलोवेरा ज़्यादातर लोगों को ठीक रहता है, पर सबको नहीं। देखें कि आपकी त्वचा को कैसा लगता है।"
+  },
+  "C13": {
+   "en": "We know you want them gone. Aloe might help a little, but please don’t depend on it alone.",
+   "hi": "हम समझते हैं कि आप पिंपल से छुटकारा चाहते हैं। एलोवेरा से थोड़ी मदद मिल सकती है, पर सिर्फ इसी के भरोसे न रहें।"
+  },
+  "C14": {
+   "en": "Please be gentle with your face. Scrubbing hard can make things worse.",
+   "hi": "अपने चेहरे के साथ नरमी बरतें। ज़ोर से रगड़ने पर परेशानी बढ़ सकती है।"
+  },
+  "C15": {
+   "en": "Oiling may be a family habit, but it is not a cure for dandruff.",
+   "hi": "तेल लगाना घर की पुरानी आदत हो सकती है, पर यह रूसी का इलाज नहीं है।"
+  },
+  "C16": {
+   "en": "Losing hair is worrying, and we understand. Please find out the cause before you put your hope in onion juice.",
+   "hi": "बाल झड़ने की चिंता हम समझते हैं। प्याज़ के रस से उम्मीद लगाने से पहले, कारण पता कर लें।"
+  },
+  "C17": {
+   "en": "Please don’t put lemon on your face. It can hurt your skin.",
+   "hi": "चेहरे पर नींबू न लगाएँ। इससे आपकी त्वचा को नुकसान हो सकता है।"
+  },
+  "C18": {
+   "en": "Please don’t try just any cream on it. The wrong one can make ringworm worse.",
+   "hi": "इस पर कोई भी क्रीम यूँ ही न लगाएँ। गलत क्रीम से दाद बढ़ सकता है।"
+  },
+  "C19": {
+   "en": "Please don’t start this on your own. If you already use it, talk to a doctor before you change anything.",
+   "hi": "इसे अपने मन से शुरू न करें। अगर पहले से लगा रहे हैं, तो कुछ भी बदलने से पहले डॉक्टर से बात करें।"
+  },
+  "C20": {
+   "en": "You can hold their hand and sit with them. Eczema does not spread.",
+   "hi": "आप उनका हाथ पकड़ सकते हैं, उनके साथ बैठ सकते हैं। एक्ज़िमा फैलता नहीं है।"
+  },
+  "C21": {
+   "en": "Pimples are not your fault, and they don’t mean you are dirty.",
+   "hi": "पिंपल होना आपकी गलती नहीं है, और इसका मतलब यह नहीं कि आप गंदे रहते हैं।"
+  },
+  "C22": {
+   "en": "Don’t be hard on yourself over a piece of chocolate. It is probably not the reason.",
+   "hi": "चॉकलेट खा ली, तो खुद को दोष न दें। शायद पिंपल की वजह वह नहीं है।"
+  },
+  "C23": {
+   "en": "Yes, sunscreen is a good friend to your skin. Keep it up!",
+   "hi": "हाँ, सनस्क्रीन आपकी त्वचा की अच्छी दोस्त है। इसे लगाते रहें!"
+  },
+  "C24": {
+   "en": "Yes, so please don’t skip your sunscreen if you want those spots to fade.",
+   "hi": "हाँ, इसलिए धब्बे हल्के करने हैं, तो सनस्क्रीन लगाना न छोड़ें।"
+  },
+  "C25": {
+   "en": "Yes, a tan is your skin asking for shade. Please look after it.",
+   "hi": "हाँ, टैन होना त्वचा का इशारा है कि उसे छाया चाहिए। उसका ध्यान रखें।"
+  },
+  "C26": {
+   "en": "Yes, this is a lovely little habit. Pat dry, then put it on.",
+   "hi": "हाँ, यह एक अच्छी छोटी सी आदत है। त्वचा थपथपाकर सुखाएँ, फिर लगाएँ।"
+  },
+  "C27": {
+   "en": "You can hug them without worry. Psoriasis does not spread by touch.",
+   "hi": "आप उन्हें बेफ़िक्र होकर गले लगा सकते हैं। सोरायसिस छूने से नहीं फैलता।"
+  },
+  "C28": {
+   "en": "Many of us grew up hearing this. You don’t need to blame anything you ate.",
+   "hi": "हममें से कई लोग यह सुनकर बड़े हुए हैं। इसके लिए अपने खाने को दोष देने की ज़रूरत नहीं।"
+  },
+  "C29": {
+   "en": "Hives are upsetting. Food is only one possible reason, so let a doctor help you find yours.",
+   "hi": "पित्ती बहुत परेशान करती है। खाना सिर्फ एक संभावित कारण है, इसलिए असली कारण जानने में डॉक्टर की मदद लें।"
+  },
+  "C30": {
+   "en": "There is no shame in having scabies. It can happen to anyone.",
+   "hi": "स्केबीज़ होने में शर्म की कोई बात नहीं। यह किसी को भी हो सकती है।"
+  },
+  "C31": {
+   "en": "Please don’t cut or burn it. You could hurt yourself.",
+   "hi": "इसे काटें या जलाएँ नहीं। आपको चोट लग सकती है।"
+  },
+  "C32": {
+   "en": "We know it itches. Keep the skin cool and dry, and leave the thick cream aside.",
+   "hi": "हम जानते हैं कि खुजली परेशान करती है। त्वचा को ठंडा और सूखा रखें, और गाढ़ी क्रीम रहने दें।"
+  },
+  "C33": {
+   "en": "It’s tempting, we know. But please keep the toothpaste for your teeth.",
+   "hi": "मन तो करता है, हम समझते हैं। पर टूथपेस्ट को दाँतों के लिए ही रखें।"
+  },
+  "C34": {
+   "en": "No need to worry about picking the “right” kind. Both can look after you.",
+   "hi": "“सही वाला” चुनने की चिंता न करें। दोनों तरह के सनस्क्रीन आपका बचाव कर सकते हैं।"
+  },
+  "C35": {
+   "en": "We know it’s hard to resist, but please leave it alone. Popping can leave a scar.",
+   "hi": "हम जानते हैं, हाथ रोकना मुश्किल है। पर इसे छेड़ें नहीं, फोड़ने से दाग रह सकता है।"
+  },
+  "C36": {
+   "en": "Your oily skin needs care too. Please don’t skip moisturizer.",
+   "hi": "आपकी ऑयली त्वचा को भी देखभाल चाहिए। मॉइस्चराइज़र लगाना न छोड़ें।"
+  },
+  "C37": {
+   "en": "Please don’t go out in the sun with only this on. Use a real sunscreen.",
+   "hi": "सिर्फ इसे लगाकर धूप में न निकलें। असली सनस्क्रीन लगाएँ।"
+  },
+  "C38": {
+   "en": "We wish it were that simple. Nobody has shown that rice water does this.",
+   "hi": "काश यह इतना आसान होता। चावल के पानी से ऐसा होता है, यह अब तक साबित नहीं हुआ।"
+  },
+  "C39": {
+   "en": "Before you spend on these tablets, know that the promise is not proven.",
+   "hi": "इन गोलियों पर पैसे खर्च करने से पहले जान लें कि यह दावा साबित नहीं हुआ है।"
+  },
+  "C40": {
+   "en": "Shave if you like. It won’t make your hair grow back thicker.",
+   "hi": "मन हो तो बेफ़िक्र शेव करें। इससे बाल मोटे होकर नहीं उगते।"
+  },
+  "C41": {
+   "en": "Please don’t put anything like that on a burn. Put it under cool running water first.",
+   "hi": "जली हुई जगह पर ऐसा कुछ न लगाएँ। सबसे पहले उसे ठंडे बहते पानी के नीचे रखें।"
+  },
+  "C42": {
+   "en": "Please don’t feel ashamed, or scold a child for it. Clean hair gets lice too.",
+   "hi": "इसमें शर्म की बात नहीं, और इसके लिए बच्चे को भी न डाँटें। साफ़ बालों में भी जूँ हो जाती हैं।"
+  },
+  "C43": {
+   "en": "We know this is tradition, but please be careful, above all with children.",
+   "hi": "हम जानते हैं कि यह परंपरा है, पर सावधान रहें, खासकर बच्चों के मामले में।"
+  },
+  "C44": {
+   "en": "Please be careful with the black kind. It is often not just henna.",
+   "hi": "काली मेहंदी से सावधान रहें। उसमें अक्सर सिर्फ मेहंदी नहीं होती।"
+  },
+  "C45": {
+   "en": "Please sit, eat and hug as you always would. Vitiligo does not spread.",
+   "hi": "हमेशा की तरह साथ बैठें, साथ खाएँ और गले मिलें। विटिलिगो फैलता नहीं है।"
+  },
+  "C46": {
+   "en": "If you get stretch marks, it is not because you missed the oil.",
+   "hi": "स्ट्रेच मार्क्स हो जाएँ, तो यह न सोचें कि तेल न लगाने से हुए।"
+  },
+  "C47": {
+   "en": "It might help a little, but it can irritate some skin. Please be careful with it.",
+   "hi": "इससे थोड़ी मदद मिल सकती है, पर कुछ लोगों की त्वचा में जलन भी होती है। इसलिए सावधान रहें।"
+  },
+  "C48": {
+   "en": "Please talk to a dermatologist before you think about this drip. We want you to stay safe.",
+   "hi": "इस ड्रिप के बारे में सोचने से पहले त्वचा विशेषज्ञ से बात करें। हम चाहते हैं कि आप सुरक्षित रहें।"
+  },
+  "N1": {
+   "en": "Let’s keep you covered first, then add sunscreen.",
+   "hi": "पहले खुद को ढकें, फिर सनस्क्रीन लगाएँ।"
+  },
+  "N2": {
+   "en": "A quick look at the weather app can save your skin today.",
+   "hi": "मौसम वाला ऐप एक बार देख लें, त्वचा का बचाव आसान हो जाएगा।"
+  },
+  "N3": {
+   "en": "Here is what to look for on the pack.",
+   "hi": "पैक पर ये बातें देखें।"
+  },
+  "N4": {
+   "en": "Please be careful with fairness creams, especially online.",
+   "hi": "गोरा करने वाली क्रीमों से सावधान रहें, खासकर ऑनलाइन।"
+  },
+  "N5": {
+   "en": "Ringworm is common, so don’t feel bad. A few habits help stop it spreading.",
+   "hi": "दाद आम है, इसलिए बुरा न मानें। कुछ आदतें इसे फैलने से रोकने में मदद करती हैं।"
+  },
+  "N6": {
+   "en": "Please don’t pick a cream by guesswork for this.",
+   "hi": "इसके लिए अंदाज़े से क्रीम न चुनें।"
+  },
+  "N7": {
+   "en": "No need to feel ashamed. Everyone at home gets through this together.",
+   "hi": "शर्माने की ज़रूरत नहीं। इसका इलाज पूरे घर को साथ मिलकर करना होता है।"
+  },
+  "N8": {
+   "en": "You don’t need ten products. Start small.",
+   "hi": "आपको दस प्रोडक्ट की ज़रूरत नहीं। थोड़े से शुरू करें।"
+  },
+  "N9": {
+   "en": "You don’t need to wash again and again.",
+   "hi": "बार-बार चेहरा धोने की ज़रूरत नहीं।"
+  },
+  "N10": {
+   "en": "I know it’s hard to leave them alone, but please try.",
+   "hi": "मैं जानती हूँ, इन्हें न छूना मुश्किल है, पर कोशिश करें।"
+  },
+  "N11": {
+   "en": "Eczema can be tiring. Small changes at bath time can be kinder to your skin.",
+   "hi": "एक्ज़िमा थका देता है। नहाते समय के छोटे बदलाव त्वचा को आराम दे सकते हैं।"
+  },
+  "N12": {
+   "en": "I know hair loss is worrying. You don’t have to guess the cause alone.",
+   "hi": "मैं जानती हूँ, बाल झड़ना चिंता की बात लगती है। कारण का अंदाज़ा आपको अकेले नहीं लगाना है।"
+  },
+  "N13": {
+   "en": "Seeing hair on your comb can be scary, but some loss every day is normal.",
+   "hi": "कंघी में बाल देखकर डर लगता है, पर रोज़ कुछ बाल गिरना सामान्य है।"
+  },
+  "N14": {
+   "en": "Treat your hair gently, like something delicate.",
+   "hi": "अपने बालों के साथ नरमी से पेश आएँ।"
+  },
+  "N15": {
+   "en": "Think of shampoo as care for your scalp.",
+   "hi": "शैंपू को सिर की त्वचा की देखभाल समझें।"
+  },
+  "N16": {
+   "en": "That must be uncomfortable. Let’s not guess at the reason.",
+   "hi": "इससे परेशानी होती होगी। कारण का अंदाज़ा न लगाएँ।"
+  },
+  "N17": {
+   "en": "Lice are annoying, but there is a clear plan to follow.",
+   "hi": "जूँ परेशान करती हैं, पर इन्हें निकालने का एक साफ़ तरीका है।"
+  },
+  "N18": {
+   "en": "Dandruff is common and nothing to be shy about.",
+   "hi": "रूसी आम है, इसमें झिझकने की कोई बात नहीं।"
+  },
+  "N19": {
+   "en": "A few early grey hairs can feel upsetting. It is usually nothing you did.",
+   "hi": "जल्दी सफेद बाल दिखना बुरा लग सकता है। ज़्यादातर इसमें आपकी कोई गलती नहीं होती।"
+  },
+  "N20": {
+   "en": "A small habit that is kind to your skin.",
+   "hi": "त्वचा के लिए एक अच्छी छोटी सी आदत।"
+  },
+  "N21": {
+   "en": "This one is for tangles and dryness.",
+   "hi": "यह उलझन और रूखेपन के लिए है।"
+  },
+  "N22": {
+   "en": "A small everyday habit that looks after you.",
+   "hi": "रोज़ की एक छोटी सी आदत, जो आपका ख़याल रखती है।"
+  }
+ },
+ "en": {
+  "words": {
+   "verdict": {
+    "supported": "You can trust this one",
+    "not": "Better not to trust this one"
+   },
+   "limit": "Please keep in mind",
+   "heard": "You asked about",
+   "resTitle": "Here is what we suggest",
+   "personal": "We would like to help, but this one needs someone who can look at you properly. This page has general information only and cannot advise you about your own skin, a pregnancy or a child. Please ask a dermatologist.",
+   "yesT": "You are doing fine",
+   "yesN": "There is nothing to change today. Keep following the packet, or the advice you were given. If your skin starts to burn, itch or peel, stop and ask a pharmacist or dermatologist.",
+   "neverT": "That is perfectly fine",
+   "neverN": "You never have to buy something just because you heard about it. Come back and look up another claim whenever you like.",
+   "r_yes": [
+    "Good, that should make it easier",
+    "One more thing before you pay: having it nearby does not mean it suits you. Please read the packet, and ask a pharmacist if you are unsure."
+   ],
+   "r_near": [
+    "Let’s not guess at a replacement",
+    "A similar-looking pack may not be the same. Ask a pharmacist what to look for, and whether you could keep getting it."
+   ],
+   "r_place": [
+    "Let’s sort this out before you pay",
+    "Ask the shop whether there is a kind that is simpler to use where you are. If not, it is fine to wait. You do not have to buy anything today."
+   ],
+   "r_unsure": [
+    "Take your time and find out first",
+    "Ask a shop near you if they usually keep it. Then think about when and where you would use it each day."
+   ]
+  },
+  "time": {
+   "r_early": [
+    "Give it a little more time",
+    "It may still be too soon to see a change, so please don’t lose heart. Do not use more, or add another product, to speed it up."
+   ],
+   "r_between": [
+    "You may start to see a change now",
+    "It can still take longer, and that is all right. Follow the packet, and ask a pharmacist if you are unsure whether to go on."
+   ],
+   "r_late": [
+    "You have been patient. Now let someone help",
+    "You have given it the time this source describes. Please ask a pharmacist or dermatologist before you use it for longer or buy it again."
+   ],
+   "r_sun": [
+    "Don’t worry if you see no change",
+    "That does not mean it has failed."
+   ],
+   "stopped": "You do not have to start it again, and that is fine. If you want to, ask a pharmacist first."
+  },
+  "follow": {
+   "noresult": [
+    "Waiting is hard. Find out how long it should take",
+    "Check when you started, and look for a time on the packet. Please do not use more, or add another product, to speed it up. Ask before you give up or start something new."
+   ],
+   "improved": [
+    "Good to hear! Ask if you should carry on",
+    "Better-looking skin does not tell you whether the routine is finished. Please ask before you stop or buy more."
+   ],
+   "forgot": [
+    "It happens to everyone. Put it where you will see it",
+    "Keep it beside something you use at the same time, such as your toothbrush. If you miss a time, that is all right. Just do not use extra to make up for it."
+   ],
+   "toomany": [
+    "You don’t have to do it all",
+    "A shorter routine you can keep may suit you better than dropping everything. Your advisor can say which step to keep on a busy day."
+   ],
+   "unsure": [
+    "Let’s look at your routine together",
+    "{plan}\n\nThis is what you entered. Check it against your packet or advice note. If you are still unsure, please ask."
+   ],
+   "cost": [
+    "You don’t need to spend more right now",
+    "If your pack is in date and suits you, use what you have. Before it runs out, ask about a smaller pack or a cheaper product."
+   ],
+   "unavailable": [
+    "Please ask before you replace it",
+    "A similar-looking pack may not be the same, so do not guess. If someone advised it, ask them which other products would do, and keep the names. If you chose it yourself, ask a pharmacist what to look for."
+   ],
+   "place": [
+    "Living away makes this harder. Keep what works",
+    "Ask whether this can wait until you are back, or be done in a simpler way. You do not have to drop everything else."
+   ],
+   "feel": [
+    "If it feels wrong, say so",
+    "Describe it: sticky, heavy, strong smell, white marks. That helps someone suggest a texture you will use, so your next pack is not wasted."
+   ],
+   "pack": [
+    "It’s fine to ask for help with the pack",
+    "Ask the shop to show you how it opens, or whether it comes with a pump or an easier cap."
+   ],
+   "conflict": [
+    "Two answers are confusing. Let one person settle it",
+    "Show both instructions to the person who knows your skin best. We cannot choose between them for you."
+   ],
+   "other": [
+    "Please talk to a pharmacist or skin specialist",
+    "We do not have a reply for this reason, and we do not want to guess with your skin."
+   ],
+   "reaction": [
+    "Please do not push through this",
+    "Trouble breathing, speaking or seeing, a swollen face or throat, eyes that will not open, chest pain, feeling faint, or skin coming off? Call 112 now.\n\nIf not, check the warning on the packet, and speak to a pharmacist or dermatologist before you use it again. We cannot tell what caused it, so we will not guess with your skin."
+   ],
+   "medicine": [
+    "Please ask the doctor or pharmacist who gave it",
+    "This involves a medicine, and they know why you need it. Do not stop, change or replace it because of this page."
+   ],
+   "sensitive": [
+    "Please ask a doctor or pharmacist first",
+    "You mentioned pregnancy, breastfeeding, a child or a recent procedure. That needs extra care, so we give no tips here."
+   ],
+   "done": [
+    "You don’t have to go back, and that is fine",
+    "Stopping something does not mean you must restart it. If a doctor, pharmacist or skin specialist advised it, ask them before you stop for good. Please also ask someone if your skin gets worse."
+   ],
+   "unclear": [
+    "Sorry, we did not quite follow",
+    "Pick the closest reason yourself, or tell us a little more."
+   ]
+  }
+ },
+ "hi": {
+  "words": {
+   "verdict": {
+    "supported": "इस पर भरोसा कर सकते हैं",
+    "not": "इस पर भरोसा न करना बेहतर है"
+   },
+   "limit": "यह भी ध्यान रखें",
+   "heard": "आपने यह पूछा",
+   "resTitle": "हमारी सलाह",
+   "personal": "हम मदद करना चाहते हैं, पर इसके लिए कोई ऐसा चाहिए जो आपको ठीक से देख सके। इस पेज पर सिर्फ सामान्य जानकारी है। यह आपकी अपनी त्वचा, गर्भावस्था या बच्चे के बारे में सलाह नहीं दे सकता। कृपया त्वचा विशेषज्ञ से पूछें।",
+   "yesT": "आप ठीक कर रहे हैं",
+   "yesN": "आज कुछ बदलने की ज़रूरत नहीं। पैक पर लिखे या आपको मिले निर्देश मानते रहें। त्वचा में जलन, खुजली या छिलना शुरू हो, तो लगाना बंद करें और फ़ार्मासिस्ट या त्वचा विशेषज्ञ से पूछें।",
+   "neverT": "कोई बात नहीं, यह बिल्कुल ठीक है",
+   "neverN": "किसी चीज़ के बारे में सुन लेने से उसे खरीदना ज़रूरी नहीं हो जाता। जब मन करे, लौटकर दूसरा दावा देख लें।",
+   "r_yes": [
+    "अच्छा है, इससे आसानी होगी",
+    "पैसे देने से पहले एक बात: आसपास मिलने का मतलब यह नहीं कि प्रोडक्ट आपको सूट करेगा। पैक ज़रूर पढ़ें, और पक्का न हो तो फ़ार्मासिस्ट से पूछें।"
+   ],
+   "r_near": [
+    "अंदाज़े से दूसरा न चुनें",
+    "मिलता-जुलता पैक वही चीज़ हो, यह ज़रूरी नहीं। फ़ार्मासिस्ट से पूछें कि क्या देखना है, और क्या यह आगे भी मिलता रहेगा।"
+   ],
+   "r_place": [
+    "पैसे देने से पहले इसका हल देख लें",
+    "दुकान पर पूछें कि क्या ऐसा कोई प्रोडक्ट है जिसे आपके यहाँ लगाना आसान हो। न हो, तो रुकने में कोई हर्ज नहीं। आज ही कुछ खरीदना ज़रूरी नहीं।"
+   ],
+   "r_unsure": [
+    "जल्दी नहीं है, पहले पता कर लें",
+    "पास की दुकान से पूछें कि क्या वे इसे आम तौर पर रखते हैं। फिर सोचें कि रोज़ इसे कब और कहाँ लगाएँगे।"
+   ]
+  },
+  "time": {
+   "r_early": [
+    "इसे थोड़ा और समय दें",
+    "हो सकता है फ़र्क दिखने का समय अभी न आया हो, इसलिए निराश न हों। जल्दी असर के लिए ज़्यादा न लगाएँ और कोई नया प्रोडक्ट न जोड़ें।"
+   ],
+   "r_between": [
+    "अब आपको फ़र्क दिखना शुरू हो सकता है",
+    "इसमें और समय भी लग सकता है, और इसमें कोई बात नहीं। पैक पर लिखे निर्देश मानें। जारी रखने को लेकर पक्का न हों, तो फ़ार्मासिस्ट से पूछें।"
+   ],
+   "r_late": [
+    "आपने काफ़ी सब्र रखा। अब किसी की मदद लें",
+    "इस स्रोत में जितना समय बताया गया है, उतना आप दे चुके हैं। इसे और लगाने या दोबारा खरीदने से पहले फ़ार्मासिस्ट या त्वचा विशेषज्ञ से ज़रूर पूछें।"
+   ],
+   "r_sun": [
+    "फ़र्क न दिखे, तो चिंता न करें",
+    "इसका मतलब यह नहीं कि सनस्क्रीन बेकार है।"
+   ],
+   "stopped": "इसे दोबारा शुरू करना ज़रूरी नहीं है, और इसमें कोई बात नहीं। शुरू करना चाहें, तो पहले फ़ार्मासिस्ट से पूछें।"
+  },
+  "follow": {
+   "noresult": [
+    "इंतज़ार मुश्किल होता है। पता करें कि कितना समय लगता है",
+    "देखें कि आपने कब शुरू किया था और पैक पर कोई समय लिखा है या नहीं। जल्दी असर के लिए ज़्यादा न लगाएँ और कोई नया प्रोडक्ट न जोड़ें। छोड़ने या कुछ नया शुरू करने से पहले पूछ लें।"
+   ],
+   "improved": [
+    "यह तो अच्छी बात है! पूछ लें कि इसे जारी रखना है या नहीं",
+    "त्वचा बेहतर दिखने से यह पता नहीं चलता कि रूटीन पूरा हो गया। बंद करने या दोबारा खरीदने से पहले पूछ लें।"
+   ],
+   "forgot": [
+    "ऐसा सबके साथ होता है। इसे नज़र के सामने रखें",
+    "इसे उस चीज़ के पास रखें जो आप उसी समय इस्तेमाल करते हैं, जैसे टूथब्रश। एक बार छूट जाए, तो कोई बात नहीं। बस बाद में ज़्यादा न लगाएँ।"
+   ],
+   "toomany": [
+    "सब कुछ करना ज़रूरी नहीं",
+    "सब कुछ छोड़ने से बेहतर शायद एक छोटा रूटीन हो जो आप निभा सकें। आपके सलाहकार बता सकते हैं कि व्यस्त दिन में कौन सा स्टेप रखें।"
+   ],
+   "unsure": [
+    "आइए, आपका रूटीन साथ में देखें",
+    "{plan}\n\nयह वही है जो आपने लिखा। इसे पैक या सलाह वाले नोट से मिलाएँ। फिर भी साफ़ न हो, तो पूछ लें।"
+   ],
+   "cost": [
+    "अभी और खर्च करने की ज़रूरत नहीं",
+    "पैक की तारीख ठीक है और वह आपको सूट करता है, तो जो है वही इस्तेमाल करें। खत्म होने से पहले छोटे पैक या सस्ते प्रोडक्ट के बारे में पूछें।"
+   ],
+   "unavailable": [
+    "बदलने से पहले पूछ लें",
+    "मिलता-जुलता पैक वही चीज़ हो, यह ज़रूरी नहीं, इसलिए अंदाज़ा न लगाएँ। अगर किसी ने सलाह दी थी, तो उनसे पूछें कि और कौन से प्रोडक्ट चलेंगे, और नाम लिख लें। अगर आपने खुद चुना था, तो फ़ार्मासिस्ट से पूछें कि क्या देखना है।"
+   ],
+   "place": [
+    "घर से दूर यह मुश्किल होता है। जो हो सके, वह करते रहें",
+    "पूछें कि क्या यह लौटने तक रुक सकता है, या किसी आसान तरीके से हो सकता है। बाकी सब छोड़ना ज़रूरी नहीं।"
+   ],
+   "feel": [
+    "अच्छा न लगे, तो खुलकर बताएँ",
+    "साफ़ बताएँ: चिपचिपा, भारी, तेज़ खुशबू, सफ़ेद निशान। इससे ऐसा प्रोडक्ट चुनना आसान होगा जो आप सच में लगाएँ, और आपका अगला पैक बेकार न जाए।"
+   ],
+   "pack": [
+    "पैक के लिए मदद माँगने में कोई हर्ज नहीं",
+    "दुकान पर पूछें कि यह कैसे खुलता है, या क्या यह पंप या आसान ढक्कन के साथ आता है।"
+   ],
+   "conflict": [
+    "दो अलग सलाह उलझा देती हैं। एक ही व्यक्ति से तय करवाएँ",
+    "दोनों सलाह उस व्यक्ति को दिखाएँ जो आपकी त्वचा को सबसे अच्छी तरह जानता है। हम आपके लिए दोनों में से चुन नहीं सकते।"
+   ],
+   "other": [
+    "फ़ार्मासिस्ट या त्वचा विशेषज्ञ से बात करें",
+    "इस वजह के लिए हमारे पास जवाब नहीं है, और आपकी त्वचा के मामले में हम अंदाज़ा नहीं लगाना चाहते।"
+   ],
+   "reaction": [
+    "इसे सहते हुए जारी न रखें",
+    "साँस लेने, बोलने या देखने में दिक्कत, चेहरे या गले में सूजन, आँखें न खुलना, सीने में दर्द, चक्कर या बेहोशी, या त्वचा उतरना? अभी 112 पर कॉल करें।\n\nअगर ऐसा नहीं है, तो पैक पर लिखी चेतावनी देखें, और दोबारा लगाने से पहले फ़ार्मासिस्ट या त्वचा विशेषज्ञ से बात करें। हम नहीं बता सकते कि ऐसा क्यों हुआ, और आपकी त्वचा के मामले में अंदाज़ा नहीं लगाएँगे।"
+   ],
+   "medicine": [
+    "जिस डॉक्टर या फ़ार्मासिस्ट ने दी, उनसे पूछ लें",
+    "इसमें दवा शामिल है, और वे जानते हैं कि आपको इसकी ज़रूरत क्यों है। इस पेज की वजह से उसे बंद न करें, न बदलें।"
+   ],
+   "sensitive": [
+    "पहले डॉक्टर या फ़ार्मासिस्ट से पूछ लें",
+    "आपने गर्भावस्था, स्तनपान, बच्चे या हाल की किसी प्रक्रिया का ज़िक्र किया। इसमें ज़्यादा ध्यान रखना होता है, इसलिए हम यहाँ कोई टिप नहीं देते।"
+   ],
+   "done": [
+    "दोबारा शुरू करना ज़रूरी नहीं, और यह ठीक है",
+    "कुछ छोड़ने का मतलब यह नहीं कि उसे फिर शुरू करना ही है। अगर डॉक्टर, फ़ार्मासिस्ट या त्वचा विशेषज्ञ ने सलाह दी थी, तो पूरी तरह बंद करने से पहले उनसे पूछें। त्वचा खराब होने लगे, तब भी किसी से ज़रूर पूछें।"
+   ],
+   "unclear": [
+    "माफ़ करें, हम ठीक से समझ नहीं पाए",
+    "सबसे नज़दीकी वजह खुद चुनें, या थोड़ा और बताएँ।"
+   ]
+  }
+ },
+ "ask": {
+  "N1": {
+   "en": "What protects me best from the sun?",
+   "hi": "धूप से सबसे अच्छा बचाव क्या है?"
+  },
+  "N2": {
+   "en": "When do I need sun protection?",
+   "hi": "धूप से बचाव कब ज़रूरी है?"
+  },
+  "N3": {
+   "en": "Which sunscreen should I choose?",
+   "hi": "कौन सी सनस्क्रीन चुनूँ?"
+  },
+  "N4": {
+   "en": "Are fairness creams safe?",
+   "hi": "क्या गोरा करने वाली क्रीम सुरक्षित हैं?"
+  },
+  "N5": {
+   "en": "How do I stop ringworm from spreading?",
+   "hi": "दाद को फैलने से कैसे रोकूँ?"
+  },
+  "N6": {
+   "en": "Can I buy a cream for ringworm myself?",
+   "hi": "क्या दाद की क्रीम खुद खरीद सकते हैं?"
+  },
+  "N7": {
+   "en": "Someone at home has scabies. What now?",
+   "hi": "घर में किसी को स्केबीज़ है। अब क्या करें?"
+  },
+  "N8": {
+   "en": "What is a simple daily routine?",
+   "hi": "रोज़ का आसान रूटीन क्या है?"
+  },
+  "N9": {
+   "en": "How often should I wash my face?",
+   "hi": "चेहरा दिन में कितनी बार धोऊँ?"
+  },
+  "N10": {
+   "en": "Can I squeeze a pimple?",
+   "hi": "क्या पिंपल दबा सकते हैं?"
+  },
+  "N11": {
+   "en": "How should I bathe with eczema?",
+   "hi": "एक्ज़िमा में कैसे नहाऊँ?"
+  },
+  "N12": {
+   "en": "Why is my hair falling?",
+   "hi": "मेरे बाल क्यों झड़ रहे हैं?"
+  },
+  "N13": {
+   "en": "How much hair loss is normal?",
+   "hi": "कितने बाल झड़ना सामान्य है?"
+  },
+  "N14": {
+   "en": "How do I care for dry, damaged hair?",
+   "hi": "रूखे, खराब बालों का ध्यान कैसे रखूँ?"
+  },
+  "N15": {
+   "en": "How should I use shampoo?",
+   "hi": "शैंपू कैसे लगाऊँ?"
+  },
+  "N16": {
+   "en": "Why does my scalp itch?",
+   "hi": "सिर में खुजली क्यों होती है?"
+  },
+  "N17": {
+   "en": "How do I get rid of lice?",
+   "hi": "जूँ कैसे निकालूँ?"
+  },
+  "N18": {
+   "en": "What helps with dandruff?",
+   "hi": "रूसी में क्या मदद करता है?"
+  },
+  "N19": {
+   "en": "Why is my hair going grey early?",
+   "hi": "मेरे बाल जल्दी सफेद क्यों हो रहे हैं?"
+  },
+  "N20": {
+   "en": "When should I put on moisturizer?",
+   "hi": "मॉइस्चराइज़र कब लगाऊँ?"
+  },
+  "N21": {
+   "en": "What does conditioner do?",
+   "hi": "कंडीशनर क्या करता है?"
+  },
+  "N22": {
+   "en": "Do I need sunscreen every day, in all seasons?",
+   "hi": "क्या सनस्क्रीन हर दिन, हर मौसम में लगानी चाहिए?"
+  }
+ }
+}

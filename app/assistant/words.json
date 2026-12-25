@@ -1,0 +1,298 @@
+{
+ "en": {
+  "open": "Ask Boond",
+  "title": "Boond",
+  "sub": "Your guide to this page. Not a doctor.",
+  "close": "Close",
+  "ask": "Your question",
+  "send": "Ask",
+  "you": "You asked",
+  "example": "Do I need sunscreen on a cloudy day?",
+  "privacy": "Nothing you type here is sent or saved. No AI is used.",
+  "hello": "Hi, I am Boond. I can show you around this page, and look up skin and hair questions in our trusted sources.",
+  "here": {
+   "start": "Tap what is on your mind, or type it to me. Already bought something? Tap “Talk about it”.",
+   "check": "Type a few words from the post, such as “lemon dark spots”. Or tap a topic.",
+   "card": "This is my short answer. Tap a question under it to see why, and where it comes from.",
+   "buy": "Tap the product, then tell me if you can really get it and use it.",
+   "later": "Tap your product and tell me how it is going. I will give you one next step.",
+   "brand": "This shows what a brand could learn from many people’s answers. All the numbers are made up."
+  },
+  "chips": {
+   "use": "How does this page work?",
+   "check": "How do I check a post?",
+   "buy": "What is the question before buying?",
+   "later": "I stopped using something",
+   "save": "Can you remind me?",
+   "home": "Put this on my phone",
+   "brand": "What do brands see?",
+   "lang": "Change the language",
+   "privacy": "Is this private?",
+   "sources": "Where do answers come from?",
+   "who": "Who are you?",
+   "doctor": "Find a dermatologist",
+   "this": "Explain this answer",
+   "time": "When will I see a change?"
+  },
+  "help": {
+   "use": [
+    "There are three parts. First check a claim you saw. Before you buy, answer one question. Some weeks later, say if you still use the product and why. You can start with any part.",
+    "Start with a claim",
+    "check"
+   ],
+   "check": [
+    "Open “Check” and type a few words from the post. Tap the one that matches. I give you a short answer, and you can tap to see the reason and the source.",
+    "Open Check",
+    "check"
+   ],
+   "buy": [
+    "One question asks if you can really get the product near you and use it where you live. We do not sell anything or tell you what to buy.",
+    "Open the question",
+    "buy"
+   ],
+   "later": [
+    "That happens a lot. Tap the product and the reason you stopped. You get one next step, and a message you can show a pharmacist.",
+    "Open “Weeks later”",
+    "later"
+   ],
+   "save": [
+    "I cannot send reminders. After the question before buying, you can save the date on this device, or copy a reminder for your own calendar.",
+    "Get a date",
+    "buy"
+   ],
+   "home": [
+    "On the start page of our website, look for “Keep it on your phone”. You can also use your browser’s menu and choose “Add to Home screen”.",
+    "Go to the start page",
+    "start"
+   ],
+   "brand": [
+    "Only totals for a group, never one person’s answers. The numbers on that page are made up.",
+    "See the brand page",
+    "brand"
+   ],
+   "lang": [
+    "Tap English or हिन्दी at the top of the page. I will switch too."
+   ],
+   "privacy": [
+    "What you type to me stays on this page. It is not sent or saved, and I do not use AI here."
+   ],
+   "sources": [
+    "From health bodies and dermatology groups: WHO, US FDA, CDC and NIH, the UK’s NHS, the American Academy of Dermatology, and in India IADVL and ICMR, plus some research papers. Every answer links to its page. No health professional has checked our wording yet."
+   ],
+   "who": [
+    "I am Boond, a drop of water and a helper made by students. I am not a doctor, and I cannot look at your skin or tell you what is wrong."
+   ],
+   "doctor": [
+    "Here is a page with government hospitals, free online consultation and dermatologists near you.",
+    "Find a dermatologist",
+    "no-card"
+   ],
+   "hello": [
+    "Hello! Ask me about this page, or about skin and hair."
+   ],
+   "thanks": [
+    "You are welcome!"
+   ]
+  },
+  "full": "Open the full answer",
+  "draft": "Draft wording. No expert has reviewed it.",
+  "limit": "Please keep in mind:",
+  "nocard": "We recommend you consult a dermatologist before trying it.",
+  "find": "Find a dermatologist",
+  "noThis": "Open an answer first, then ask me to explain it.",
+  "again": "If that is not what you meant, ask in other words.",
+  "more": "I can also help with:",
+  "live": {
+   "privacy": "Your question goes to Groq’s AI service, which may keep it for up to 30 days to investigate faults or misuse. Emergency words are checked on this computer first. Leave out names and personal health details.",
+   "helpPrivacy": "Your question goes to Groq’s AI service, which may keep it for up to 30 days to investigate faults or misuse. To find sources, only a fixed topic and product name go to MedlinePlus and PubMed. This page does not save our chat.",
+   "thinking": "Looking in trusted sources…",
+   "byAi": "Written by AI from this source. It can be wrong.",
+   "picked": "AI picked these answers for your question. Check that they fit.",
+   "busy": "My AI part is busy just now. Here is what I can find without it.",
+   "off": "My AI part is not switched on. Here is what I can find without it.",
+   "network": "I cannot reach my AI part. Here is what I can find without it.",
+   "daily": "Today’s free AI limit is used up. Here is what I can find without it.",
+   "other": "I can only help with skin, hair and this page."
+  },
+  "also": "You may also mean:",
+  "general": "This is general information, not advice about you.",
+  "itch": "I am sorry it itches. If this began after using a product, stop using it and ask a pharmacist. If a doctor prescribed it, ask them first.",
+  "type": {
+   "skin": "Which is closest to your skin?",
+   "hair": "Which is closest to your hair?",
+   "why": "You can skip this. It stays on this page and is gone when you close it.",
+   "skinUnsure": "Not sure",
+   "hairUnsure": "Not sure, or another type",
+   "fine": "No problem. The general answer above still applies.",
+   "change": "Change",
+   "names": {
+    "oily": "Oily",
+    "dry": "Dry",
+    "combination": "Both oily and dry",
+    "sensitive": "Sensitive",
+    "oilyStraight": "Straight, with an oily scalp",
+    "dryCurly": "Dry, curly or thick",
+    "fine": "Fine or straight"
+   }
+  },
+  "cloud": {
+   "privacy": "Your question goes through our small server on Cloudflare to Groq’s AI service, which may keep it for up to 30 days to investigate faults or misuse. Emergency words are checked on this device first. Leave out names and personal health details.",
+   "helpPrivacy": "Your question goes through our small server on Cloudflare to Groq’s AI service, which may keep it for up to 30 days to investigate faults or misuse. To find sources, only a fixed topic and product name go to MedlinePlus and PubMed. We do not save our chat. Nothing else you type or tap on this website is sent.",
+   "over": {
+    "private": "This box uses no AI. What you type here is not sent or saved.",
+    "brandText": "In a real version, a brand would see only group totals, never one person’s answers. Your answers on this page are not sent to anyone."
+   }
+  },
+  "newAsk": "Oh, something new? I would love to hear it. What did you hear, and what is it meant to do?",
+  "newThanks": "That is a new one for me. Thank you for telling me!",
+  "thanksMe": "Thank you for telling me."
+ },
+ "hi": {
+  "open": "बूंद से पूछें",
+  "title": "बूंद",
+  "sub": "इस पेज की आपकी साथी। डॉक्टर नहीं।",
+  "close": "बंद करें",
+  "ask": "आपका सवाल",
+  "send": "पूछें",
+  "you": "आपने पूछा",
+  "example": "क्या बादल हों तब भी सनस्क्रीन चाहिए?",
+  "privacy": "आप यहाँ जो लिखते हैं, वह न भेजा जाता है, न सहेजा जाता है। एआई का इस्तेमाल नहीं होता।",
+  "hello": "नमस्ते, मैं बूंद हूँ। मैं यह पेज इस्तेमाल करने में मदद कर सकती हूँ, और त्वचा और बालों के सवालों के जवाब हमारे भरोसेमंद स्रोतों में ढूँढ सकती हूँ।",
+  "here": {
+   "start": "जो मन में है, उसे चुनें या मुझे लिखें। कुछ खरीद चुके हैं? “इस बारे में बात करें” दबाएँ।",
+   "check": "पोस्ट के कुछ शब्द लिखें, जैसे “नींबू दाग”। या कोई विषय चुनें।",
+   "card": "यह मेरा छोटा सा जवाब है। वजह और स्रोत देखने के लिए नीचे का कोई सवाल दबाएँ।",
+   "buy": "प्रोडक्ट चुनें, फिर बताएँ कि क्या वह सच में मिल जाएगा और आप उसे लगा पाएँगे।",
+   "later": "अपना प्रोडक्ट चुनें और बताएँ कि कैसा चल रहा है। मैं आपको एक अगला कदम बताऊँगी।",
+   "brand": "यहाँ दिखता है कि कई लोगों के जवाबों से ब्रांड क्या सीख सकता है। सभी संख्याएँ बनाई हुई हैं।"
+  },
+  "chips": {
+   "use": "यह पेज कैसे काम करता है?",
+   "check": "पोस्ट कैसे जाँचूँ?",
+   "buy": "खरीदने से पहले का सवाल क्या है?",
+   "later": "मैंने कुछ इस्तेमाल करना छोड़ दिया",
+   "save": "क्या आप याद दिलाएँगी?",
+   "home": "इसे मेरे फ़ोन पर रखें",
+   "brand": "ब्रांड को क्या दिखता है?",
+   "lang": "भाषा बदलें",
+   "privacy": "क्या यह निजी है?",
+   "sources": "जवाब कहाँ से आते हैं?",
+   "who": "आप कौन हैं?",
+   "doctor": "त्वचा विशेषज्ञ खोजें",
+   "this": "यह जवाब समझाएँ",
+   "time": "असर कब दिखेगा?"
+  },
+  "help": {
+   "use": [
+    "इसके तीन हिस्से हैं। पहले, देखा हुआ दावा जाँचें। खरीदने से पहले एक सवाल का जवाब दें। कुछ हफ़्ते बाद बताएँ कि प्रोडक्ट अब भी इस्तेमाल करते हैं या नहीं, और क्यों। किसी भी हिस्से से शुरू कर सकते हैं।",
+    "दावे से शुरू करें",
+    "check"
+   ],
+   "check": [
+    "“जाँचें” खोलें और पोस्ट के कुछ शब्द लिखें। जो मेल खाए, उसे चुनें। मैं छोटा सा जवाब दूँगी, और आप वजह और स्रोत भी देख सकते हैं।",
+    "“जाँचें” खोलें",
+    "check"
+   ],
+   "buy": [
+    "एक सवाल पूछता है कि क्या प्रोडक्ट आपके पास मिलता है और जहाँ आप रहते हैं वहाँ इस्तेमाल हो सकता है। हम कुछ बेचते नहीं और यह नहीं बताते कि क्या खरीदें।",
+    "सवाल खोलें",
+    "buy"
+   ],
+   "later": [
+    "ऐसा अक्सर होता है। प्रोडक्ट और छोड़ने की वजह पर टैप करें। आपको एक अगला कदम मिलेगा, और एक संदेश जो आप फ़ार्मासिस्ट को दिखा सकते हैं।",
+    "“कुछ हफ़्ते बाद” खोलें",
+    "later"
+   ],
+   "save": [
+    "मैं याद नहीं दिला सकती। खरीदने से पहले वाले सवाल के बाद, आप तारीख इसी डिवाइस पर सहेज सकते हैं, या अपने कैलेंडर के लिए रिमाइंडर कॉपी कर सकते हैं।",
+    "तारीख पाएँ",
+    "buy"
+   ],
+   "home": [
+    "हमारी वेबसाइट के शुरुआती पेज पर इसे फ़ोन पर रखने वाला हिस्सा देखें। या ब्राउज़र के मेनू में “Add to Home screen” चुनें।",
+    "शुरुआती पेज पर जाएँ",
+    "start"
+   ],
+   "brand": [
+    "सिर्फ पूरे समूह की गिनती, किसी एक व्यक्ति के जवाब कभी नहीं। उस पेज की संख्याएँ बनाई हुई हैं।",
+    "ब्रांड वाला पेज देखें",
+    "brand"
+   ],
+   "lang": [
+    "पेज में सबसे ऊपर English या हिन्दी पर टैप करें। मैं भी भाषा बदल लूँगी।"
+   ],
+   "privacy": [
+    "आप मुझे जो लिखते हैं, वह इसी पेज पर रहता है। वह न भेजा जाता है, न सहेजा जाता है, और यहाँ मैं एआई का इस्तेमाल नहीं करती।"
+   ],
+   "sources": [
+    "स्वास्थ्य संस्थाओं और त्वचा विशेषज्ञों के समूहों से: WHO, अमेरिका के FDA, CDC और NIH, ब्रिटेन का NHS, American Academy of Dermatology, और भारत में IADVL और ICMR। कुछ शोध पत्र भी हैं। हर जवाब के साथ उसके पेज का लिंक है। हमारे शब्दों को अभी किसी स्वास्थ्य विशेषज्ञ ने नहीं जाँचा है।"
+   ],
+   "who": [
+    "मैं बूंद हूँ, पानी की एक बूंद और छात्रों की बनाई हुई सहायक। मैं डॉक्टर नहीं हूँ। मैं आपकी त्वचा देखकर यह नहीं बता सकती कि क्या समस्या है।"
+   ],
+   "doctor": [
+    "इस पेज पर सरकारी अस्पताल, मुफ़्त ऑनलाइन सलाह और आसपास के त्वचा विशेषज्ञ हैं।",
+    "त्वचा विशेषज्ञ खोजें",
+    "no-card"
+   ],
+   "hello": [
+    "नमस्ते! मुझसे इस पेज के बारे में, या त्वचा और बालों के बारे में पूछें।"
+   ],
+   "thanks": [
+    "आपका स्वागत है!"
+   ]
+  },
+  "full": "पूरा जवाब खोलें",
+  "draft": "यह मसौदा है। किसी विशेषज्ञ ने इसे नहीं जाँचा।",
+  "limit": "यह भी ध्यान रखें:",
+  "nocard": "हमारी सलाह है कि इसे आज़माने से पहले त्वचा विशेषज्ञ से सलाह लें।",
+  "find": "त्वचा विशेषज्ञ खोजें",
+  "noThis": "पहले कोई जवाब खोलें, फिर मुझसे समझाने को कहें।",
+  "again": "अगर आप कुछ और पूछ रहे थे, तो दूसरे शब्दों में पूछें।",
+  "more": "मैं इनमें भी मदद कर सकती हूँ:",
+  "live": {
+   "privacy": "आपका सवाल Groq की एआई सेवा को जाता है। गड़बड़ी या दुरुपयोग की जाँच के लिए वह उसे 30 दिन तक रख सकती है। आपात स्थिति के शब्द पहले इसी कंप्यूटर पर जाँचे जाते हैं। नाम या निजी स्वास्थ्य जानकारी न लिखें।",
+   "helpPrivacy": "आपका सवाल Groq की एआई सेवा को जाता है। गड़बड़ी या दुरुपयोग की जाँच के लिए वह उसे 30 दिन तक रख सकती है। स्रोत खोजने के लिए MedlinePlus और PubMed को सिर्फ तय विषय और प्रोडक्ट का नाम जाता है। यह पेज हमारी बातचीत नहीं सहेजता।",
+   "thinking": "भरोसेमंद स्रोतों में देख रही हूँ…",
+   "byAi": "एआई ने इस स्रोत से लिखा है। इसमें गलती हो सकती है।",
+   "picked": "एआई ने आपके सवाल के लिए ये जवाब चुने हैं। देख लें कि ये सही बैठते हैं।",
+   "busy": "मेरा एआई वाला हिस्सा अभी व्यस्त है। उसके बिना मुझे यह मिला।",
+   "off": "मेरा एआई वाला हिस्सा चालू नहीं है। उसके बिना मुझे यह मिला।",
+   "network": "मैं अपने एआई वाले हिस्से तक नहीं पहुँच पा रही। उसके बिना मुझे यह मिला।",
+   "daily": "आज की मुफ़्त एआई सीमा पूरी हो गई है। उसके बिना मुझे यह मिला।",
+   "other": "मैं सिर्फ त्वचा, बालों और इस पेज के बारे में मदद कर सकती हूँ।"
+  },
+  "also": "शायद आप यह भी पूछ रहे हैं:",
+  "general": "यह सामान्य जानकारी है, आपके लिए निजी सलाह नहीं।",
+  "itch": "खुजली हो रही है, यह सुनकर बुरा लगा। अगर यह किसी प्रोडक्ट के बाद शुरू हुआ, तो उसे लगाना बंद करें और फ़ार्मासिस्ट से पूछें। अगर वह डॉक्टर ने दिया है, तो पहले उनसे पूछें।",
+  "type": {
+   "skin": "आपकी त्वचा इनमें से किसके सबसे करीब है?",
+   "hair": "आपके बाल इनमें से किसके सबसे करीब हैं?",
+   "why": "आप इसे छोड़ सकते हैं। यह इसी पेज पर रहता है और पेज बंद करने पर मिट जाता है।",
+   "skinUnsure": "पता नहीं",
+   "hairUnsure": "पता नहीं, या कोई और",
+   "fine": "कोई बात नहीं। ऊपर दिया सामान्य जवाब फिर भी काम का है।",
+   "change": "बदलें",
+   "names": {
+    "oily": "तैलीय",
+    "dry": "रूखी",
+    "combination": "कहीं तैलीय, कहीं रूखी",
+    "sensitive": "संवेदनशील",
+    "oilyStraight": "सीधे बाल, तैलीय सिर",
+    "dryCurly": "रूखे, घुँघराले या घने",
+    "fine": "पतले या सीधे"
+   }
+  },
+  "cloud": {
+   "privacy": "आपका सवाल Cloudflare पर चल रहे हमारे छोटे सर्वर से होकर Groq की एआई सेवा को जाता है। गड़बड़ी या दुरुपयोग की जाँच के लिए वह उसे 30 दिन तक रख सकती है। आपात स्थिति के शब्द पहले इसी डिवाइस पर जाँचे जाते हैं। नाम या निजी स्वास्थ्य जानकारी न लिखें।",
+   "helpPrivacy": "आपका सवाल Cloudflare पर चल रहे हमारे छोटे सर्वर से होकर Groq की एआई सेवा को जाता है। गड़बड़ी या दुरुपयोग की जाँच के लिए वह उसे 30 दिन तक रख सकती है। स्रोत खोजने के लिए MedlinePlus और PubMed को सिर्फ तय विषय और प्रोडक्ट का नाम जाता है। हम अपनी बातचीत नहीं सहेजते। इस वेबसाइट पर आप और जो कुछ लिखते या चुनते हैं, वह नहीं भेजा जाता।",
+   "over": {
+    "private": "इस बॉक्स में एआई का इस्तेमाल नहीं होता। आप यहाँ जो लिखते हैं, वह न भेजा जाता है, न सहेजा जाता है।",
+    "brandText": "असली वर्शन में ब्रांड को सिर्फ कुल गिनती दिखेगी, किसी एक व्यक्ति के जवाब कभी नहीं। इस पेज पर दिए आपके जवाब किसी को नहीं भेजे जाते।"
+   }
+  },
+  "newAsk": "अच्छा, कुछ नया? ज़रूर बताइए। आपने क्या सुना, और उससे क्या होने की बात है?",
+  "newThanks": "यह मेरे लिए नई बात है। बताने के लिए शुक्रिया!",
+  "thanksMe": "मुझे बताने के लिए शुक्रिया।"
+ }
+}

@@ -1,0 +1,54 @@
+{
+  "en": {
+    "q": {
+      "private": "The claim list needs no AI. A post you paste is checked by AI only when you press the button."
+    },
+    "over": {
+      "checkTitle": "Saw a post? Show it to me, and we will check it together.",
+      "save": "Save it on this computer",
+      "forget": "Delete this from my computer",
+      "laterText": "This page cannot remind you. You can save the date on this computer, or copy a reminder into your own calendar.",
+      "aboutText": "Made by students as a test version. AI finds the claim in a post and the reason in your words. The claim answers and follow-up replies are fixed text, drafted with AI. Only the “Suggestions from trusted sources” are written by AI as you use the page. No health professional has reviewed any of it. Most sources are from the US and do not set out Indian rules. General information only, not a diagnosis or personal advice.",
+      "saidNote": "When you press the button, your words and product names go to Groq’s AI service, which may keep them for up to 30 days to investigate faults or misuse. Warning signs are checked on this computer first, and some can be missed. Leave out names and personal details."
+    },
+    "try": "Try a made-up example:",
+    "off": "Live AI is not switched on here. You can still use the list below.",
+    "network": "The AI could not be reached. Check your internet connection. You can still use the list below.",
+    "daily": "The free AI limit for today is used up. You can still use the list below.",
+    "limit": "This run has used its 100 AI requests. Restart the demo, or use the list below.",
+    "similar": "Claims here that share words with your post",
+    "read": "Find my reason",
+    "reading": "Reading your words…",
+    "found": "The AI found this in your words. Change anything below that is wrong, then ask for your next step.",
+    "which": "Tap the product you mean on the shelf above.",
+    "also": "You also mentioned {p}. Finish this one first, then tap here.",
+    "unclear": "The AI could not find a reason in your words. Pick the closest one below.",
+    "routine": "Give every product a shorter name first."
+  },
+  "hi": {
+    "q": {
+      "private": "दावों की सूची के लिए एआई नहीं चाहिए। चिपकाई हुई पोस्ट को एआई तभी जाँचता है जब आप बटन दबाते हैं।"
+    },
+    "over": {
+      "checkTitle": "कोई पोस्ट देखी? मुझे दिखाइए, साथ में जाँचते हैं।",
+      "save": "इस कंप्यूटर में सहेजें",
+      "forget": "इसे मेरे कंप्यूटर से हटाएँ",
+      "laterText": "यह पेज आपको याद नहीं दिला सकता। आप तारीख इस कंप्यूटर में सहेज सकते हैं, या रिमाइंडर कॉपी करके अपने कैलेंडर में डाल सकते हैं।",
+      "aboutText": "इसे छात्रों ने परीक्षण के लिए बनाया है। एआई पोस्ट में दावा और आपके शब्दों में वजह पहचानता है। दावों के जवाब और फ़ॉलो-अप के जवाब पहले से तय टेक्स्ट हैं, जो एआई की मदद से लिखे गए हैं। सिर्फ “भरोसेमंद स्रोतों से सुझाव” एआई उसी समय लिखता है। किसी स्वास्थ्य विशेषज्ञ ने इनमें से कुछ भी नहीं जाँचा है। ज़्यादातर स्रोत अमेरिका के हैं और भारत के नियम नहीं बताते। यह सिर्फ सामान्य जानकारी है, रोग की पहचान या निजी सलाह नहीं।",
+      "saidNote": "बटन दबाने पर आपके शब्द और प्रोडक्ट के नाम Groq की एआई सेवा को जाते हैं। गड़बड़ी या दुरुपयोग की जाँच के लिए वह उन्हें 30 दिन तक रख सकती है। खतरे के संकेत पहले इसी कंप्यूटर पर देखे जाते हैं, और कुछ छूट भी सकते हैं। नाम या निजी जानकारी न लिखें।"
+    },
+    "try": "बनाया हुआ उदाहरण देखें:",
+    "off": "यहाँ लाइव एआई चालू नहीं है। आप नीचे दी गई सूची इस्तेमाल कर सकते हैं।",
+    "network": "एआई से संपर्क नहीं हुआ। इंटरनेट देखें। आप नीचे दी गई सूची इस्तेमाल कर सकते हैं।",
+    "daily": "आज की मुफ़्त एआई सीमा पूरी हो गई है। आप नीचे दी गई सूची इस्तेमाल कर सकते हैं।",
+    "limit": "इस बार के 100 एआई अनुरोध पूरे हो गए हैं। डेमो फिर शुरू करें, या नीचे दी गई सूची इस्तेमाल करें।",
+    "similar": "यहाँ के दावे जिनके शब्द आपकी पोस्ट से मिलते हैं",
+    "read": "मेरी वजह पहचानें",
+    "reading": "आपके शब्द पढ़े जा रहे हैं…",
+    "found": "एआई को आपके शब्दों में यह मिला। नीचे कुछ गलत हो तो बदलें, फिर अपना अगला कदम देखें।",
+    "which": "ऊपर शेल्फ़ पर उस प्रोडक्ट पर टैप करें जिसकी आप बात कर रहे हैं।",
+    "also": "आपने {p} का भी ज़िक्र किया। पहले इसे पूरा करें, फिर यहाँ टैप करें।",
+    "unclear": "एआई को आपके शब्दों में कोई वजह नहीं मिली। नीचे सबसे नज़दीकी वजह चुनें।",
+    "routine": "पहले हर प्रोडक्ट को छोटा नाम दें।"
+  }
+}

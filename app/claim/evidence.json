@@ -1,0 +1,85 @@
+{
+  "id": "W1",
+  "version": "0.1",
+  "topic": "sunscreen-labels",
+  "verdict": "not",
+  "audience": "adults",
+  "jurisdiction": "US",
+  "status": "internal-draft",
+  "fictionalPost": true,
+  "previewUntil": "2027-06-01",
+  "source": {
+    "id": "S1",
+    "type": "regulator-consumer-information",
+    "jurisdiction": "US",
+    "asOf": "2026-10-16",
+    "url": "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/sunscreen-how-help-protect-your-skin-sun",
+    "section": "Is sunscreen waterproof?",
+    "quote": "“All sunscreens eventually wash off.”",
+    "status": "snapshot",
+    "rights": "pending"
+  },
+  "references": {
+    "answer": "S1/wash-off",
+    "limit": "S1/test-duration",
+    "example": [
+      "S1/wash-off",
+      "S1/test-duration"
+    ],
+    "retry": [
+      "S1/wash-off",
+      "S1/test-duration"
+    ]
+  },
+  "exclusions": [
+    "individual-guarantee",
+    "Indian-labelling",
+    "diagnosis",
+    "treatment"
+  ],
+  "review": {
+    "clinical": "pending",
+    "editorial": "pending",
+    "reviewer": null,
+    "reviewedOn": null,
+    "expiresOn": null
+  },
+  "variants": {
+    "simple": {
+      "language": "en",
+      "review": "pending",
+      "version": "0.1",
+      "claim": "“Water resistant means my sunscreen is waterproof.”",
+      "question": "Does this wording promise protection indefinitely in water?",
+      "answer": "No. Water resistance lasts for a limited time.",
+      "limit": "These words alone do not tell you the duration for a specific product. US labels give 40 or 80 minutes for swimming or sweating.",
+      "scope": "The US guidance describes two tested durations for water resistance during swimming or sweating. This example does not establish Indian label rules. FDA page content current as of 16 October 2026. This demo has no clinical review.",
+      "example": "“It can wash off. I’d need the time on the label to know which duration was tested.” Did you mention both ideas?",
+      "retry": "Try again with two details. Resistance is temporary. The words alone do not give the tested time."
+    },
+    "hi": {
+      "language": "hi",
+      "review": "pending",
+      "version": "0.1",
+      "claim": "“मेरे सनस्क्रीन पर वॉटर रेज़िस्टेंट लिखा है, यानी यह वॉटरप्रूफ़ है।”",
+      "question": "क्या इसका मतलब है कि पानी में इसका असर हमेशा बना रहेगा?",
+      "answer": "नहीं। पानी में इसका असर सीमित समय तक रहता है।",
+      "limit": "सिर्फ इन शब्दों से अवधि पता नहीं चलती। अमेरिकी लेबल पर तैरने या पसीना आने पर 40 या 80 मिनट की अवधि लिखी होती है।",
+      "scope": "अमेरिकी निर्देशों में तैरने या पसीना आने पर दो अलग-अलग समय अवधियों के परीक्षण का उल्लेख है। इससे भारत के नियम तय नहीं होते। मूल अंश अंग्रेज़ी में है। FDA पृष्ठ की जानकारी 16 अक्टूबर 2026 तक अद्यतन थी। डेमो की विशेषज्ञ समीक्षा बाकी है।",
+      "example": "“सनस्क्रीन पानी में धुल सकता है। कितनी देर तक असर की जाँच हुई है, यह जानने के लिए लेबल पर समय देखना होगा।” क्या आपने दोनों बातें कहीं?",
+      "retry": "दो बातों के साथ फिर कोशिश करें। असर सीमित समय तक रहता है। सिर्फ इन शब्दों से अवधि पता नहीं चलती।"
+    },
+    "detail": {
+      "language": "en",
+      "review": "pending",
+      "version": "0.1",
+      "claim": "“Water resistant means my sunscreen is waterproof.”",
+      "question": "Does this wording promise protection indefinitely in water?",
+      "answer": "No. The FDA distinguishes tested water resistance from waterproofing.",
+      "limit": "The designation alone cannot establish the tested interval for an individual sunscreen. In US labeling, the stated duration for swimming or sweating is either 40 or 80 minutes.",
+      "scope": "The US guidance describes two tested durations for water resistance during swimming or sweating. This example does not establish Indian label rules. FDA page content current as of 16 October 2026. This demo has no clinical review.",
+      "example": "“It can wash off. I’d need the time on the label to know which duration was tested.” Did you mention both ideas?",
+      "retry": "Try again with two details. Resistance is temporary. The words alone do not give the tested time."
+    }
+  }
+}

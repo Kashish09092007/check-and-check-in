@@ -1,0 +1,20 @@
+{
+  "name": "check-and-check-in",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Check & Check-in: the claim checker and the follow-up in one demo, with a local live AI server",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "build": "node build.cjs",
+    "test": "node build.cjs && node test.cjs"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/hin": "^1.0.0",
+    "groq-sdk": "^1.6.0",
+    "tesseract.js": "^7.0.0"
+  }
+}
